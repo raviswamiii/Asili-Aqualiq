@@ -28,13 +28,16 @@ export function ProductCard({
     <article className="group relative flex h-full flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
       {/* Consistent dark slate bottle stage */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-paper border-b border-line/15">
-        <Image
-          src={product.primaryImage}
-          alt={product.primaryImageAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-contain object-center"
-        />
+        {/* Inset stage: keeps the bottle clear of the frame and the category tag */}
+        <div className="absolute inset-x-8 top-16 bottom-6 sm:inset-x-10">
+          <Image
+            src={product.primaryImage}
+            alt={product.primaryImageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-contain object-center"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper/55 via-transparent to-transparent opacity-60"
