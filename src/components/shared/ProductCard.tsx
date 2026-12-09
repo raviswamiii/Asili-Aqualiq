@@ -25,16 +25,16 @@ export function ProductCard({
   ].filter(Boolean);
 
   const cardContent = (
-    <article className="group relative mx-auto flex h-full w-full max-w-sm md:max-w-none flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
+    <article className="group relative flex h-full w-full flex-col min-[420px]:flex-row md:flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
       {/* Consistent dark slate bottle stage */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-paper border-b border-line/15">
+      <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-paper border-b border-line/15 min-[420px]:w-[44%] min-[420px]:border-b-0 min-[420px]:border-r md:w-full md:border-r-0 md:border-b">
         {/* Inset stage: keeps the bottle clear of the frame and the category tag */}
-        <div className="absolute inset-x-8 top-16 bottom-6 sm:inset-x-10">
+        <div className="absolute inset-x-8 top-16 bottom-6 min-[420px]:inset-x-5 min-[420px]:top-6 md:inset-x-10 md:top-16">
           <Image
             src={product.primaryImage}
             alt={product.primaryImageAlt}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            sizes="(max-width: 419px) 100vw, (max-width: 767px) 44vw, (max-width: 1200px) 50vw, 25vw"
             className="object-contain object-center"
           />
         </div>
@@ -42,7 +42,7 @@ export function ProductCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper/55 via-transparent to-transparent opacity-60"
         />
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 min-[420px]:hidden md:flex">
           <span className="text-[10px] tracking-[0.22em] uppercase text-gold bg-paper/85 border border-line/25 px-3 py-1">
             {product.category}
           </span>
@@ -52,6 +52,9 @@ export function ProductCard({
       {/* Editorial card body */}
       <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
+          <p className="hidden min-[420px]:block md:hidden mb-2 text-[10px] tracking-[0.22em] uppercase text-gold">
+            {product.category}
+          </p>
           <h3 className="font-editorial text-2xl sm:text-[1.75rem] leading-tight text-ink group-hover:text-gold transition-colors duration-300">
             {product.name}
           </h3>
@@ -95,7 +98,7 @@ export function ProductCard({
       <button
         type="button"
         onClick={() => onExplore(product)}
-        className="mx-auto block w-full max-w-sm md:max-w-none h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
+        className="block w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
       >
         {cardContent}
       </button>
@@ -106,7 +109,7 @@ export function ProductCard({
     return (
       <Link
         href={href}
-        className="mx-auto block w-full max-w-sm md:max-w-none h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
+        className="block w-full h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
       >
         {cardContent}
       </Link>
