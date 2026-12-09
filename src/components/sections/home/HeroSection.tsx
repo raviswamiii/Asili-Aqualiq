@@ -179,7 +179,7 @@ export function HeroSection() {
           >
             <span
               aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-transparent via-accent/65 to-gold/90"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-gold/40 to-gold"
             />
             <Image
               src="/images/brand-logo.png"
@@ -191,7 +191,7 @@ export function HeroSection() {
             />
             <span
               aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-transparent via-accent/65 to-gold/90"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-gold/40 to-gold"
             />
           </div>
         </Container>
