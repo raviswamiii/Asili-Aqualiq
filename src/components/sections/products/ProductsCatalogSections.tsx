@@ -119,7 +119,7 @@ export function ProductsCatalogSections() {
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4 lg:gap-8">
+            <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}

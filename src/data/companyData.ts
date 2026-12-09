@@ -389,7 +389,7 @@ export const companyData: CompanyData = {
       eyebrow: "The Collection",
       heading: "Expressions of Silence & Oak.",
       description:
-        "An editorial archive of fictional single malt bottlings—each defined by cask character, patience, and balance.",
+        "An editorial archive of our bottlings—whiskey, waragi gin, and ginger—each defined by bold character and balance.",
       image: "/images/hero-bottle.webp",
       imageAlt: `${brandName} flagship whisky bottle illuminated on dark stone surface`,
     },
@@ -432,7 +432,7 @@ export const companyData: CompanyData = {
       macroImage: "/images/showcase-amber.webp",
       macroImageAlt:
         "Macro study of faceted crystal decanter glass and crystal stopper catching warm amber light over dark charred oak",
-      featuredProductSlug: `${brandSlug}-sovereign-decanter`,
+      featuredProductSlug: "oui-kifaru-gold",
     },
     closing: {
       eyebrow: "House Concierge",
@@ -588,7 +588,7 @@ export const companyData: CompanyData = {
         ogTitle: `The ${brandName} Collection — Whisky Expressions`,
         ogDescription:
           "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
-        ogImage: "/images/product-sovereign.webp",
+        ogImage: "/images/product-oui-kifaru-gold-v2.webp",
         canonicalPath: "/collection",
       },
       contact: {
