@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { scrollToElement } from "@/lib/scroll";
+import { HeroImage } from "@/components/shared/HeroImage";
 import { companyData } from "@/data/companyData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
@@ -35,13 +35,11 @@ export function AboutHeroSection() {
           ref={mediaLayerRef}
           className="relative h-full w-full will-change-transform"
         >
-          <Image
+          <HeroImage
             src={hero.image}
+            mobileSrc={hero.mobileImage}
             alt={hero.imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[72%_center] sm:object-[68%_center] md:object-[66%_center] lg:object-center"
+            className="object-cover object-top md:object-[66%_center] lg:object-center"
           />
           <div
             aria-hidden="true"
@@ -49,7 +47,7 @@ export function AboutHeroSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-paper/85 via-paper/25 md:from-paper md:via-paper/45 md:via-[34%] to-transparent"
+            className="absolute inset-0 hidden md:block bg-gradient-to-r from-paper/85 via-paper/25 md:from-paper md:via-paper/45 md:via-[34%] to-transparent"
           />
         </div>
       </div>

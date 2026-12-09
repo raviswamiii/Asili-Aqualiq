@@ -106,6 +106,7 @@ export interface CompanyData {
       supportingHeadline: string;
       description: string;
       image: string;
+      mobileImage: string;
       imageAlt: string;
       primaryCta: ActionLink;
       secondaryCta: ActionLink;
@@ -174,6 +175,7 @@ export interface CompanyData {
       subheading: string;
       description: string;
       image: string;
+      mobileImage: string;
       imageAlt: string;
     };
     philosophy: {
@@ -217,6 +219,7 @@ export interface CompanyData {
       heading: string;
       description: string;
       image: string;
+      mobileImage: string;
       imageAlt: string;
     };
     categories: {
@@ -273,6 +276,7 @@ export interface CompanyData {
       heading: string;
       description: string;
       image: string;
+      mobileImage: string;
       imageAlt: string;
     };
     introduction: {
