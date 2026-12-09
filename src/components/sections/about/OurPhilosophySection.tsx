@@ -21,7 +21,7 @@ export function OurPhilosophySection() {
           </blockquote>
         </SectionTransition>
 
-        <div className="mt-8 sm:mt-10 lg:mt-16 grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-start">
+        <div className="mt-8 sm:mt-10 lg:mt-16 grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-start lg:items-center">
           <div className="lg:col-span-5">
             <ImageReveal
               src={philosophy.image}
