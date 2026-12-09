@@ -391,7 +391,7 @@ export const companyData: CompanyData = {
       heading: "Expressions of Silence & Oak.",
       description:
         "An editorial archive of our bottlings—whiskey, waragi gin, and Kitoko Tangawizi—each defined by bold character and balance.",
-      image: "/images/hero-collection-dark.webp",
+      image: "/images/hero-collection-dark-v2.webp",
       imageAlt:
         "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin grouped in a lit crimson arch on black",
     },
