@@ -25,7 +25,7 @@ export function ProductCard({
   ].filter(Boolean);
 
   const cardContent = (
-    <article className="group relative flex h-full flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
+    <article className="group relative mx-auto flex h-full w-full max-w-sm md:max-w-none flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
       {/* Consistent dark slate bottle stage */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-paper border-b border-line/15">
         {/* Inset stage: keeps the bottle clear of the frame and the category tag */}
@@ -95,7 +95,7 @@ export function ProductCard({
       <button
         type="button"
         onClick={() => onExplore(product)}
-        className="block w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
+        className="mx-auto block w-full max-w-sm md:max-w-none h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
       >
         {cardContent}
       </button>
@@ -106,7 +106,7 @@ export function ProductCard({
     return (
       <Link
         href={href}
-        className="block h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
+        className="mx-auto block w-full max-w-sm md:max-w-none h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
       >
         {cardContent}
       </Link>
