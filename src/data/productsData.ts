@@ -53,14 +53,14 @@ export const productsData: WhiskyProduct[] = [
       "A crisp, clear waragi gin under the crowned lion—distilled from grain in Nairobi. Le pouvoir est en toi.",
     fullDescription:
       "Mambo Waragi Gin is a clean grain-distilled spirit, distilled and bottled by Mambo Spirits Ltd. in Nairobi, Kenya. Its red and gold crowned-lion label carries the house motto: Le pouvoir est en toi—the power is in you.",
-    primaryImage: "/images/product-mambo-waragi-v2.webp",
+    primaryImage: "/images/product-mambo-waragi-v3.webp",
     primaryImageAlt:
       "Mambo Waragi Gin 300 ml clear bottle with red cap and red and gold crowned lion label",
-    heroImage: "/images/product-mambo-waragi-v2.webp",
-    bottleImage: "/images/product-mambo-waragi-v2.webp",
+    heroImage: "/images/product-mambo-waragi-v3.webp",
+    bottleImage: "/images/product-mambo-waragi-v3.webp",
     gallery: [
       {
-        src: "/images/product-mambo-waragi-v2.webp",
+        src: "/images/product-mambo-waragi-v3.webp",
         alt: "Mambo Waragi Gin clear bottle with crowned lion label against a dark background",
         caption: "300 ml clear bottle with red and gold crowned lion label",
       },
@@ -85,7 +85,7 @@ export const productsData: WhiskyProduct[] = [
     seoTitle: "Mambo Waragi Gin | Product of Kenya",
     seoDescription:
       "Explore Mambo Waragi Gin—a crisp grain-distilled waragi from Nairobi, Kenya. Le pouvoir est en toi.",
-    ogImage: "/images/product-mambo-waragi-v2.webp",
+    ogImage: "/images/product-mambo-waragi-v3.webp",
   },
   {
     id: `${idPrefix}-03`,
