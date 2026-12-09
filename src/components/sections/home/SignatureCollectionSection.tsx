@@ -2,7 +2,7 @@ import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ProductCard } from "@/components/shared/ProductCard";
+import { SignatureCollectionGrid } from "@/components/sections/home/SignatureCollectionGrid";
 import { Button } from "@/components/shared/Button";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
@@ -34,24 +34,10 @@ export function SignatureCollectionSection() {
           </div>
         </SectionTransition>
 
-        {/* Staggered asymmetric editorial product gallery */}
-        <div className="mt-8 sm:mt-10 lg:mt-16 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-          {featuredProducts.map((product, index) => (
-            <div
-              key={product.id}
-              className={index === 1 ? "lg:translate-y-10" : ""}
-            >
-              <SectionTransition delay={index * 0.08}>
-                <ProductCard
-                  product={product}
-                  exploreLabel={signatureCollection.exploreActionLabel}
-                  href={`/collection?expression=${product.slug}`}
-                  layoutVariant="editorial"
-                />
-              </SectionTransition>
-            </div>
-          ))}
-        </div>
+        <SignatureCollectionGrid
+          products={featuredProducts}
+          exploreLabel={signatureCollection.exploreActionLabel}
+        />
       </Container>
     </section>
   );
