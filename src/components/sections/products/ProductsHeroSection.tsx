@@ -3,27 +3,16 @@
 import { scrollToElement } from "@/lib/scroll";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { companyData } from "@/data/companyData";
-import { productsData } from "@/data/productsData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
 import { Button } from "@/components/shared/Button";
-import {
-  HeroAmbientChrome,
-  HeroSpecStrip,
-} from "@/components/shared/HeroAmbientChrome";
+import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
 export function ProductsHeroSection() {
-  const { hero, collection, signatureShowcase } = companyData.productsPage;
-  const { brand } = companyData;
+  const { hero, collection } = companyData.productsPage;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 
-  const originName = brand.originLabel.split("·")[0]?.trim() || brand.name;
-  const specs = [
-    { label: "Archive Volume", value: `${productsData.length} Bottlings` },
-    { label: "Estate Origin", value: originName },
-    { label: "Featured", value: signatureShowcase.eyebrow },
-  ];
 
   const scrollToCollection = () => {
     scrollToElement(sectionRef.current?.nextElementSibling);

@@ -6,25 +6,14 @@ import { companyData } from "@/data/companyData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
 import { Button } from "@/components/shared/Button";
-import {
-  HeroAmbientChrome,
-  HeroSpecStrip,
-} from "@/components/shared/HeroAmbientChrome";
+import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
 export function ContactHeroSection() {
-  const { hero, introduction, contactInfo, form } = companyData.contactPage;
+  const { hero, introduction, form } = companyData.contactPage;
   const { closing } = companyData.about;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 
-  const specs = [
-    { label: contactInfo.emailLabel, value: contactInfo.email },
-    { label: contactInfo.phoneLabel, value: contactInfo.phone },
-    {
-      label: contactInfo.hoursLabel,
-      value: contactInfo.businessHours[0]?.hours ?? "",
-    },
-  ];
 
   const scrollToForm = () => {
     scrollToElement(sectionRef.current?.nextElementSibling);

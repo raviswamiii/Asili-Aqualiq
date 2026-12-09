@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
 import { companyData } from "@/data/companyData";
 import { registerGsap } from "@/animations/gsapConfig";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";

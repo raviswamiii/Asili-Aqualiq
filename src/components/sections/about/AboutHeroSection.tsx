@@ -6,13 +6,10 @@ import { companyData } from "@/data/companyData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
 import { Button } from "@/components/shared/Button";
-import {
-  HeroAmbientChrome,
-  HeroSpecStrip,
-} from "@/components/shared/HeroAmbientChrome";
+import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
 export function AboutHeroSection() {
-  const { hero, heritageCharacter, philosophy, closing } = companyData.about;
+  const { hero, philosophy, closing } = companyData.about;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 

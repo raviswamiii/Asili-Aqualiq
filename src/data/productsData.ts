@@ -16,7 +16,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-oui-kifaru-gold-v3.webp",
     primaryImageAlt:
       "Oui Kifaru Gold 90 ml glass flask of amber whiskey with black and gold rhino crest label",
-    heroImage: "/images/product-oui-kifaru-gold-v3.webp",
     bottleImage: "/images/product-oui-kifaru-gold-v3.webp",
     gallery: [
       {
@@ -27,7 +26,6 @@ export const productsData: WhiskyProduct[] = [
     ],
     alcoholPercentage: "20° UP · 62.8% v/v",
     volume: "90 ml",
-    availableSizes: ["90 ml Flask"],
     ageStatement: "Premium Blend",
     caskType: "Blended Malt",
     aroma: "Warm honeyed malt, vanilla, and light toasted oak.",
@@ -36,13 +34,8 @@ export const productsData: WhiskyProduct[] = [
     tastingNotes: ["Honeyed Malt", "Caramel", "Vanilla", "Toasted Oak", "Spice"],
     ingredients: "Blended malt whiskey",
     featured: true,
-    signature: true,
     displayOrder: 1,
     availability: "Available",
-    seoTitle: "Oui Kifaru Gold | Premium Blended Malt Whiskey",
-    seoDescription:
-      "Discover Oui Kifaru Gold—a premium blended malt whiskey in a 90 ml flask, crowned by the Kifaru rhino crest.",
-    ogImage: "/images/product-oui-kifaru-gold-v3.webp",
   },
   {
     id: `${idPrefix}-02`,
@@ -56,7 +49,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-mambo-waragi-v4.webp",
     primaryImageAlt:
       "Mambo Waragi Gin 300 ml clear bottle with red cap and red and gold crowned lion label",
-    heroImage: "/images/product-mambo-waragi-v4.webp",
     bottleImage: "/images/product-mambo-waragi-v4.webp",
     gallery: [
       {
@@ -67,7 +59,6 @@ export const productsData: WhiskyProduct[] = [
     ],
     alcoholPercentage: "42.8% v/v",
     volume: "300 ml",
-    availableSizes: ["300 ml"],
     origin: "Nairobi, Kenya",
     ageStatement: "Premium Quality",
     caskType: "Distilled from Grain",
@@ -79,13 +70,8 @@ export const productsData: WhiskyProduct[] = [
     productionProcess:
       "Distilled and bottled by Mambo Spirits Ltd., Nairobi, Kenya.",
     featured: true,
-    signature: false,
     displayOrder: 2,
     availability: "For Export Only",
-    seoTitle: "Mambo Waragi Gin | Product of Kenya",
-    seoDescription:
-      "Explore Mambo Waragi Gin—a crisp grain-distilled waragi from Nairobi, Kenya. Le pouvoir est en toi.",
-    ogImage: "/images/product-mambo-waragi-v4.webp",
   },
   {
     id: `${idPrefix}-03`,
@@ -99,7 +85,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-kitoko-tangawizi-v3.webp",
     primaryImageAlt:
       "Kitoko Tangawizi deep red bottle with red cap and yellow ginger root label",
-    heroImage: "/images/product-kitoko-tangawizi-v3.webp",
     bottleImage: "/images/product-kitoko-tangawizi-v3.webp",
     gallery: [
       {
@@ -115,12 +100,7 @@ export const productsData: WhiskyProduct[] = [
     tastingNotes: ["Fresh Ginger", "Citrus", "Warm Spice", "Sweet Finish"],
     ingredients: "Ginger root",
     featured: true,
-    signature: false,
     displayOrder: 3,
     availability: "Available",
-    seoTitle: "Kitoko Tangawizi",
-    seoDescription:
-      "Meet Kitoko Tangawizi—bold, with real ginger root fire. Fungola moko, fungola esengo.",
-    ogImage: "/images/product-kitoko-tangawizi-v3.webp",
   },
 ];

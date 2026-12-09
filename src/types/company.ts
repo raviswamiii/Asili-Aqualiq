@@ -15,16 +15,6 @@ export interface SocialLink {
   handle: string;
 }
 
-export interface CraftsmanshipStage {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  detail: string;
-  image: string;
-  imageAlt: string;
-}
-
 export interface TastingPillar {
   title: string;
   subtitle: string;
@@ -58,11 +48,9 @@ export interface PageSeoConfig {
 export interface CompanyData {
   brand: {
     name: string;
-    shortName: string;
     tagline: string;
     description: string;
     philosophy: string;
-    story: string;
     originLabel: string;
     logo: {
       mark: string;
@@ -74,20 +62,6 @@ export interface CompanyData {
     socialLinks: SocialLink[];
   };
   theme: {
-    palette: {
-      mainBackground: string;
-      secondaryBackground: string;
-      surface: string;
-      primaryAccent: string;
-      champagneAccent: string;
-      mainText: string;
-      secondaryText: string;
-      borderSubtle: string;
-    };
-    fonts: {
-      display: string;
-      body: string;
-    };
     visualSettings: {
       enableFilmGrain: boolean;
       enableSubtleVignette: boolean;
@@ -127,21 +101,6 @@ export interface CompanyData {
       description: string;
       cta: ActionLink;
       exploreActionLabel: string;
-    };
-    craftsmanshipJourney: {
-      eyebrow: string;
-      heading: string;
-      description: string;
-      stages: CraftsmanshipStage[];
-    };
-    heritageOrigin: {
-      eyebrow: string;
-      heading: string;
-      subheading: string;
-      story: string;
-      originNote: string;
-      image: string;
-      imageAlt: string;
     };
     tastingExperience: {
       eyebrow: string;
@@ -186,12 +145,6 @@ export interface CompanyData {
       image: string;
       imageAlt: string;
       principles: PrincipleItem[];
-    };
-    craftsmanshipStory: {
-      eyebrow: string;
-      heading: string;
-      description: string;
-      stages: CraftsmanshipStage[];
     };
     heritageCharacter: {
       eyebrow: string;
@@ -280,10 +233,7 @@ export interface CompanyData {
       imageAlt: string;
     };
     introduction: {
-      eyebrow: string;
       heading: string;
-      description: string;
-      note: string;
     };
     contactInfo: {
       eyebrow: string;
@@ -299,29 +249,7 @@ export interface CompanyData {
       socialHeading: string;
     };
     form: {
-      eyebrow: string;
       heading: string;
-      description: string;
-      submissionMode: "mailto" | "endpoint" | "preview";
-      endpointUrl?: string;
-      mailtoSubjectPrefix: string;
-      previewNotice: string;
-      fields: {
-        nameLabel: string;
-        namePlaceholder: string;
-        emailLabel: string;
-        emailPlaceholder: string;
-        subjectLabel: string;
-        subjectPlaceholder: string;
-        messageLabel: string;
-        messagePlaceholder: string;
-        submitLabel: string;
-        submittingLabel: string;
-      };
-      mailtoSuccessMessage: string;
-      previewSuccessMessage: string;
-      endpointSuccessMessage: string;
-      errorMessage: string;
     };
     closing: {
       eyebrow: string;

@@ -14,12 +14,9 @@ export interface WhiskyProduct {
   primaryImage: string;
   primaryImageAlt: string;
   gallery: ProductGalleryImage[];
-  heroImage: string;
   bottleImage: string;
-  packagingImage?: string;
   alcoholPercentage?: string;
   volume?: string;
-  availableSizes?: string[];
   origin?: string;
   ageStatement?: string;
   aroma: string;
@@ -28,13 +25,8 @@ export interface WhiskyProduct {
   tastingNotes: string[];
   ingredients?: string;
   productionProcess?: string;
-  awards?: string[];
   featured: boolean;
-  signature: boolean;
   displayOrder: number;
   availability: string;
   caskType?: string;
-  seoTitle: string;
-  seoDescription: string;
-  ogImage: string;
 }

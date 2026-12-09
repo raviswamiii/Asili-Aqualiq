@@ -21,13 +21,11 @@ const {
 export const companyData: CompanyData = {
   brand: {
     name: brandName,
-    shortName: brandName,
     tagline: "Where time becomes character.",
     description:
       "A fictional independent Scotch whisky house devoted to slow maturation, quiet restraint, and unhurried craft.",
     philosophy:
       "Time is not an ingredient we accelerate. Every cask is left to speak at its own pace in stone silence.",
-    story: `Conceived as a fictional Highland reserve house, ${brandName} explores the dialogue between malted barley, copper, oak, and decades of unhurried stillness.`,
     originLabel: "Glenvoor Valley · Fictional Placeholder Estate",
     logo: {
       mark: brandMark,
@@ -58,20 +56,6 @@ export const companyData: CompanyData = {
     ],
   },
   theme: {
-    palette: {
-      mainBackground: "#09090B",
-      secondaryBackground: "#111114",
-      surface: "#1A1A1F",
-      primaryAccent: "#EB2F48",
-      champagneAccent: "#F0C24B",
-      mainText: "#F2F2F4",
-      secondaryText: "#9A9AA3",
-      borderSubtle: "rgba(242, 242, 244, 0.14)",
-    },
-    fonts: {
-      display: "Big Shoulders",
-      body: "Barlow",
-    },
     visualSettings: {
       enableFilmGrain: true,
       enableSubtleVignette: true,
@@ -135,73 +119,6 @@ export const companyData: CompanyData = {
         href: "/collection",
       },
       exploreActionLabel: "Explore Expression",
-    },
-    craftsmanshipJourney: {
-      eyebrow: "The Craftsmanship Journey",
-      heading: "Where time becomes character.",
-      description:
-        "Four unhurried disciplines govern every drop, from cold highland water to the final hand-drawn sample.",
-      stages: [
-        {
-          number: "01",
-          title: "Ingredients",
-          subtitle: "Barley, spring water & mountain air",
-          description:
-            "Golden malted barley meets soft mineral water drawn across ancient granite slopes.",
-          detail:
-            "Illustrative stage: Floor-malted grain and soft highland water form the quiet foundation of spirit texture.",
-          image: "/images/stage-kitoko-label.webp",
-          imageAlt:
-            "Close view of the Kitoko Tangawizi label with fresh ginger root artwork",
-        },
-        {
-          number: "02",
-          title: "Distillation",
-          subtitle: "Copper, vapour & unhurried cuts",
-          description:
-            "Tall copper swan-neck stills coax delicate orchard warmth and gentle oiliness from the wash.",
-          detail:
-            "Illustrative stage: Slow distillation favours copper contact and narrow heart cuts for clarity.",
-          image: "/images/stage-mambo-label.webp",
-          imageAlt:
-            "Close view of the Mambo Waragi Gin red and gold crowned lion label",
-        },
-        {
-          number: "03",
-          title: "Maturation",
-          subtitle: "Oak, cellar damp & stillness",
-          description:
-            "Charred American and European oak casks rest on earth floors where seasons breathe softly through staves.",
-          detail:
-            "Illustrative stage: Low dunnage storage slows evaporation and deepens spice and dried fruit notes.",
-          image: "/images/stage-oui-label.webp",
-          imageAlt:
-            "Close view of the Oui Kifaru Gold black and gold rhino label",
-        },
-        {
-          number: "04",
-          title: "Craftsmanship",
-          subtitle: "Selection by nose, never by calendar",
-          description:
-            "Every cask is sampled by hand with a copper valinch until harmony outweighs youth.",
-          detail:
-            "Illustrative stage: Individual casks are married only when aroma, palate, and finish reach equilibrium.",
-          image: "/images/stage-trio-caps.webp",
-          imageAlt:
-            "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin shoulder to shoulder in crimson light",
-        },
-      ],
-    },
-    heritageOrigin: {
-      eyebrow: "Heritage & Origin",
-      heading: "Rooted in mist, stone, and silence.",
-      subheading: "Glenvoor Valley · Illustrative Placeholder Origin",
-      story: `Set within a fictional highland glen where dark water mirrors brooding skies, ${brandName} draws its aesthetic from weathered slate, peat smoke on winter wind, and quiet architecture built to outlast trends.`,
-      originNote:
-        "Note: All origin locations, estate names, and archival references displayed here are fictional placeholder copy intended for brand presentation.",
-      image: "/images/origin-lineup-wide.webp",
-      imageAlt:
-        "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin standing apart on a glossy black floor",
     },
     tastingExperience: {
       eyebrow: "The Tasting Experience",
@@ -295,62 +212,6 @@ export const companyData: CompanyData = {
           title: "Measured Blending",
           description:
             "Small-parcel marriages balance oak tannin, sherry richness, and delicate highland smoke.",
-        },
-      ],
-    },
-    craftsmanshipStory: {
-      eyebrow: "Distillery Monograph",
-      heading: "Technical discipline behind the glass.",
-      description:
-        "Beyond the broad story of making, these four archival studies examine the physical craft choices that define our fictional house profile.",
-      stages: [
-        {
-          number: "I",
-          title: "Malting & Kiln Restraint",
-          subtitle: "Low-temperature drying & unhurried mashing",
-          description:
-            "Gently kilned barley preserves delicate cereal sweetness while extended mashing draws clear, sweet wort free of harsh husk tannins.",
-          detail:
-            "Long, cool washbacks encourage gentle orchard-ester formation before the stills are ever charged.",
-          image: "/images/stage-kitoko-label.webp",
-          imageAlt:
-            "Close view of the Kitoko Tangawizi label with fresh ginger root artwork",
-        },
-        {
-          number: "II",
-          title: "Lyne-Arm Reflux Control",
-          subtitle: "Measured vapour pace & narrow heart cuts",
-          description:
-            "Moderate steam charge inside hammered copper encourages continuous reflux, refining spirit texture without stripping body.",
-          detail:
-            "Only the narrowest central spirit fraction is collected for long-term wood maturation.",
-          image: "/images/stage-mambo-label.webp",
-          imageAlt:
-            "Close view of the Mambo Waragi Gin red and gold crowned lion label",
-        },
-        {
-          number: "III",
-          title: "Low-Tier Warehouse Rest",
-          subtitle: "Cool earthen humidity & seasoned oak porosity",
-          description:
-            "Resting close to damp stone runners moderates seasonal swings, allowing spirit and oak toast to exchange softly across years.",
-          detail:
-            "Natural evaporation concentrates texture slowly while preserving bright fruit beneath dark wood.",
-          image: "/images/stage-oui-label.webp",
-          imageAlt:
-            "Close view of the Oui Kifaru Gold black and gold rhino label",
-        },
-        {
-          number: "IV",
-          title: "Marriage & Equilibrium",
-          subtitle: "Sensory evaluation prior to bottling",
-          description:
-            "Individual casks are nosed side by side and wedded in neutral oak only when spice, honey, and tannin sit in quiet harmony.",
-          detail:
-            "Illustrative house standard: rested after marriage so flavours settle completely before bottling.",
-          image: "/images/stage-trio-caps.webp",
-          imageAlt:
-            "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin shoulder to shoulder in crimson light",
         },
       ],
     },
@@ -468,11 +329,7 @@ export const companyData: CompanyData = {
         "Mambo Waragi Gin and Kitoko Tangawizi side by side in a lit crimson arch on black",
     },
     introduction: {
-      eyebrow: "At Your Service",
       heading: "Quiet attention, never automated haste.",
-      description:
-        "Whether you are curating a private tasting room, requesting press materials, or exploring bespoke brand representation, our fictional house correspondence desk welcomes your note.",
-      note: `Please note: ${brandName} is a fictional brand showcase and does not process online alcohol orders.`,
     },
     contactInfo: {
       eyebrow: "House Directory",
@@ -496,34 +353,7 @@ export const companyData: CompanyData = {
       socialHeading: "House Channels",
     },
     form: {
-      eyebrow: "Written Inquiry",
       heading: "Compose a Message",
-      description:
-        "Complete the form below to prepare a direct email inquiry to our configured concierge address.",
-      submissionMode: "mailto",
-      mailtoSubjectPrefix: `[${brandName} House Inquiry]`,
-      previewNotice:
-        "Frontend-only static mode: submitting opens your default mail client addressed to our concierge, without storing data on a server.",
-      fields: {
-        nameLabel: "Full Name",
-        namePlaceholder: "Alistair MacLeod",
-        emailLabel: "Email Address",
-        emailPlaceholder: "name@example.com",
-        subjectLabel: "Subject",
-        subjectPlaceholder: "Private tasting inquiry or editorial request",
-        messageLabel: "Message",
-        messagePlaceholder:
-          "Share the nature of your inquiry, preferred dates, or requested expressions...",
-        submitLabel: "Prepare Email Inquiry",
-        submittingLabel: "Preparing Inquiry...",
-      },
-      mailtoSuccessMessage:
-        "Your inquiry has been prepared for your email client. If it did not open automatically, please write directly to the concierge address listed beside this form.",
-      previewSuccessMessage:
-        "Preview mode: form validation succeeded. Configure an endpoint or mailto mode in companyData.ts for live delivery.",
-      endpointSuccessMessage: `Thank you. Your correspondence has been dispatched to the ${brandName} House desk.`,
-      errorMessage:
-        "We could not complete your request automatically. Please verify your entries or reach us directly by email.",
     },
     closing: {
       eyebrow: "Glenvoor House",
