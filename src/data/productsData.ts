@@ -91,11 +91,11 @@ export const productsData: WhiskyProduct[] = [
     id: `${idPrefix}-03`,
     slug: "kitoko-tangawizi",
     name: "Kitoko Tangawizi",
-    category: "Ginger Drink",
+    category: "Kitoko Tangawizi",
     shortDescription:
-      "A bold, refreshing ginger drink with real root fire. Fungola moko, fungola esengo—open one, open joy.",
+      "Kitoko Tangawizi—bold, with real ginger root fire. Fungola moko, fungola esengo—open one, open joy.",
     fullDescription:
-      "Kitoko Tangawizi brings together the warmth of fresh ginger root and a bright, sweet finish in a deep ruby bottle. Its name means beautiful ginger, and its promise is printed on every label: Fungola moko, fungola esengo.",
+      "Kitoko Tangawizi carries the warmth of fresh ginger root and a bright, sweet finish, bottled in deep ruby. Its name means beautiful ginger, and its promise is printed on every label: Fungola moko, fungola esengo.",
     primaryImage: "/images/product-kitoko-tangawizi-v3.webp",
     primaryImageAlt:
       "Kitoko Tangawizi deep red bottle with red cap and yellow ginger root label",
@@ -104,7 +104,7 @@ export const productsData: WhiskyProduct[] = [
     gallery: [
       {
         src: "/images/product-kitoko-tangawizi-v3.webp",
-        alt: "Kitoko Tangawizi ginger drink bottle glowing red against a dark background",
+        alt: "Kitoko Tangawizi bottle glowing red against a dark background",
         caption: "Ruby bottle with yellow ginger root label",
       },
     ],
@@ -118,9 +118,9 @@ export const productsData: WhiskyProduct[] = [
     signature: false,
     displayOrder: 3,
     availability: "Available",
-    seoTitle: "Kitoko Tangawizi | Ginger Drink",
+    seoTitle: "Kitoko Tangawizi",
     seoDescription:
-      "Meet Kitoko Tangawizi—a bold, refreshing ginger drink. Fungola moko, fungola esengo.",
+      "Meet Kitoko Tangawizi—bold, with real ginger root fire. Fungola moko, fungola esengo.",
     ogImage: "/images/product-kitoko-tangawizi-v3.webp",
   },
 ];
