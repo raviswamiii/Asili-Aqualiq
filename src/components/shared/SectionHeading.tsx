@@ -31,18 +31,18 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col ${alignClasses} ${className}`}>
       {eyebrow ? (
-        <span className="text-eyebrow text-[#B18A52] mb-4 inline-flex items-center gap-3">
-          <span className="h-px w-6 bg-[#B18A52]/60" aria-hidden="true" />
+        <span className="text-eyebrow text-gold mb-4 inline-flex items-center gap-3">
+          <span className="h-px w-6 bg-gold/60" aria-hidden="true" />
           <span>{eyebrow}</span>
         </span>
       ) : null}
 
-      <HeadingTag className={`${sizeClass} text-[#F2EBDD] text-balance`}>
+      <HeadingTag className={`${sizeClass} text-bone text-balance`}>
         {heading}
       </HeadingTag>
 
       {description ? (
-        <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#A69B89]">
+        <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-ash">
           {description}
         </p>
       ) : null}

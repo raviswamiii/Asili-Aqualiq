@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Barlow, Barlow_Condensed, Big_Shoulders } from "next/font/google";
 import { companyData } from "@/data/companyData";
 import { buildRootMetadata } from "@/lib/metadata";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,18 +8,25 @@ import { AgeVerification } from "@/components/layout/AgeVerification";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
+const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  weight: "variable",
+  variable: "--font-display-face",
   display: "swap",
 });
 
-const manrope = Manrope({
+const barlow = Barlow({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-manrope",
+  variable: "--font-body-face",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500"],
+  style: ["normal", "italic"],
+  variable: "--font-accent-face",
   display: "swap",
 });
 
@@ -31,9 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${manrope.variable} h-full antialiased`}
+      className={`${bigShoulders.variable} ${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-[#11100E] text-[#F2EBDD] selection:bg-[#B18A52]/30">
+      <body className="relative min-h-full flex flex-col bg-ink text-bone selection:bg-crimson/45">
         {enableFilmGrain ? (
           <div
             aria-hidden="true"

@@ -10,7 +10,7 @@ export function Footer() {
   const { brand, navigation, contactPage, footer } = companyData;
 
   return (
-    <footer className="relative border-t border-[#B18A52]/20 bg-[#1B1814] text-[#F2EBDD]">
+    <footer className="relative border-t border-gold/20 bg-smoke text-bone">
       <Container size="wide" className="py-12 sm:py-16 lg:py-20">
         <SectionTransition>
           <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
@@ -19,17 +19,17 @@ export function Footer() {
               <Link href="/" className="inline-block">
                 <BrandLogo showSubmark />
               </Link>
-              <p className="max-w-md text-sm leading-relaxed text-[#A69B89]">
+              <p className="max-w-md text-sm leading-relaxed text-ash">
                 {footer.brandStatement}
               </p>
-              <p className="text-xs tracking-[0.18em] uppercase text-[#B18A52]">
+              <p className="text-xs tracking-[0.18em] uppercase text-gold">
                 {brand.originLabel}
               </p>
             </div>
 
             {/* Navigation Column */}
             <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-eyebrow text-[#B18A52]">
+              <h2 className="text-eyebrow text-gold">
                 {footer.navigationHeading}
               </h2>
               <ul className="space-y-3 text-sm">
@@ -37,7 +37,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-[#A69B89] transition-colors duration-200 hover:text-[#D8C29B]"
+                      className="text-ash transition-colors duration-200 hover:text-gilt"
                     >
                       {item.label}
                     </Link>
@@ -48,14 +48,14 @@ export function Footer() {
 
             {/* Contact Column */}
             <div className="lg:col-span-3 space-y-4">
-              <h2 className="text-eyebrow text-[#B18A52]">
+              <h2 className="text-eyebrow text-gold">
                 {footer.contactHeading}
               </h2>
-              <div className="space-y-2.5 text-sm text-[#A69B89]">
+              <div className="space-y-2.5 text-sm text-ash">
                 <p>
                   <a
                     href={`mailto:${contactPage.contactInfo.email}`}
-                    className="transition-colors duration-200 hover:text-[#D8C29B]"
+                    className="transition-colors duration-200 hover:text-gilt"
                   >
                     {contactPage.contactInfo.email}
                   </a>
@@ -63,12 +63,12 @@ export function Footer() {
                 <p>
                   <a
                     href={`tel:${contactPage.contactInfo.phone.replace(/[^\d+]/g, "")}`}
-                    className="transition-colors duration-200 hover:text-[#D8C29B]"
+                    className="transition-colors duration-200 hover:text-gilt"
                   >
                     {contactPage.contactInfo.phone}
                   </a>
                 </p>
-                <address className="not-italic pt-1 leading-relaxed text-xs text-[#A69B89]/85">
+                <address className="not-italic pt-1 leading-relaxed text-xs text-ash/85">
                   {contactPage.contactInfo.addressLines.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -80,7 +80,7 @@ export function Footer() {
 
             {/* Social / Channels Column */}
             <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-eyebrow text-[#B18A52]">
+              <h2 className="text-eyebrow text-gold">
                 {footer.socialHeading}
               </h2>
               <ul className="flex flex-wrap items-center gap-3">
@@ -93,9 +93,9 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 sm:mt-12 lg:mt-14 border-t border-[#B18A52]/15 pt-6 sm:pt-7 lg:pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-10 sm:mt-12 lg:mt-14 border-t border-gold/15 pt-6 sm:pt-7 lg:pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
-              <p className="text-xs text-[#A69B89]">
+              <p className="text-xs text-ash">
                 {footer.copyrightPrefix} <CurrentYear /> {footer.copyrightSuffix}
               </p>
               

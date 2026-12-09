@@ -25,9 +25,9 @@ export function ProductCard({
   ].filter(Boolean);
 
   const cardContent = (
-    <article className="group relative flex h-full flex-col border border-[#B18A52]/20 bg-[#1B1814]/80 transition-colors duration-500 hover:border-[#B18A52]/65">
+    <article className="group relative flex h-full flex-col border border-gold/20 bg-smoke/80 transition-colors duration-500 hover:border-gold/65">
       {/* Consistent dark slate bottle stage */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#11100E] border-b border-[#B18A52]/15">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-ink border-b border-gold/15">
         <Image
           src={product.primaryImage}
           alt={product.primaryImageAlt}
@@ -37,10 +37,10 @@ export function ProductCard({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11100E]/55 via-transparent to-transparent opacity-60"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent opacity-60"
         />
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-          <span className="text-[10px] tracking-[0.22em] uppercase text-[#D8C29B] bg-[#11100E]/85 border border-[#B18A52]/25 px-3 py-1">
+          <span className="text-[10px] tracking-[0.22em] uppercase text-gilt bg-ink/85 border border-gold/25 px-3 py-1">
             {product.category}
           </span>
         </div>
@@ -49,22 +49,22 @@ export function ProductCard({
       {/* Editorial card body */}
       <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
-          <h3 className="font-editorial text-2xl sm:text-[1.75rem] leading-tight text-[#F2EBDD] group-hover:text-[#D8C29B] transition-colors duration-300">
+          <h3 className="font-editorial text-2xl sm:text-[1.75rem] leading-tight text-bone group-hover:text-gilt transition-colors duration-300">
             {product.name}
           </h3>
 
-          <p className="mt-3 text-sm leading-relaxed text-[#A69B89]">
+          <p className="mt-3 text-sm leading-relaxed text-ash">
             {product.shortDescription}
           </p>
 
           {metaItems.length > 0 ? (
-            <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#B18A52]/15 pt-4 text-xs text-[#A69B89]">
+            <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-gold/15 pt-4 text-xs text-ash">
               {metaItems
                 .slice(0, layoutVariant === "editorial" ? 2 : 3)
                 .map((item) => (
                   <div key={item} className="flex items-center gap-2">
                     <span
-                      className="h-1 w-1 rounded-full bg-[#B18A52]/70"
+                      className="h-1 w-1 rounded-full bg-gold/70"
                       aria-hidden="true"
                     />
                     <dd>{item}</dd>
@@ -75,10 +75,10 @@ export function ProductCard({
         </div>
 
         <div className="mt-6 pt-2">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-[#D8C29B] group-hover:text-[#F2EBDD] transition-colors min-h-[44px]">
+          <span className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-gilt group-hover:text-bone transition-colors min-h-[44px]">
             <span>{exploreLabel}</span>
             <ArrowRight
-              className="h-3.5 w-3.5 text-[#B18A52] transition-transform duration-300 group-hover:translate-x-1.5"
+              className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-1.5"
               aria-hidden="true"
             />
           </span>
@@ -92,7 +92,7 @@ export function ProductCard({
       <button
         type="button"
         onClick={() => onExplore(product)}
-        className="block w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+        className="block w-full h-full text-left cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-gilt"
       >
         {cardContent}
       </button>
@@ -103,7 +103,7 @@ export function ProductCard({
     return (
       <Link
         href={href}
-        className="block h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#D8C29B]"
+        className="block h-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-gilt"
       >
         {cardContent}
       </Link>

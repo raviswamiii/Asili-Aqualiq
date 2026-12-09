@@ -7,7 +7,7 @@ export function ContactClosingSection() {
   const { closing } = companyData.contactPage;
 
   return (
-    <section className="relative overflow-hidden border-t border-[#B18A52]/15 bg-[#11100E] py-14 sm:py-20 lg:py-32">
+    <section className="relative overflow-hidden border-t border-gold/15 bg-ink py-14 sm:py-20 lg:py-32">
       <div className="absolute inset-0">
         <Image
           src={closing.image}
@@ -18,17 +18,17 @@ export function ContactClosingSection() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#11100E] via-[#11100E]/65 to-[#1B1814]"
+          className="absolute inset-0 bg-gradient-to-b from-ink via-ink/65 to-smoke"
         />
       </div>
 
       <Container size="wide" className="relative z-10 text-center">
         <SectionTransition>
-          <p className="text-eyebrow text-[#B18A52] mb-4">{closing.eyebrow}</p>
-          <h2 className="text-section text-[#F2EBDD] lg:whitespace-nowrap">
+          <p className="text-eyebrow text-gold mb-4">{closing.eyebrow}</p>
+          <h2 className="text-section text-bone lg:whitespace-nowrap">
             {closing.heading}
           </h2>
-          <p className="mx-auto mt-5 max-w-lg text-sm sm:text-base text-[#A69B89]">
+          <p className="mx-auto mt-5 max-w-lg text-sm sm:text-base text-ash">
             {closing.description}
           </p>
         </SectionTransition>

@@ -1,0 +1,172 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link "Asili Aqua Scotch Whisky House Crest" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e6]:
+          - img "Asili Aqua Scotch Whisky House Crest" [ref=f2e7]
+          - generic [ref=f2e8]: ASILI AQUA
+      - navigation "Primary navigation" [ref=f2e10]:
+        - link "Home" [ref=f2e11] [cursor=pointer]:
+          - /url: /
+        - link "About" [ref=f2e12] [cursor=pointer]:
+          - /url: /about
+        - link "Collection" [ref=f2e13] [cursor=pointer]:
+          - /url: /collection
+        - link "Contact" [ref=f2e15] [cursor=pointer]:
+          - /url: /contact
+  - main [ref=f2e16]:
+    - region "The Collection" [ref=f2e17]:
+      - img "Asili Aqua flagship whisky bottle illuminated on dark stone surface" [ref=f2e20]
+      - generic [ref=f2e24]:
+        - paragraph [ref=f2e25]:
+          - generic [ref=f2e27]: The Collection
+        - heading "Expressions of Silence & Oak." [level=1] [ref=f2e28]
+        - paragraph [ref=f2e29]: A quiet study in amber and oak.
+        - paragraph [ref=f2e30]: An editorial archive of our bottlings—whiskey, waragi gin, and ginger—each defined by bold character and balance.
+        - generic [ref=f2e31]:
+          - button "Bottling Archive" [ref=f2e32] [cursor=pointer]
+          - link "Private House Inquiry" [ref=f2e36] [cursor=pointer]:
+            - /url: /contact
+    - region "Signature & Reserve Releases" [ref=f2e38]:
+      - generic [ref=f2e39]:
+        - generic [ref=f2e40]:
+          - generic [ref=f2e41]:
+            - paragraph [ref=f2e42]:
+              - generic [ref=f2e44]: Bottling Archive
+            - heading "Signature & Reserve Releases" [level=2] [ref=f2e45]
+            - paragraph [ref=f2e46]: Select any bottling to open its complete sensory dossier, cask lineage, and macro photography.
+          - tablist "Filter by Expression" [ref=f2e47]:
+            - tab "All Expressions" [selected] [ref=f2e48] [cursor=pointer]
+            - tab "Blended Malt Whiskey" [ref=f2e50] [cursor=pointer]
+            - tab "Waragi Gin" [ref=f2e52] [cursor=pointer]
+            - tab "Ginger Drink" [ref=f2e54] [cursor=pointer]
+        - generic [ref=f2e56]:
+          - button [ref=f2e57] [cursor=pointer]:
+            - article [ref=f2e58]:
+              - generic [ref=f2e59]:
+                - img "Oui Kifaru Gold 90 ml glass flask of amber whiskey with black and gold rhino crest label" [ref=f2e60]
+                - generic [ref=f2e61]: Blended Malt Whiskey
+              - generic [ref=f2e63]:
+                - generic [ref=f2e64]:
+                  - heading "Oui Kifaru Gold" [level=3] [ref=f2e65]
+                  - paragraph [ref=f2e66]: A premium blended malt whiskey in a pocket flask—deep golden amber marked by the charging Kifaru rhino crest.
+                  - generic [ref=f2e67]:
+                    - definition [ref=f2e70]: Premium Blend
+                    - definition [ref=f2e73]: Blended Malt
+                    - definition [ref=f2e76]: 90 ml
+                - generic [ref=f2e77]: Explore Details
+          - button [ref=f2e82] [cursor=pointer]:
+            - article [ref=f2e83]:
+              - generic [ref=f2e84]:
+                - img "Mambo Waragi Gin 300 ml clear bottle with red cap and red and gold crowned lion label" [ref=f2e85]
+                - generic [ref=f2e86]: Waragi Gin
+              - generic [ref=f2e88]:
+                - generic [ref=f2e89]:
+                  - heading "Mambo Waragi Gin" [level=3] [ref=f2e90]
+                  - paragraph [ref=f2e91]: A crisp, clear waragi gin under the crowned lion—distilled from grain in Nairobi. Le pouvoir est en toi.
+                  - generic [ref=f2e92]:
+                    - definition [ref=f2e95]: Premium Quality
+                    - definition [ref=f2e98]: Distilled from Grain
+                    - definition [ref=f2e101]: 300 ml
+                - generic [ref=f2e102]: Explore Details
+          - button [ref=f2e107] [cursor=pointer]:
+            - article [ref=f2e108]:
+              - generic [ref=f2e109]:
+                - img "Kitoko Tangawizi deep red bottle with red cap and yellow ginger root label" [ref=f2e110]
+                - generic [ref=f2e111]: Ginger Drink
+              - generic [ref=f2e113]:
+                - generic [ref=f2e114]:
+                  - heading "Kitoko Tangawizi" [level=3] [ref=f2e115]
+                  - paragraph [ref=f2e116]: A bold, refreshing ginger drink with real root fire. Fungola moko, fungola esengo—open one, open joy.
+                  - definition [ref=f2e120]: Ginger Root
+                - generic [ref=f2e121]: Explore Details
+    - generic [ref=f2e128]:
+      - generic [ref=f2e129]:
+        - img "Macro study of faceted crystal decanter glass and crystal stopper catching warm amber light over dark charred oak" [ref=f2e131]
+        - generic [ref=f2e132]:
+          - img "Oui Kifaru Gold 90 ml glass flask of amber whiskey with black and gold rhino crest label" [ref=f2e134]
+          - generic [ref=f2e135]:
+            - paragraph [ref=f2e136]: Blended Malt Whiskey
+            - heading "Oui Kifaru Gold" [level=3] [ref=f2e137]
+            - paragraph [ref=f2e138]: Blended Malt
+      - generic [ref=f2e139]:
+        - generic [ref=f2e140]:
+          - generic [ref=f2e141]: Signature Showcase
+          - heading "Detail in light, glass, and amber." [level=2] [ref=f2e144]
+          - paragraph [ref=f2e145]: A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.
+        - paragraph [ref=f2e146]: Oui Kifaru Gold pairs a bold rhino emblem with a smooth premium blended malt. Bottled in a compact 90 ml glass flask with a black and gold label, it is built to travel and made to be shared.
+        - generic [ref=f2e147]:
+          - generic [ref=f2e148]:
+            - paragraph [ref=f2e149]: Aroma
+            - paragraph [ref=f2e150]: Warm honeyed malt, vanilla, and light toasted oak.
+          - generic [ref=f2e151]:
+            - paragraph [ref=f2e152]: Palate
+            - paragraph [ref=f2e153]: Rich golden malt, caramel, dried fruit, and gentle spice.
+          - generic [ref=f2e154]:
+            - paragraph [ref=f2e155]: Finish
+            - paragraph [ref=f2e156]: Smooth and warming with a lingering oak sweetness.
+        - link "Private House Inquiry" [ref=f2e158] [cursor=pointer]:
+          - /url: /contact
+    - generic [ref=f2e162]:
+      - img "Golden amber light rippling across dark obsidian stone in deep shadow" [ref=f2e164]
+      - generic [ref=f2e167]:
+        - paragraph [ref=f2e168]: House Concierge
+        - heading "Wish to explore our archive?" [level=2] [ref=f2e169]
+        - paragraph [ref=f2e170]: Asili Aqua does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.
+  - contentinfo [ref=f2e171]:
+    - generic [ref=f2e173]:
+      - generic [ref=f2e174]:
+        - generic [ref=f2e175]:
+          - link "Asili Aqua Scotch Whisky House Crest ASILI AQUA SCOTCH WHISKY HOUSE" [ref=f2e176] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f2e177]:
+              - img "Asili Aqua Scotch Whisky House Crest" [ref=f2e178]
+              - generic [ref=f2e179]:
+                - generic [ref=f2e180]: ASILI AQUA
+                - generic [ref=f2e181]: SCOTCH WHISKY HOUSE
+          - paragraph [ref=f2e182]: A fictional luxury Scotch whisky house dedicated to patient oak maturation, quiet design, and enduring character.
+          - paragraph [ref=f2e183]: Glenvoor Valley · Fictional Placeholder Estate
+        - generic [ref=f2e184]:
+          - heading "Navigation" [level=2] [ref=f2e185]
+          - list [ref=f2e186]:
+            - listitem [ref=f2e187]:
+              - link "Home" [ref=f2e188] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f2e189]:
+              - link "About" [ref=f2e190] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f2e191]:
+              - link "Collection" [ref=f2e192] [cursor=pointer]:
+                - /url: /collection
+            - listitem [ref=f2e193]:
+              - link "Contact" [ref=f2e194] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f2e195]:
+          - heading "House Desk" [level=2] [ref=f2e196]
+          - generic [ref=f2e197]:
+            - paragraph [ref=f2e198]:
+              - link "concierge@asiliaqua.example" [ref=f2e199] [cursor=pointer]:
+                - /url: mailto:concierge@asiliaqua.example
+            - paragraph [ref=f2e200]:
+              - link "+44 (0) 1463 000 184" [ref=f2e201] [cursor=pointer]:
+                - /url: tel:+4401463000184
+            - generic [ref=f2e202]:
+              - generic [ref=f2e203]: Asili Aqua House, Glenvoor Road
+              - generic [ref=f2e204]: Inverness-shire IV00 1AA (Placeholder)
+              - generic [ref=f2e205]: Northern Highlands, Scotland
+        - generic [ref=f2e206]:
+          - heading "Channels" [level=2] [ref=f2e207]
+          - list [ref=f2e208]:
+            - listitem [ref=f2e209]:
+              - link "Instagram" [ref=f2e210] [cursor=pointer]:
+                - /url: https://instagram.com/asili-aqua-placeholder
+            - listitem [ref=f2e214]:
+              - link "Editorial Journal" [ref=f2e215] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f2e218]:
+              - link "LinkedIn" [ref=f2e219] [cursor=pointer]:
+                - /url: https://linkedin.com/company/asili-aqua-placeholder
+      - paragraph [ref=f2e226]: © 2026 Asili Aqua House. Fictional brand showcase.
+  - button "Open Next.js Dev Tools" [ref=f2e232] [cursor=pointer]
+  - alert [ref=f2e236]

@@ -10,7 +10,7 @@ export function CraftsmanshipStorySection() {
   return (
     <section
       aria-label={craftsmanshipStory.eyebrow}
-      className="relative border-t border-[#B18A52]/15 bg-[#11100E] py-20 sm:py-28 lg:py-32"
+      className="relative border-t border-gold/15 bg-ink py-20 sm:py-28 lg:py-32"
     >
       <Container size="wide">
         <SectionHeading
@@ -22,7 +22,7 @@ export function CraftsmanshipStorySection() {
         <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {stages.map((stage) => (
             <article key={stage.number} className="space-y-4">
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#B18A52]/20 bg-[#1B1814]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-gold/20 bg-smoke">
                 <Image
                   src={stage.image}
                   alt={stage.imageAlt}
@@ -32,16 +32,16 @@ export function CraftsmanshipStorySection() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#B18A52]/15 pb-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-gold/15 pb-3">
                 <div className="flex items-baseline gap-3">
-                  <span className="text-xs tracking-[0.2em] text-[#B18A52]">
+                  <span className="text-xs tracking-[0.2em] text-gold">
                     {stage.number}
                   </span>
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#F2EBDD]">
+                  <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
                     {stage.title}
                   </h3>
                 </div>
-                <p className="text-xs tracking-[0.14em] uppercase text-[#A69B89]">
+                <p className="text-xs tracking-[0.14em] uppercase text-ash">
                   {stage.subtitle}
                 </p>
               </div>

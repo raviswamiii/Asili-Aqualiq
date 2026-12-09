@@ -1,27 +1,45 @@
 @import "tailwindcss";
 
+/*
+ * Back-bar palette, drawn from the house labels:
+ * ink-black glass, label gold, gilt foil, Mambo crimson.
+ * Cool neutrals replace the old warm browns so nothing reads as coffee.
+ */
 :root {
-  --bg-main: #11100e;
-  --bg-secondary: #1b1814;
-  --bg-surface: #252019;
-  --accent-primary: #b18a52;
-  --accent-champagne: #d8c29b;
-  --text-main: #f2ebdd;
-  --text-secondary: #a69b89;
-  --border-subtle: rgba(177, 138, 82, 0.22);
-  --border-faint: rgba(216, 194, 155, 0.12);
+  --bg-main: #09090b; /* ink: bar-shelf black */
+  --bg-secondary: #121215; /* smoke: raised panels */
+  --bg-surface: #1b1b20; /* cellar: inputs and chips */
+  --accent-primary: #c99a2e; /* gold: label gold, rules and icons */
+  --accent-champagne: #f0c24b; /* gilt: bright foil for small accents */
+  --accent-crimson: #c8102e; /* crimson: Mambo cap red, used sparingly */
+  --text-main: #f3f1ec; /* bone */
+  --text-secondary: #9c9aa4; /* ash */
+  --text-soft: #e2e0e6; /* mist */
+  --border-subtle: rgba(201, 154, 46, 0.24);
+  --border-faint: rgba(243, 241, 236, 0.1);
+  --foil: linear-gradient(
+    176deg,
+    #fde9a6 0%,
+    #f0c24b 34%,
+    #a8761c 58%,
+    #e9b947 78%,
+    #fbe08c 100%
+  );
 }
 
 @theme inline {
-  --color-obsidian: var(--bg-main);
-  --color-walnut: var(--bg-secondary);
-  --color-espresso: var(--bg-surface);
-  --color-bronze: var(--accent-primary);
-  --color-champagne: var(--accent-champagne);
-  --color-parchment: var(--text-main);
-  --color-stone: var(--text-secondary);
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --color-ink: var(--bg-main);
+  --color-smoke: var(--bg-secondary);
+  --color-cellar: var(--bg-surface);
+  --color-gold: var(--accent-primary);
+  --color-gilt: var(--accent-champagne);
+  --color-crimson: var(--accent-crimson);
+  --color-bone: var(--text-main);
+  --color-ash: var(--text-secondary);
+  --color-mist: var(--text-soft);
+  --font-display: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
+  --font-body: var(--font-body-face), system-ui, sans-serif;
+  --font-accent: var(--font-accent-face), var(--font-body-face), sans-serif;
 }
 
 html {
@@ -41,47 +59,110 @@ body {
   overflow-x: clip;
 }
 
-/* Editorial typography hierarchy using CSS clamp() */
+/* Display type: condensed back-bar signage, always set in caps */
 .font-editorial {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Condensed caps need more size than the old serif to hold the same presence */
+h1.font-editorial {
+  font-weight: 800;
+  font-size: clamp(2.75rem, 12vw, 4.25rem);
+  line-height: 0.9;
+}
+
+@media (min-width: 640px) {
+  h1.font-editorial {
+    font-size: clamp(3.5rem, 7.8vw, 5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  h1.font-editorial {
+    font-size: clamp(4.25rem, 7vw, 7rem);
+  }
+}
+
+/* Running copy set in the display style: condensed sentence case, not shouted caps */
+p.font-editorial,
+blockquote.font-editorial,
+a[href^="mailto:"].font-editorial,
+a[href^="tel:"].font-editorial {
+  font-family: var(--font-accent);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.005em;
+}
+
+/* Taglines and pull quotes: condensed italic, never a faux-italic display */
+.font-editorial.italic {
+  font-family: var(--font-accent);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.005em;
 }
 
 .text-hero {
   font-family: var(--font-display);
   font-size: clamp(3rem, 7.2vw, 7rem);
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .text-section {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.4vw, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .text-product {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.7vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .text-eyebrow {
   font-family: var(--font-body);
   font-size: clamp(0.625rem, 0.6rem + 0.12vw, 0.75rem);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Subtle film grain texture overlay */
+/* Signature: embossed gold-foil fill, as on the OUI and MAMBO labels */
+.text-foil {
+  background-image: var(--foil);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55));
+}
+
+@media (forced-colors: active) {
+  .text-foil {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+/* Fine neutral grain, like light through bottle glass */
 .film-grain-overlay {
-  background-image: radial-gradient(rgba(216, 194, 155, 0.06) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(243, 241, 236, 0.035) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -109,12 +190,12 @@ body,
 }
 
 ::selection {
-  background-color: rgba(177, 138, 82, 0.32);
-  color: #f2ebdd;
+  background-color: rgba(200, 16, 46, 0.45);
+  color: #f3f1ec;
 }
 
 :focus-visible {
-  outline: 1px solid #d8c29b;
+  outline: 1px solid #f0c24b;
   outline-offset: 3px;
 }
 

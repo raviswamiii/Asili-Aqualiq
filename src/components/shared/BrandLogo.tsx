@@ -37,14 +37,14 @@ export function BrandLogo({
 
       <span className="flex flex-col leading-none text-left">
         <span
-          className={`font-editorial tracking-[0.22em] text-[#F2EBDD] uppercase whitespace-nowrap ${
+          className={`font-editorial tracking-[0.22em] text-bone uppercase whitespace-nowrap ${
             compact ? "text-base sm:text-lg lg:text-xl" : "text-lg sm:text-xl"
           }`}
         >
           {logo.wordmark}
         </span>
         {showSubmark ? (
-          <span className="mt-1.5 text-[9px] tracking-[0.28em] text-[#A69B89] uppercase whitespace-nowrap">
+          <span className="mt-1.5 text-[9px] tracking-[0.28em] text-ash uppercase whitespace-nowrap">
             {logo.submark}
           </span>
         ) : null}

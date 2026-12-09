@@ -15,12 +15,12 @@ export function SignatureShowcaseSection() {
   if (!featured) return null;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-12 sm:py-16 lg:py-40 overflow-hidden">
+    <section className="relative border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-40 overflow-hidden">
       <Container size="wide">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14 items-center">
           {/* Left: Full Uncropped Flagship Bottle & Studio Detail */}
           <SectionTransition className="lg:col-span-6 space-y-6">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#B18A52]/25 bg-[#11100E]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-gold/25 bg-ink">
               <Image
                 src={signatureShowcase.macroImage}
                 alt={signatureShowcase.macroImageAlt}
@@ -31,7 +31,7 @@ export function SignatureShowcaseSection() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-              <div className="relative aspect-[3/4] overflow-hidden border border-[#B18A52]/20 bg-[#11100E]">
+              <div className="relative aspect-[3/4] overflow-hidden border border-gold/20 bg-ink">
                 <Image
                   src={featured.bottleImage}
                   alt={featured.primaryImageAlt}
@@ -41,14 +41,14 @@ export function SignatureShowcaseSection() {
                 />
               </div>
               <div className="space-y-3">
-                <p className="text-eyebrow text-[#B18A52]">
+                <p className="text-eyebrow text-gold">
                   {featured.category}
                 </p>
-                <h3 className="font-editorial text-2xl sm:text-3xl text-[#F2EBDD]">
+                <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
                   {featured.name}
                 </h3>
                 {featured.caskType ? (
-                  <p className="text-xs leading-relaxed text-[#A69B89]">
+                  <p className="text-xs leading-relaxed text-ash">
                     {featured.caskType}
                   </p>
                 ) : null}
@@ -64,32 +64,32 @@ export function SignatureShowcaseSection() {
               description={signatureShowcase.description}
             />
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#D8C29B]">
+            <p className="text-sm sm:text-base leading-relaxed text-gilt">
               {featured.fullDescription}
             </p>
 
-            <div className="divide-y divide-[#B18A52]/20 border-y border-[#B18A52]/20">
+            <div className="divide-y divide-gold/20 border-y border-gold/20">
               <div className="py-4">
-                <p className="text-eyebrow text-[#B18A52]">
+                <p className="text-eyebrow text-gold">
                   {collection.modalLabels.aroma}
                 </p>
-                <p className="mt-1.5 text-sm text-[#F2EBDD]/90">
+                <p className="mt-1.5 text-sm text-bone/90">
                   {featured.aroma}
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-[#B18A52]">
+                <p className="text-eyebrow text-gold">
                   {collection.modalLabels.flavour}
                 </p>
-                <p className="mt-1.5 text-sm text-[#F2EBDD]/90">
+                <p className="mt-1.5 text-sm text-bone/90">
                   {featured.flavour}
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-[#B18A52]">
+                <p className="text-eyebrow text-gold">
                   {collection.modalLabels.finish}
                 </p>
-                <p className="mt-1.5 text-sm text-[#F2EBDD]/90">
+                <p className="mt-1.5 text-sm text-bone/90">
                   {featured.finish}
                 </p>
               </div>

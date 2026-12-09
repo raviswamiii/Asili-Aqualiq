@@ -66,7 +66,7 @@ export function SocialChannelLink({
   social,
   ariaLabel = social.label,
   title = social.label,
-  className = "inline-flex h-10 w-10 items-center justify-center border border-[#B18A52]/25 bg-[#11100E]/70 text-[#A69B89] transition-colors duration-200 hover:border-[#B18A52] hover:text-[#D8C29B]",
+  className = "inline-flex h-10 w-10 items-center justify-center border border-gold/25 bg-ink/70 text-ash transition-colors duration-200 hover:border-gold hover:text-gilt",
 }: SocialChannelLinkProps) {
   if (social.href.startsWith("http")) {
     return (

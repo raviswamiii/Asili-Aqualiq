@@ -9,7 +9,7 @@ export function BrandIntroSection() {
   const { brandIntroduction } = companyData.home;
 
   return (
-    <section className="relative border-t border-[#B18A52]/15 bg-[#1B1814] py-12 sm:py-16 lg:py-40">
+    <section className="relative border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-40">
       <Container size="wide">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Asymmetric Typography */}
@@ -20,11 +20,11 @@ export function BrandIntroSection() {
               size="section"
             />
 
-            <p className="mt-5 sm:mt-6 lg:mt-8 font-editorial text-2xl sm:text-3xl leading-snug text-[#D8C29B]">
+            <p className="mt-5 sm:mt-6 lg:mt-8 font-editorial text-2xl sm:text-3xl leading-snug text-gilt">
               {brandIntroduction.statement}
             </p>
 
-            <p className="mt-4 sm:mt-5 lg:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#A69B89]">
+            <p className="mt-4 sm:mt-5 lg:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-ash">
               {brandIntroduction.body}
             </p>
 

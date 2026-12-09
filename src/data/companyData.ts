@@ -59,18 +59,18 @@ export const companyData: CompanyData = {
   },
   theme: {
     palette: {
-      mainBackground: "#11100E",
-      secondaryBackground: "#1B1814",
-      surface: "#252019",
-      primaryAccent: "#B18A52",
-      champagneAccent: "#D8C29B",
-      mainText: "#F2EBDD",
-      secondaryText: "#A69B89",
-      borderSubtle: "rgba(177, 138, 82, 0.22)",
+      mainBackground: "#09090B",
+      secondaryBackground: "#121215",
+      surface: "#1B1B20",
+      primaryAccent: "#C99A2E",
+      champagneAccent: "#F0C24B",
+      mainText: "#F3F1EC",
+      secondaryText: "#9C9AA4",
+      borderSubtle: "rgba(201, 154, 46, 0.24)",
     },
     fonts: {
-      display: "Cormorant Garamond",
-      body: "Manrope",
+      display: "Big Shoulders",
+      body: "Barlow",
     },
     visualSettings: {
       enableFilmGrain: true,
@@ -588,7 +588,7 @@ export const companyData: CompanyData = {
         ogTitle: `The ${brandName} Collection — Whisky Expressions`,
         ogDescription:
           "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
-        ogImage: "/images/product-oui-kifaru-gold-v2.webp",
+        ogImage: "/images/product-oui-kifaru-gold-v3.webp",
         canonicalPath: "/collection",
       },
       contact: {

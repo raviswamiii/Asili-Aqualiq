@@ -74,19 +74,19 @@ export function ProductsCatalogSections() {
       {/* Unified Curated Collection & Expression Filter */}
       <section
         aria-label={collection.heading}
-        className="border-t border-[#B18A52]/15 bg-[#11100E] py-12 sm:py-16 lg:pt-24 lg:pb-24"
+        className="border-t border-gold/15 bg-ink py-12 sm:py-16 lg:pt-24 lg:pb-24"
       >
         <Container size="wide">
-          <div className="flex flex-col gap-5 sm:gap-6 border-b border-[#B18A52]/15 pb-5 sm:pb-7 xl:flex-row xl:items-end xl:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 border-b border-gold/15 pb-5 sm:pb-7 xl:flex-row xl:items-end xl:justify-between">
             <div className="max-w-xl">
-              <p className="text-eyebrow text-[#B18A52] mb-2 inline-flex items-center gap-3">
-                <span className="h-px w-6 bg-[#B18A52]/70" aria-hidden="true" />
+              <p className="text-eyebrow text-gold mb-2 inline-flex items-center gap-3">
+                <span className="h-px w-6 bg-gold/70" aria-hidden="true" />
                 <span>{collection.eyebrow}</span>
               </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-[#F2EBDD]">
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-bone">
                 {collection.heading}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A69B89]">
+              <p className="mt-2.5 text-sm leading-relaxed text-ash">
                 {collection.description}
               </p>
             </div>
@@ -107,8 +107,8 @@ export function ProductsCatalogSections() {
                     onClick={() => setSelectedCategory(category)}
                     className={`relative min-h-[40px] sm:min-h-[42px] px-2 sm:px-4 py-2 text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.18em] uppercase border text-center flex items-center justify-center whitespace-nowrap transition-colors duration-300 cursor-pointer ${
                       isActive
-                        ? "border-[#B18A52] bg-[#B18A52]/20 text-[#F2EBDD]"
-                        : "border-[#B18A52]/20 bg-[#1B1814]/60 text-[#A69B89] hover:border-[#B18A52]/50 hover:text-[#D8C29B]"
+                        ? "border-gold bg-gold/20 text-bone"
+                        : "border-gold/20 bg-smoke/60 text-ash hover:border-gold/50 hover:text-gilt"
                     }`}
                   >
                     <span>{category}</span>
@@ -130,8 +130,8 @@ export function ProductsCatalogSections() {
               ))}
             </div>
           ) : (
-            <div className="mt-8 border border-[#B18A52]/20 bg-[#1B1814] p-10 text-center">
-              <p className="text-sm text-[#A69B89]">
+            <div className="mt-8 border border-gold/20 bg-smoke p-10 text-center">
+              <p className="text-sm text-ash">
                 {categoryConfig.emptyMessage}
               </p>
             </div>
