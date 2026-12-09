@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { scrollToElement } from "@/lib/scroll";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
@@ -25,9 +26,7 @@ export function ProductsHeroSection() {
   ];
 
   const scrollToCollection = () => {
-    sectionRef.current?.nextElementSibling?.scrollIntoView({
-      behavior: "smooth",
-    });
+    scrollToElement(sectionRef.current?.nextElementSibling);
   };
 
   return (

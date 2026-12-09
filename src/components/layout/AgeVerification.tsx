@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { lockScroll } from "@/lib/scroll";
 import { AnimatePresence, motion } from "motion/react";
 import { companyData } from "@/data/companyData";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -42,11 +43,7 @@ export function AgeVerification() {
 
   useEffect(() => {
     if (gateState === "open" || gateState === "declined") {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
+      return lockScroll();
     }
   }, [gateState]);
 

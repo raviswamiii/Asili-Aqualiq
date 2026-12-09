@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AgeVerification } from "@/components/layout/AgeVerification";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const bigShoulders = Big_Shoulders({
@@ -38,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bigShoulders.variable} ${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
+      className={`${bigShoulders.variable} ${barlow.variable} ${barlowCondensed.variable} antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-paper text-ink selection:bg-crimson/45">
+      <body className="relative min-h-screen flex flex-col bg-paper text-ink selection:bg-crimson/45">
         {enableFilmGrain ? (
           <div
             aria-hidden="true"

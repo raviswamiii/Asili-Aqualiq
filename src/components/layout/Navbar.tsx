@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { lockScroll } from "@/lib/scroll";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -54,11 +55,7 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
+    return lockScroll();
   }, [mobileOpen]);
 
   const { items, mobileOpenLabel, mobileCloseLabel } =

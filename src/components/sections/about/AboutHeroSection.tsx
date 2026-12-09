@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { scrollToElement } from "@/lib/scroll";
 import { companyData } from "@/data/companyData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
@@ -16,9 +17,7 @@ export function AboutHeroSection() {
     useHeroChoreography();
 
   const scrollToPhilosophy = () => {
-    sectionRef.current?.nextElementSibling?.scrollIntoView({
-      behavior: "smooth",
-    });
+    scrollToElement(sectionRef.current?.nextElementSibling);
   };
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { lockScroll } from "@/lib/scroll";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -29,11 +30,7 @@ export function ProductDetailModal({
   useEffect(() => {
     if (!product) return;
 
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    document.documentElement.dataset.modalOpen = "true";
+    const unlockScroll = lockScroll();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -43,9 +40,7 @@ export function ProductDetailModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      delete document.documentElement.dataset.modalOpen;
+      unlockScroll();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [product, onClose]);
