@@ -82,13 +82,13 @@ export function AgeVerification() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/96 backdrop-blur-md px-5 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-paper/96 backdrop-blur-md px-5 py-8"
         >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-lg border border-gold/35 bg-smoke p-8 sm:p-12 text-center shadow-2xl"
+          className="relative w-full max-w-lg border border-line/35 bg-panel p-8 sm:p-12 text-center shadow-2xl"
         >
           <div className="mb-8 flex justify-center">
             <BrandLogo showSubmark />
@@ -96,16 +96,16 @@ export function AgeVerification() {
 
           {gateState === "open" ? (
             <>
-              <p className="text-eyebrow text-gold mb-3">
+              <p className="text-eyebrow text-accent mb-3">
                 {config.eyebrow} · {config.minimumAge}+
               </p>
               <h2
                 id="age-gate-heading"
-                className="font-editorial text-3xl sm:text-4xl text-bone"
+                className="font-editorial text-3xl sm:text-4xl text-ink"
               >
                 {config.heading}
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ash">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 {config.message}
               </p>
 
@@ -113,40 +113,40 @@ export function AgeVerification() {
                 <button
                   type="button"
                   onClick={handleConfirm}
-                  className="min-h-[46px] flex-1 border border-gold/80 bg-gold/20 px-6 py-3 text-xs tracking-[0.2em] uppercase text-bone transition-colors hover:bg-gold/35 hover:border-gilt cursor-pointer"
+                  className="min-h-[46px] flex-1 border border-line/80 bg-accent/20 px-6 py-3 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:bg-accent/35 hover:border-gold cursor-pointer"
                 >
                   {config.confirmLabel}
                 </button>
                 <button
                   type="button"
                   onClick={handleDecline}
-                  className="min-h-[46px] flex-1 border border-gilt/20 bg-transparent px-6 py-3 text-xs tracking-[0.2em] uppercase text-ash transition-colors hover:border-gilt/50 hover:text-bone cursor-pointer"
+                  className="min-h-[46px] flex-1 border border-line/20 bg-transparent px-6 py-3 text-xs tracking-[0.2em] uppercase text-muted transition-colors hover:border-line/50 hover:text-ink cursor-pointer"
                 >
                   {config.declineLabel}
                 </button>
               </div>
 
-              <p className="mt-6 text-xs text-ash/75">{config.notice}</p>
+              <p className="mt-6 text-xs text-muted/75">{config.notice}</p>
             </>
           ) : (
             <>
-              <p className="text-eyebrow text-gold mb-3">
+              <p className="text-eyebrow text-accent mb-3">
                 {config.eyebrow}
               </p>
               <h2
                 id="age-gate-heading"
-                className="font-editorial text-3xl sm:text-4xl text-bone"
+                className="font-editorial text-3xl sm:text-4xl text-ink"
               >
                 {config.declinedHeading}
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ash">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 {config.declinedMessage}
               </p>
               <div className="mt-8">
                 <button
                   type="button"
                   onClick={() => setSessionOverride("open")}
-                  className="min-h-[44px] border border-gilt/25 px-6 py-3 text-xs tracking-[0.2em] uppercase text-gilt transition-colors hover:border-gold cursor-pointer"
+                  className="min-h-[44px] border border-line/25 px-6 py-3 text-xs tracking-[0.2em] uppercase text-gold transition-colors hover:border-accent cursor-pointer"
                 >
                   {config.reconsiderLabel}
                 </button>

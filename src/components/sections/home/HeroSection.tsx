@@ -139,7 +139,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-ink pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:pt-40 lg:pb-12 xl:pt-44 xl:pb-16"
+      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-paper pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:pt-40 lg:pb-12 xl:pt-44 xl:pb-16"
     >
       {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div
@@ -160,11 +160,11 @@ export function HeroSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/30 md:from-ink md:via-ink/55 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-paper/85 via-paper/25 md:from-paper md:via-paper/45 md:via-[34%] to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 via-[45%] to-ink/20 md:via-ink/30 md:via-[50%] md:to-ink/45"
+            className="absolute inset-0 bg-gradient-to-t from-paper via-paper/75 via-[42%] to-transparent md:from-paper/70 md:via-transparent md:via-[24%] md:to-transparent"
           />
         </div>
       </div>
@@ -179,7 +179,7 @@ export function HeroSection() {
           >
             <span
               aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-transparent via-gold/65 to-gilt/90"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-transparent via-accent/65 to-gold/90"
             />
             <Image
               src="/images/brand-logo.png"
@@ -187,11 +187,11 @@ export function HeroSection() {
               width={357}
               height={499}
               priority
-              className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain drop-shadow-[0_6px_22px_rgba(201,154,46,0.3)]"
+              className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain"
             />
             <span
               aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-transparent via-gold/65 to-gilt/90"
+              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-transparent via-accent/65 to-gold/90"
             />
           </div>
         </Container>
@@ -202,13 +202,13 @@ export function HeroSection() {
         <div className="max-w-lg md:max-w-md lg:max-w-2xl text-left">
           <p
             ref={eyebrowRef}
-            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-gold mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
+            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-accent mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
           >
-            <span className="h-px w-5 sm:w-8 bg-gold/75" aria-hidden="true" />
+            <span className="h-px w-5 sm:w-8 bg-accent/75" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
           </p>
 
-          <h1 className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-bone">
+          <h1 className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-ink">
             {hero.headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-0.5 sm:pb-1">
                 <span
@@ -225,14 +225,14 @@ export function HeroSection() {
 
           <p
             ref={supportingRef}
-            className="mt-2.5 sm:mt-3.5 lg:mt-5 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gilt leading-snug"
+            className="mt-2.5 sm:mt-3.5 lg:mt-5 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gold leading-snug"
           >
             {hero.supportingHeadline}
           </p>
 
           <p
             ref={bodyRef}
-            className="mt-2.5 sm:mt-3 lg:mt-3.5 max-w-md text-[13.5px] sm:text-[15px] lg:text-base leading-relaxed text-mist/85 lg:text-ash"
+            className="mt-2.5 sm:mt-3 lg:mt-3.5 max-w-md text-[13.5px] sm:text-[15px] lg:text-base leading-relaxed text-soft/85 lg:text-muted"
           >
             {hero.description}
           </p>

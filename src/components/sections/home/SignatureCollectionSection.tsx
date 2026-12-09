@@ -13,7 +13,7 @@ export function SignatureCollectionSection() {
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
-    <section className="relative border-t border-gold/15 bg-ink py-12 sm:py-16 lg:py-40">
+    <section className="relative border-t border-line/15 bg-paper py-12 sm:py-16 lg:py-40">
       <Container size="wide">
         <SectionTransition className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <SectionHeading

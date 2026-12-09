@@ -25,7 +25,7 @@ export function AboutHeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-ink pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:py-28"
+      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-paper pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:py-28"
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
       <div
@@ -46,11 +46,11 @@ export function AboutHeroSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 via-[45%] to-ink/20 md:via-ink/45 md:via-[50%] md:to-ink/35"
+            className="absolute inset-0 bg-gradient-to-t from-paper via-paper/75 via-[42%] to-transparent md:from-paper/70 md:via-transparent md:via-[24%] md:to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/30 md:from-ink/88 md:via-ink/42 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-paper/85 via-paper/25 md:from-paper md:via-paper/45 md:via-[34%] to-transparent"
           />
         </div>
       </div>
@@ -63,9 +63,9 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[0] = el;
             }}
-            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-gold mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
+            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-accent mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
           >
-            <span className="h-px w-5 sm:w-8 bg-gold/75" aria-hidden="true" />
+            <span className="h-px w-5 sm:w-8 bg-accent/75" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
           </p>
 
@@ -73,7 +73,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[1] = el;
             }}
-            className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-bone text-foil"
+            className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-ink text-foil"
           >
             {hero.heading}
           </h1>
@@ -82,7 +82,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[2] = el;
             }}
-            className="mt-3 sm:mt-4 lg:mt-6 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gilt leading-snug"
+            className="mt-3 sm:mt-4 lg:mt-6 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gold leading-snug"
           >
             {hero.subheading}
           </p>
@@ -91,7 +91,7 @@ export function AboutHeroSection() {
             ref={(el) => {
               staggerItemsRef.current[3] = el;
             }}
-            className="mt-3 sm:mt-3.5 lg:mt-4 max-w-md text-[13.5px] sm:text-[15px] lg:text-base leading-relaxed text-mist/85 lg:text-ash"
+            className="mt-3 sm:mt-3.5 lg:mt-4 max-w-md text-[13.5px] sm:text-[15px] lg:text-base leading-relaxed text-soft/85 lg:text-muted"
           >
             {hero.description}
           </p>

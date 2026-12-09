@@ -112,7 +112,7 @@ export function ContactFormSection() {
   };
 
   return (
-    <section className="border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-28">
+    <section className="border-t border-line/15 bg-panel py-12 sm:py-16 lg:py-28">
       <Container size="narrow">
         <SectionHeading
           eyebrow={form.eyebrow}
@@ -120,21 +120,21 @@ export function ContactFormSection() {
           description={form.description}
         />
 
-        <p className="mt-4 text-xs text-ash/85 border-l border-gold/35 pl-4">
+        <p className="mt-4 text-xs text-muted/85 border-l border-line/35 pl-4">
           {form.previewNotice}
         </p>
 
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mt-7 sm:mt-8 lg:mt-10 border border-gold/25 bg-ink p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6"
+          className="mt-7 sm:mt-8 lg:mt-10 border border-line/25 bg-paper p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6"
         >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {/* Name */}
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-eyebrow text-gilt mb-2"
+                className="block text-eyebrow text-gold mb-2"
               >
                 {form.fields.nameLabel}
               </label>
@@ -148,10 +148,10 @@ export function ContactFormSection() {
                 placeholder={form.fields.namePlaceholder}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "contact-name-error" : undefined}
-                className="w-full min-h-[46px] border border-gold/25 bg-smoke px-4 py-3 text-sm text-bone placeholder:text-ash/45 focus:border-gilt focus:outline-none"
+                className="w-full min-h-[46px] border border-line/25 bg-panel px-4 py-3 text-sm text-ink placeholder:text-muted/45 focus:border-gold focus:outline-none"
               />
               {errors.name ? (
-                <p id="contact-name-error" className="mt-1.5 text-xs text-gilt">
+                <p id="contact-name-error" className="mt-1.5 text-xs text-gold">
                   {errors.name}
                 </p>
               ) : null}
@@ -161,7 +161,7 @@ export function ContactFormSection() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-eyebrow text-gilt mb-2"
+                className="block text-eyebrow text-gold mb-2"
               >
                 {form.fields.emailLabel}
               </label>
@@ -175,10 +175,10 @@ export function ContactFormSection() {
                 placeholder={form.fields.emailPlaceholder}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "contact-email-error" : undefined}
-                className="w-full min-h-[46px] border border-gold/25 bg-smoke px-4 py-3 text-sm text-bone placeholder:text-ash/45 focus:border-gilt focus:outline-none"
+                className="w-full min-h-[46px] border border-line/25 bg-panel px-4 py-3 text-sm text-ink placeholder:text-muted/45 focus:border-gold focus:outline-none"
               />
               {errors.email ? (
-                <p id="contact-email-error" className="mt-1.5 text-xs text-gilt">
+                <p id="contact-email-error" className="mt-1.5 text-xs text-gold">
                   {errors.email}
                 </p>
               ) : null}
@@ -189,7 +189,7 @@ export function ContactFormSection() {
           <div>
             <label
               htmlFor="contact-subject"
-              className="block text-eyebrow text-gilt mb-2"
+              className="block text-eyebrow text-gold mb-2"
             >
               {form.fields.subjectLabel}
             </label>
@@ -202,10 +202,10 @@ export function ContactFormSection() {
               placeholder={form.fields.subjectPlaceholder}
               aria-invalid={Boolean(errors.subject)}
               aria-describedby={errors.subject ? "contact-subject-error" : undefined}
-              className="w-full min-h-[46px] border border-gold/25 bg-smoke px-4 py-3 text-sm text-bone placeholder:text-ash/45 focus:border-gilt focus:outline-none"
+              className="w-full min-h-[46px] border border-line/25 bg-panel px-4 py-3 text-sm text-ink placeholder:text-muted/45 focus:border-gold focus:outline-none"
             />
             {errors.subject ? (
-              <p id="contact-subject-error" className="mt-1.5 text-xs text-gilt">
+              <p id="contact-subject-error" className="mt-1.5 text-xs text-gold">
                 {errors.subject}
               </p>
             ) : null}
@@ -215,7 +215,7 @@ export function ContactFormSection() {
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-eyebrow text-gilt mb-2"
+              className="block text-eyebrow text-gold mb-2"
             >
               {form.fields.messageLabel}
             </label>
@@ -228,10 +228,10 @@ export function ContactFormSection() {
               placeholder={form.fields.messagePlaceholder}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-message-error" : undefined}
-              className="w-full border border-gold/25 bg-smoke px-4 py-3 text-sm text-bone placeholder:text-ash/45 focus:border-gilt focus:outline-none resize-y"
+              className="w-full border border-line/25 bg-panel px-4 py-3 text-sm text-ink placeholder:text-muted/45 focus:border-gold focus:outline-none resize-y"
             />
             {errors.message ? (
-              <p id="contact-message-error" className="mt-1.5 text-xs text-gilt">
+              <p id="contact-message-error" className="mt-1.5 text-xs text-gold">
                 {errors.message}
               </p>
             ) : null}
@@ -243,18 +243,18 @@ export function ContactFormSection() {
               aria-live="polite"
               className={`flex items-start gap-3 border p-4 text-sm ${
                 status === "success"
-                  ? "border-gold/50 bg-smoke text-gilt"
-                  : "border-gold/40 bg-cellar text-bone"
+                  ? "border-line/50 bg-panel text-gold"
+                  : "border-line/40 bg-well text-ink"
               }`}
             >
               {status === "success" ? (
                 <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                   aria-hidden="true"
                 />
               ) : (
                 <AlertCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gilt"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                   aria-hidden="true"
                 />
               )}
@@ -263,7 +263,7 @@ export function ContactFormSection() {
                 {preparedMailto ? (
                   <a
                     href={preparedMailto}
-                    className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-bone underline underline-offset-4 hover:text-gilt"
+                    className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-ink underline underline-offset-4 hover:text-gold"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Open Email Client ({contactInfo.email})</span>

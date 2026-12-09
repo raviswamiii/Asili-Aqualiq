@@ -7,7 +7,7 @@ export function ContactIntroSection() {
   const { introduction } = companyData.contactPage;
 
   return (
-    <section className="border-t border-gold/15 bg-smoke py-16 sm:py-24">
+    <section className="border-t border-line/15 bg-panel py-16 sm:py-24">
       <Container size="wide">
         <SectionTransition className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -18,10 +18,10 @@ export function ContactIntroSection() {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-sm sm:text-base leading-relaxed text-ash">
+            <p className="text-sm sm:text-base leading-relaxed text-muted">
               {introduction.description}
             </p>
-            <p className="border-l border-gold/40 pl-4 text-xs leading-relaxed text-gilt/85">
+            <p className="border-l border-line/40 pl-4 text-xs leading-relaxed text-gold/85">
               {introduction.note}
             </p>
           </div>

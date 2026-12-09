@@ -52,7 +52,7 @@ export function ImageReveal({
     <figure className={`relative ${className}`}>
       <div
         ref={containerRef}
-        className={`relative overflow-hidden bg-ink border border-gold/20 ${aspectClass}`}
+        className={`relative overflow-hidden bg-paper border border-line/20 ${aspectClass}`}
       >
         <div
           ref={imageWrapRef}
@@ -71,7 +71,7 @@ export function ImageReveal({
       </div>
 
       {caption ? (
-        <figcaption className="mt-3 text-xs tracking-[0.14em] uppercase text-ash">
+        <figcaption className="mt-3 text-xs tracking-[0.14em] uppercase text-muted">
           {caption}
         </figcaption>
       ) : null}

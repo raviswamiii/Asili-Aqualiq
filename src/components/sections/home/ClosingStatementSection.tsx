@@ -7,7 +7,7 @@ export function ClosingStatementSection() {
   const { closingStatement } = companyData.home;
 
   return (
-    <section className="relative overflow-hidden border-t border-gold/15 bg-ink py-14 sm:py-20 lg:py-44">
+    <section className="relative overflow-hidden border-t border-line/15 bg-paper py-14 sm:py-20 lg:py-44">
       <div className="absolute inset-0">
         <Image
           src={closingStatement.image}
@@ -18,21 +18,21 @@ export function ClosingStatementSection() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-ink via-ink/65 to-smoke"
+          className="absolute inset-0 bg-gradient-to-b from-paper via-paper/65 to-panel"
         />
       </div>
 
       <Container size="wide" className="relative z-10 text-center">
         <SectionTransition>
-          <p className="text-eyebrow text-gold mb-5">
+          <p className="text-eyebrow text-accent mb-5">
             {closingStatement.eyebrow}
           </p>
 
-          <h2 className="text-section text-bone lg:whitespace-nowrap">
+          <h2 className="text-section text-ink lg:whitespace-nowrap">
             {closingStatement.heading}
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-ash">
+          <p className="mx-auto mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-muted">
             {closingStatement.description}
           </p>
         </SectionTransition>

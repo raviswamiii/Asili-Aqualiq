@@ -60,13 +60,13 @@ export const companyData: CompanyData = {
   theme: {
     palette: {
       mainBackground: "#09090B",
-      secondaryBackground: "#121215",
-      surface: "#1B1B20",
-      primaryAccent: "#C99A2E",
+      secondaryBackground: "#111114",
+      surface: "#1A1A1F",
+      primaryAccent: "#EB2F48",
       champagneAccent: "#F0C24B",
-      mainText: "#F3F1EC",
-      secondaryText: "#9C9AA4",
-      borderSubtle: "rgba(201, 154, 46, 0.24)",
+      mainText: "#F2F2F4",
+      secondaryText: "#9A9AA3",
+      borderSubtle: "rgba(242, 242, 244, 0.14)",
     },
     fonts: {
       display: "Big Shoulders",
@@ -97,8 +97,9 @@ export const companyData: CompanyData = {
       headlineLines: ["THE ART", "OF TIME"],
       supportingHeadline: "Some spirits are made to be remembered.",
       description: `Shaped in stone warehouses and patient oak, ${brandName} honours stillness above haste.`,
-      image: "/images/HomeHeroImage.png",
-      imageAlt: `${brandName} faceted crystal Scotch whisky decanter and cut crystal rocks glass on dark slate with golden light beams beside an oak barrel`,
+      image: "/images/hero-home-dark.webp",
+      imageAlt:
+        "Mambo Waragi Gin, Oui Kifaru Gold whiskey and Kitoko Tangawizi in a lit crimson arch on black",
       primaryCta: {
         label: "Explore Collection",
         href: "/collection",
@@ -114,9 +115,9 @@ export const companyData: CompanyData = {
       statement:
         "Crafted with patience. Defined by character. Drawn only when the wood has finished its quiet work.",
       body: "Inside dark stone walls, spirit and oak enter a slow conversation measured in seasons rather than schedules. Our fictional house exists to celebrate measured restraint, natural colour, and unhurried balance.",
-      image: "/images/editorial-intro.webp",
+      image: "/images/intro-mambo-portrait.webp",
       imageAlt:
-        "Charred oak cask stave beside a crystal nosing glass filled with amber Scotch whisky",
+        "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
       caption: "Oak char & crystal · Illustrative house study",
       cta: {
         label: "Read the House Story",
@@ -148,9 +149,9 @@ export const companyData: CompanyData = {
             "Golden malted barley meets soft mineral water drawn across ancient granite slopes.",
           detail:
             "Illustrative stage: Floor-malted grain and soft highland water form the quiet foundation of spirit texture.",
-          image: "/images/craft-ingredients.webp",
+          image: "/images/stage-kitoko-label.webp",
           imageAlt:
-            "Golden malted barley grains piled on a dark stone malting floor beside a brass scoop",
+            "Close view of the Kitoko Tangawizi label with fresh ginger root artwork",
         },
         {
           number: "02",
@@ -160,9 +161,9 @@ export const companyData: CompanyData = {
             "Tall copper swan-neck stills coax delicate orchard warmth and gentle oiliness from the wash.",
           detail:
             "Illustrative stage: Slow distillation favours copper contact and narrow heart cuts for clarity.",
-          image: "/images/craft-distillation.webp",
+          image: "/images/stage-mambo-label.webp",
           imageAlt:
-            "Tall copper pot stills glowing warmly inside a shadowy stone distillery stillhouse",
+            "Close view of the Mambo Waragi Gin red and gold crowned lion label",
         },
         {
           number: "03",
@@ -172,9 +173,9 @@ export const companyData: CompanyData = {
             "Charred American and European oak casks rest on earth floors where seasons breathe softly through staves.",
           detail:
             "Illustrative stage: Low dunnage storage slows evaporation and deepens spice and dried fruit notes.",
-          image: "/images/craft-maturation.webp",
+          image: "/images/stage-oui-label.webp",
           imageAlt:
-            "Rows of charred oak whisky barrels resting in a shadowed stone dunnage warehouse",
+            "Close view of the Oui Kifaru Gold black and gold rhino label",
         },
         {
           number: "04",
@@ -184,9 +185,9 @@ export const companyData: CompanyData = {
             "Every cask is sampled by hand with a copper valinch until harmony outweighs youth.",
           detail:
             "Illustrative stage: Individual casks are married only when aroma, palate, and finish reach equilibrium.",
-          image: "/images/craft-craftsmanship.webp",
+          image: "/images/stage-trio-caps.webp",
           imageAlt:
-            "Master distiller pouring amber whisky from a copper valinch into a crystal nosing glass",
+            "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin shoulder to shoulder in crimson light",
         },
       ],
     },
@@ -197,18 +198,18 @@ export const companyData: CompanyData = {
       story: `Set within a fictional highland glen where dark water mirrors brooding skies, ${brandName} draws its aesthetic from weathered slate, peat smoke on winter wind, and quiet architecture built to outlast trends.`,
       originNote:
         "Note: All origin locations, estate names, and archival references displayed here are fictional placeholder copy intended for brand presentation.",
-      image: "/images/heritage-highlands.webp",
+      image: "/images/origin-lineup-wide.webp",
       imageAlt:
-        "Misty highland glen at dusk with a stone and slate distillery beside a dark loch",
+        "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin standing apart on a glossy black floor",
     },
     tastingExperience: {
       eyebrow: "The Tasting Experience",
       heading: "Measured in warmth, texture, and lingering silence.",
       description:
         "True character reveals itself gradually in the glass—first as toasted cedar and orchard honey, then unfolding across silk spice and dark cocoa.",
-      image: "/images/tasting-glass.webp",
+      image: "/images/tasting-oui-portrait.webp",
       imageAlt:
-        "Faceted crystal whisky tumbler catching warm amber light over a charred walnut table",
+        "Oui Kifaru Gold 90 ml whiskey flask glowing amber in a crimson arch",
       noteLabel: "House Sensory Profile",
       pillars: [
         {
@@ -242,9 +243,9 @@ export const companyData: CompanyData = {
       heading: "An expression shaped by craft.",
       description:
         "Enter the collection to inspect every bottling, sensory note, and warehouse study in detail.",
-      image: "/images/closing-atmosphere.webp",
+      image: "/images/closing-bokeh.webp",
       imageAlt:
-        "Golden amber light rippling across dark obsidian stone in deep shadow",
+        "Blurred red, amber and clear bottle shapes glowing against black",
       primaryCta: {
         label: "Explore the Collection",
         href: "/collection",
@@ -261,9 +262,9 @@ export const companyData: CompanyData = {
       heading: "Patience etched in oak and stone.",
       subheading: "Fictional Scotch Whisky House · Editorial Monograph",
       description: `${brandName} was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.`,
-      image: "/images/heritage-highlands.webp",
+      image: "/images/hero-about-dark.webp",
       imageAlt:
-        "Atmospheric stone distillery nestled beside a still misty highland loch at twilight",
+        "Oui Kifaru Gold whiskey flask in a lit crimson arch on black",
     },
     philosophy: {
       eyebrow: "Our Philosophy",
@@ -274,9 +275,9 @@ export const companyData: CompanyData = {
         `Modern spirits often chase spectacle. ${brandName} chooses permanence: heavy flint glass, honest wood, and flavours composed like an unhurried evening conversation.`,
         "Every creative choice—from water warmth to cask charring—serves texture and balance rather than haste.",
       ],
-      image: "/images/editorial-intro.webp",
+      image: "/images/intro-mambo-portrait.webp",
       imageAlt:
-        "Aged charred oak stave and crystal Glencairn glass on dark slate",
+        "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
       principles: [
         {
           title: "Unhurried Maturation",
@@ -309,9 +310,9 @@ export const companyData: CompanyData = {
             "Gently kilned barley preserves delicate cereal sweetness while extended mashing draws clear, sweet wort free of harsh husk tannins.",
           detail:
             "Long, cool washbacks encourage gentle orchard-ester formation before the stills are ever charged.",
-          image: "/images/craft-ingredients.webp",
+          image: "/images/stage-kitoko-label.webp",
           imageAlt:
-            "Malted barley and aged brass scoop in warm directional light on stone",
+            "Close view of the Kitoko Tangawizi label with fresh ginger root artwork",
         },
         {
           number: "II",
@@ -321,9 +322,9 @@ export const companyData: CompanyData = {
             "Moderate steam charge inside hammered copper encourages continuous reflux, refining spirit texture without stripping body.",
           detail:
             "Only the narrowest central spirit fraction is collected for long-term wood maturation.",
-          image: "/images/craft-distillation.webp",
+          image: "/images/stage-mambo-label.webp",
           imageAlt:
-            "Hammered copper stills inside a traditional stone distillery stillhouse",
+            "Close view of the Mambo Waragi Gin red and gold crowned lion label",
         },
         {
           number: "III",
@@ -333,9 +334,9 @@ export const companyData: CompanyData = {
             "Resting close to damp stone runners moderates seasonal swings, allowing spirit and oak toast to exchange softly across years.",
           detail:
             "Natural evaporation concentrates texture slowly while preserving bright fruit beneath dark wood.",
-          image: "/images/craft-maturation.webp",
+          image: "/images/stage-oui-label.webp",
           imageAlt:
-            "Aged oak barrels stacked in dark dunnage warehouse light",
+            "Close view of the Oui Kifaru Gold black and gold rhino label",
         },
         {
           number: "IV",
@@ -345,9 +346,9 @@ export const companyData: CompanyData = {
             "Individual casks are nosed side by side and wedded in neutral oak only when spice, honey, and tannin sit in quiet harmony.",
           detail:
             "Illustrative house standard: rested after marriage so flavours settle completely before bottling.",
-          image: "/images/craft-craftsmanship.webp",
+          image: "/images/stage-trio-caps.webp",
           imageAlt:
-            "Master distiller drawing golden whisky with a copper valinch in the cellar",
+            "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin shoulder to shoulder in crimson light",
         },
       ],
     },
@@ -362,9 +363,9 @@ export const companyData: CompanyData = {
         "Our house aesthetic pairs obsidian slate with warm burnished bronze—echoing dark warehouse shadows illuminated by a single shaft of amber light through oak and crystal.",
         "Every element on this platform can be adapted cleanly to a real heritage archive simply by replacing the two central data files.",
       ],
-      image: "/images/contact-lounge.webp",
+      image: "/images/pair-oui-kitoko.webp",
       imageAlt:
-        "Dark walnut whisky salon with cut crystal nosing glasses by warm hearth light",
+        "Oui Kifaru Gold and Kitoko Tangawizi together in a lit crimson arch on black",
       metrics: [
         { label: "House Archetype", value: "Fictional Highland Reserve" },
         { label: "Maturation Vessels", value: "Oloroso & Ex-Bourbon Oak" },
@@ -376,8 +377,8 @@ export const companyData: CompanyData = {
       heading: "Expressions shaped by this house.",
       description:
         "Explore each bottling’s sensory profile, wood lineage, and tasting character.",
-      image: "/images/closing-atmosphere.webp",
-      imageAlt: "Rippling golden whisky reflection in deep dark slate shadow",
+      image: "/images/closing-bokeh.webp",
+      imageAlt: "Blurred red, amber and clear bottle shapes glowing against black",
       cta: {
         label: "View Collection",
         href: "/collection",
@@ -390,8 +391,9 @@ export const companyData: CompanyData = {
       heading: "Expressions of Silence & Oak.",
       description:
         "An editorial archive of our bottlings—whiskey, waragi gin, and ginger—each defined by bold character and balance.",
-      image: "/images/hero-bottle.webp",
-      imageAlt: `${brandName} flagship whisky bottle illuminated on dark stone surface`,
+      image: "/images/hero-collection-dark.webp",
+      imageAlt:
+        "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin grouped in a lit crimson arch on black",
     },
     categories: {
       eyebrow: "Curated Categories",
@@ -429,18 +431,18 @@ export const companyData: CompanyData = {
       heading: "Detail in light, glass, and amber.",
       description:
         "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
-      macroImage: "/images/showcase-amber.webp",
+      macroImage: "/images/showcase-oui-macro.webp",
       macroImageAlt:
-        "Macro study of faceted crystal decanter glass and crystal stopper catching warm amber light over dark charred oak",
+        "Close study of the Oui Kifaru Gold flask: amber whiskey behind the black and gold rhino label",
       featuredProductSlug: "oui-kifaru-gold",
     },
     closing: {
       eyebrow: "House Concierge",
       heading: "Wish to explore our archive?",
       description: `${brandName} does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.`,
-      image: "/images/closing-atmosphere.webp",
+      image: "/images/closing-bokeh.webp",
       imageAlt:
-        "Golden amber light rippling across dark obsidian stone in deep shadow",
+        "Blurred red, amber and clear bottle shapes glowing against black",
       primaryCta: {
         label: "Contact the House",
         href: "/contact",
@@ -457,9 +459,9 @@ export const companyData: CompanyData = {
       heading: "Speak with the House.",
       description:
         "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
-      image: "/images/contact-lounge.webp",
+      image: "/images/hero-contact-dark.webp",
       imageAlt:
-        "Private walnut whisky tasting room with crystal glasses and warm hearth light",
+        "Mambo Waragi Gin and Kitoko Tangawizi side by side in a lit crimson arch on black",
     },
     introduction: {
       eyebrow: "At Your Service",
@@ -524,8 +526,8 @@ export const companyData: CompanyData = {
       heading: "Until the next quiet dram.",
       description:
         "Crafted for unhurried moments. Enjoyed responsibly in good company.",
-      image: "/images/closing-atmosphere.webp",
-      imageAlt: "Dark obsidian stone catching amber whisky ripples",
+      image: "/images/closing-bokeh.webp",
+      imageAlt: "Blurred red, amber and clear bottle shapes glowing against black",
     },
   },
   footer: {
@@ -559,7 +561,7 @@ export const companyData: CompanyData = {
     titleTemplate: `%s | ${brandWordmark}`,
     defaultDescription: `Explore ${brandName}, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.`,
     canonicalBaseUrl: derivedSiteBaseUrl,
-    defaultOgImage: "/images/og-home.jpg",
+    defaultOgImage: "/images/og-lineup.jpg",
     twitterHandle: `@${brandDomainSlug}_house`,
     twitterCard: "summary_large_image",
     locale: "en_GB",
@@ -570,7 +572,7 @@ export const companyData: CompanyData = {
         ogTitle: `${brandWordmark} — The Art of Time`,
         ogDescription:
           "A cinematic luxury Scotch whisky brand showcase celebrating patient maturation, copper stills, and amber craft.",
-        ogImage: "/images/og-home.jpg",
+        ogImage: "/images/og-lineup.jpg",
         canonicalPath: "/",
       },
       about: {
@@ -579,7 +581,7 @@ export const companyData: CompanyData = {
         ogTitle: `About ${brandName} — Craftsmanship & Heritage`,
         ogDescription:
           "Inside our unhurried four-stage discipline: barley, copper distillation, dunnage oak maturation, and hand selection.",
-        ogImage: "/images/craft-distillation.webp",
+        ogImage: "/images/stage-mambo-label.webp",
         canonicalPath: "/about",
       },
       products: {
@@ -596,7 +598,7 @@ export const companyData: CompanyData = {
         description: `Connect with the ${brandName} House concierge desk for editorial requests, hospitality inquiries, and private tasting correspondence.`,
         ogTitle: `Contact ${brandName} House`,
         ogDescription: `Reach our correspondence desk or prepare a direct inquiry regarding the ${brandName} whisky showcase.`,
-        ogImage: "/images/contact-lounge.webp",
+        ogImage: "/images/pair-oui-kitoko.webp",
         canonicalPath: "/contact",
       },
     },

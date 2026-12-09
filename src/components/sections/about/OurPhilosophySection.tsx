@@ -8,7 +8,7 @@ export function OurPhilosophySection() {
   const { philosophy } = companyData.about;
 
   return (
-    <section className="relative border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-40">
+    <section className="relative border-t border-line/15 bg-panel py-12 sm:py-16 lg:py-40">
       <Container size="wide">
         <SectionTransition className="max-w-5xl">
           <SectionHeading
@@ -16,7 +16,7 @@ export function OurPhilosophySection() {
             heading={philosophy.heading}
           />
 
-          <blockquote className="mt-6 sm:mt-8 lg:mt-10 border-l border-gold pl-5 sm:pl-8 lg:pl-10 font-editorial italic text-xl sm:text-3xl lg:text-4xl leading-snug text-gilt">
+          <blockquote className="mt-6 sm:mt-8 lg:mt-10 border-l border-accent pl-5 sm:pl-8 lg:pl-10 font-editorial italic text-xl sm:text-3xl lg:text-4xl leading-snug text-gold">
             {philosophy.quote}
           </blockquote>
         </SectionTransition>
@@ -33,23 +33,23 @@ export function OurPhilosophySection() {
           </div>
 
           <SectionTransition className="lg:col-span-7 space-y-7 sm:space-y-8 lg:space-y-10">
-            <div className="space-y-5 text-sm sm:text-base leading-relaxed text-ash">
+            <div className="space-y-5 text-sm sm:text-base leading-relaxed text-muted">
               {philosophy.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="divide-y divide-gold/20 border-y border-gold/20">
+            <div className="divide-y divide-line/20 border-y border-line/20">
               {philosophy.principles.map((item, idx) => (
                 <div key={item.title} className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                  <span className="sm:col-span-2 text-xs tracking-[0.22em] uppercase text-gold">
+                  <span className="sm:col-span-2 text-xs tracking-[0.22em] uppercase text-accent">
                     0{idx + 1}
                   </span>
                   <div className="sm:col-span-10">
-                    <h3 className="font-editorial text-2xl text-bone">
+                    <h3 className="font-editorial text-2xl text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ash">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       {item.description}
                     </p>
                   </div>

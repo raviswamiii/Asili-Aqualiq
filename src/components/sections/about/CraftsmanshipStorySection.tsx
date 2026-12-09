@@ -10,7 +10,7 @@ export function CraftsmanshipStorySection() {
   return (
     <section
       aria-label={craftsmanshipStory.eyebrow}
-      className="relative border-t border-gold/15 bg-ink py-20 sm:py-28 lg:py-32"
+      className="relative border-t border-line/15 bg-paper py-20 sm:py-28 lg:py-32"
     >
       <Container size="wide">
         <SectionHeading
@@ -22,7 +22,7 @@ export function CraftsmanshipStorySection() {
         <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {stages.map((stage) => (
             <article key={stage.number} className="space-y-4">
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-gold/20 bg-smoke">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/20 bg-panel">
                 <Image
                   src={stage.image}
                   alt={stage.imageAlt}
@@ -32,16 +32,16 @@ export function CraftsmanshipStorySection() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-gold/15 pb-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line/15 pb-3">
                 <div className="flex items-baseline gap-3">
-                  <span className="text-xs tracking-[0.2em] text-gold">
+                  <span className="text-xs tracking-[0.2em] text-accent">
                     {stage.number}
                   </span>
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
+                  <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
                     {stage.title}
                   </h3>
                 </div>
-                <p className="text-xs tracking-[0.14em] uppercase text-ash">
+                <p className="text-xs tracking-[0.14em] uppercase text-muted">
                   {stage.subtitle}
                 </p>
               </div>

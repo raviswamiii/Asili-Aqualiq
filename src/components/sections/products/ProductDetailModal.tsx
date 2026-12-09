@@ -99,7 +99,7 @@ export function ProductDetailModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/92 backdrop-blur-md p-3 sm:p-5 lg:p-6 overflow-hidden"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-paper/92 backdrop-blur-md p-3 sm:p-5 lg:p-6 overflow-hidden"
         >
           <motion.div
             data-lenis-prevent
@@ -108,7 +108,7 @@ export function ProductDetailModal({
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className={`relative my-auto w-full ${modalMaxWidth} max-h-[90svh] overflow-y-auto md:overflow-hidden overscroll-contain border border-gold/35 bg-smoke text-bone shadow-2xl`}
+            className={`relative my-auto w-full ${modalMaxWidth} max-h-[90svh] overflow-y-auto md:overflow-hidden overscroll-contain border border-line/35 bg-panel text-ink shadow-2xl`}
           >
             {/* Close Button */}
             <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
@@ -116,7 +116,7 @@ export function ProductDetailModal({
                 type="button"
                 onClick={onClose}
                 aria-label={modalLabels.close}
-                className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-gold/35 bg-ink/90 text-bone transition-colors hover:border-gilt hover:text-gilt cursor-pointer"
+                className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-line/35 bg-paper/90 text-ink transition-colors hover:border-gold hover:text-gold cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -124,9 +124,9 @@ export function ProductDetailModal({
 
             <div className="grid grid-cols-1 md:grid-cols-12">
               {/* Left Gallery Column */}
-              <div className="md:col-span-5 bg-ink p-4 sm:p-5 lg:p-6 flex flex-col justify-start border-b md:border-b-0 md:border-r border-gold/20">
+              <div className="md:col-span-5 bg-paper p-4 sm:p-5 lg:p-6 flex flex-col justify-start border-b md:border-b-0 md:border-r border-line/20">
                 <div className={`mx-auto ${galleryFrameWidth}`}>
-                  <div className="relative aspect-[3/4] w-full overflow-hidden border border-gold/20 bg-ink">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden border border-line/20 bg-paper">
                     {activePhoto ? (
                       <Image
                         src={activePhoto.src}
@@ -149,10 +149,10 @@ export function ProductDetailModal({
                               setSelection({ productId: product.id, index: idx })
                             }
                             aria-label={item.alt}
-                            className={`relative aspect-[3/4] overflow-hidden border bg-ink transition-all cursor-pointer ${
+                            className={`relative aspect-[3/4] overflow-hidden border bg-paper transition-all cursor-pointer ${
                               idx === activeImageIndex
-                                ? "border-gold opacity-100"
-                                : "border-gold/20 opacity-55 hover:opacity-85"
+                                ? "border-accent opacity-100"
+                                : "border-line/20 opacity-55 hover:opacity-85"
                             }`}
                           >
                             <Image
@@ -178,16 +178,16 @@ export function ProductDetailModal({
                 >
                   <div className="my-auto p-6 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="pr-12 sm:pr-14">
-                      <span className="text-eyebrow text-gold">
+                      <span className="text-eyebrow text-accent">
                         {product.category}
                       </span>
                       <h2
                         id="product-dossier-title"
-                        className="mt-1.5 font-editorial text-3xl sm:text-4xl text-bone leading-tight"
+                        className="mt-1.5 font-editorial text-3xl sm:text-4xl text-ink leading-tight"
                       >
                         {product.name}
                       </h2>
-                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-ash">
+                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-muted">
                         {product.fullDescription}
                       </p>
                     </div>
@@ -195,14 +195,14 @@ export function ProductDetailModal({
                     {/* Tasting Notes Tags */}
                     {product.tastingNotes.length > 0 ? (
                       <div>
-                        <p className="text-eyebrow text-gold mb-2">
+                        <p className="text-eyebrow text-accent mb-2">
                           {modalLabels.tastingNotes}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {product.tastingNotes.map((note) => (
                             <span
                               key={note}
-                              className="border border-gold/25 bg-cellar px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-gilt"
+                              className="border border-line/25 bg-well px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-gold"
                             >
                               {note}
                             </span>
@@ -212,28 +212,28 @@ export function ProductDetailModal({
                     ) : null}
 
                     {/* Aroma / Palate / Finish */}
-                    <div className="divide-y divide-gold/15 border-y border-gold/15">
+                    <div className="divide-y divide-line/15 border-y border-line/15">
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-gold">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
                           {modalLabels.aroma}
                         </span>
-                        <span className="sm:col-span-9 text-sm text-bone/90">
+                        <span className="sm:col-span-9 text-sm text-ink/90">
                           {product.aroma}
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-gold">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
                           {modalLabels.flavour}
                         </span>
-                        <span className="sm:col-span-9 text-sm text-bone/90">
+                        <span className="sm:col-span-9 text-sm text-ink/90">
                           {product.flavour}
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-gold">
+                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
                           {modalLabels.finish}
                         </span>
-                        <span className="sm:col-span-9 text-sm text-bone/90">
+                        <span className="sm:col-span-9 text-sm text-ink/90">
                           {product.finish}
                         </span>
                       </div>
@@ -242,19 +242,19 @@ export function ProductDetailModal({
                     {/* Optional Expression Specifications */}
                     {optionalSpecs.length > 0 ? (
                       <div>
-                        <p className="text-eyebrow text-gold mb-2">
+                        <p className="text-eyebrow text-accent mb-2">
                           {modalLabels.details}
                         </p>
                         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 text-sm">
                           {optionalSpecs.map((spec) => (
                             <div
                               key={spec.label}
-                              className="border-b border-gold/10 pb-2"
+                              className="border-b border-line/10 pb-2"
                             >
-                              <dt className="text-[11px] tracking-[0.16em] uppercase text-ash">
+                              <dt className="text-[11px] tracking-[0.16em] uppercase text-muted">
                                 {spec.label}
                               </dt>
-                              <dd className="mt-0.5 text-bone">{spec.value}</dd>
+                              <dd className="mt-0.5 text-ink">{spec.value}</dd>
                             </div>
                           ))}
                         </dl>

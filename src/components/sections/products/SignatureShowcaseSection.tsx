@@ -15,12 +15,12 @@ export function SignatureShowcaseSection() {
   if (!featured) return null;
 
   return (
-    <section className="relative border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-40 overflow-hidden">
+    <section className="relative border-t border-line/15 bg-panel py-12 sm:py-16 lg:py-40 overflow-hidden">
       <Container size="wide">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14 items-center">
           {/* Left: Full Uncropped Flagship Bottle & Studio Detail */}
           <SectionTransition className="lg:col-span-6 space-y-6">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-gold/25 bg-ink">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/25 bg-paper">
               <Image
                 src={signatureShowcase.macroImage}
                 alt={signatureShowcase.macroImageAlt}
@@ -31,7 +31,7 @@ export function SignatureShowcaseSection() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-              <div className="relative aspect-[3/4] overflow-hidden border border-gold/20 bg-ink">
+              <div className="relative aspect-[3/4] overflow-hidden border border-line/20 bg-paper">
                 <Image
                   src={featured.bottleImage}
                   alt={featured.primaryImageAlt}
@@ -41,14 +41,14 @@ export function SignatureShowcaseSection() {
                 />
               </div>
               <div className="space-y-3">
-                <p className="text-eyebrow text-gold">
+                <p className="text-eyebrow text-accent">
                   {featured.category}
                 </p>
-                <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
+                <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
                   {featured.name}
                 </h3>
                 {featured.caskType ? (
-                  <p className="text-xs leading-relaxed text-ash">
+                  <p className="text-xs leading-relaxed text-muted">
                     {featured.caskType}
                   </p>
                 ) : null}
@@ -64,32 +64,32 @@ export function SignatureShowcaseSection() {
               description={signatureShowcase.description}
             />
 
-            <p className="text-sm sm:text-base leading-relaxed text-gilt">
+            <p className="text-sm sm:text-base leading-relaxed text-gold">
               {featured.fullDescription}
             </p>
 
-            <div className="divide-y divide-gold/20 border-y border-gold/20">
+            <div className="divide-y divide-line/20 border-y border-line/20">
               <div className="py-4">
-                <p className="text-eyebrow text-gold">
+                <p className="text-eyebrow text-accent">
                   {collection.modalLabels.aroma}
                 </p>
-                <p className="mt-1.5 text-sm text-bone/90">
+                <p className="mt-1.5 text-sm text-ink/90">
                   {featured.aroma}
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-gold">
+                <p className="text-eyebrow text-accent">
                   {collection.modalLabels.flavour}
                 </p>
-                <p className="mt-1.5 text-sm text-bone/90">
+                <p className="mt-1.5 text-sm text-ink/90">
                   {featured.flavour}
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-gold">
+                <p className="text-eyebrow text-accent">
                   {collection.modalLabels.finish}
                 </p>
-                <p className="mt-1.5 text-sm text-bone/90">
+                <p className="mt-1.5 text-sm text-ink/90">
                   {featured.finish}
                 </p>
               </div>

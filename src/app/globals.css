@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 /*
- * Back-bar palette, drawn from the house labels:
- * ink-black glass, label gold, gilt foil, Mambo crimson.
- * Cool neutrals replace the old warm browns so nothing reads as coffee.
+ * Night-shelf palette, drawn from the house labels:
+ * bottle-black ground, Mambo crimson, Oui label gold, cool white type.
+ * Neutral blacks with no warm tint, no browns, no cream: nothing reads as coffee.
  */
 :root {
-  --bg-main: #09090b; /* ink: bar-shelf black */
-  --bg-secondary: #121215; /* smoke: raised panels */
-  --bg-surface: #1b1b20; /* cellar: inputs and chips */
-  --accent-primary: #c99a2e; /* gold: label gold, rules and icons */
-  --accent-champagne: #f0c24b; /* gilt: bright foil for small accents */
-  --accent-crimson: #c8102e; /* crimson: Mambo cap red, used sparingly */
-  --text-main: #f3f1ec; /* bone */
-  --text-secondary: #9c9aa4; /* ash */
-  --text-soft: #e2e0e6; /* mist */
-  --border-subtle: rgba(201, 154, 46, 0.24);
-  --border-faint: rgba(243, 241, 236, 0.1);
+  --bg-main: #09090b; /* paper: page ground, matches the product photo stage */
+  --bg-secondary: #111114; /* panel: raised cards and bands */
+  --bg-surface: #1a1a1f; /* well: inputs and chips */
+  --accent-primary: #eb2f48; /* accent: lit crimson, readable as text on black */
+  --accent-gold: #f0c24b; /* gold: Oui label gold for eyebrows and taglines */
+  --accent-crimson: #c8102e; /* crimson: Mambo cap red, button fills and selection */
+  --text-main: #f2f2f4; /* ink: cool white type */
+  --text-secondary: #9a9aa3; /* muted */
+  --text-soft: #dadae0; /* soft */
+  --line: #f2f2f4; /* hairlines, always used with opacity */
+  --border-subtle: rgba(242, 242, 244, 0.14);
+  --border-faint: rgba(242, 242, 244, 0.08);
   --foil: linear-gradient(
     176deg,
     #fde9a6 0%,
@@ -28,15 +29,16 @@
 }
 
 @theme inline {
-  --color-ink: var(--bg-main);
-  --color-smoke: var(--bg-secondary);
-  --color-cellar: var(--bg-surface);
-  --color-gold: var(--accent-primary);
-  --color-gilt: var(--accent-champagne);
+  --color-paper: var(--bg-main);
+  --color-panel: var(--bg-secondary);
+  --color-well: var(--bg-surface);
+  --color-accent: var(--accent-primary);
+  --color-gold: var(--accent-gold);
   --color-crimson: var(--accent-crimson);
-  --color-bone: var(--text-main);
-  --color-ash: var(--text-secondary);
-  --color-mist: var(--text-soft);
+  --color-ink: var(--text-main);
+  --color-muted: var(--text-secondary);
+  --color-soft: var(--text-soft);
+  --color-line: var(--line);
   --font-display: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
   --font-body: var(--font-body-face), system-ui, sans-serif;
   --font-accent: var(--font-accent-face), var(--font-body-face), sans-serif;
@@ -82,7 +84,7 @@ h1.font-editorial {
 
 @media (min-width: 1024px) {
   h1.font-editorial {
-    font-size: clamp(4.25rem, 7vw, 7rem);
+    font-size: clamp(3.75rem, 5.8vw, 6rem);
   }
 }
 
@@ -148,7 +150,7 @@ a[href^="tel:"].font-editorial {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 @media (forced-colors: active) {
@@ -160,9 +162,9 @@ a[href^="tel:"].font-editorial {
   }
 }
 
-/* Fine neutral grain, like light through bottle glass */
+/* Fine neutral grain, like light catching bottle glass */
 .film-grain-overlay {
-  background-image: radial-gradient(rgba(243, 241, 236, 0.035) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -190,12 +192,12 @@ body,
 }
 
 ::selection {
-  background-color: rgba(200, 16, 46, 0.45);
-  color: #f3f1ec;
+  background-color: #c8102e;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 1px solid #f0c24b;
+  outline: 2px solid #f0c24b;
   outline-offset: 3px;
 }
 

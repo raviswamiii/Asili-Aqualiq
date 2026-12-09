@@ -8,7 +8,7 @@ export function HeritageCharacterSection() {
   const { heritageCharacter } = companyData.about;
 
   return (
-    <section className="relative border-t border-gold/15 bg-smoke py-12 sm:py-16 lg:py-36">
+    <section className="relative border-t border-line/15 bg-panel py-12 sm:py-16 lg:py-36">
       <Container size="wide">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-center">
           <SectionTransition className="lg:col-span-6 space-y-6">
@@ -17,15 +17,15 @@ export function HeritageCharacterSection() {
               heading={heritageCharacter.heading}
             />
 
-            <p className="text-sm sm:text-base leading-relaxed text-ash max-w-xl">
+            <p className="text-sm sm:text-base leading-relaxed text-muted max-w-xl">
               {heritageCharacter.originDescription}
             </p>
 
-            <div className="grid grid-cols-1 gap-5 border-t border-gold/20 pt-6 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 border-t border-line/20 pt-6 sm:grid-cols-3">
               {heritageCharacter.metrics.map((metric) => (
                 <div key={metric.label}>
-                  <p className="text-eyebrow text-gold">{metric.label}</p>
-                  <p className="mt-1.5 font-editorial text-xl text-bone">
+                  <p className="text-eyebrow text-accent">{metric.label}</p>
+                  <p className="mt-1.5 font-editorial text-xl text-ink">
                     {metric.value}
                   </p>
                 </div>

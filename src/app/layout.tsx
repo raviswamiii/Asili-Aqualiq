@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bigShoulders.variable} ${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-ink text-bone selection:bg-crimson/45">
+      <body className="relative min-h-full flex flex-col bg-paper text-ink selection:bg-crimson/45">
         {enableFilmGrain ? (
           <div
             aria-hidden="true"
