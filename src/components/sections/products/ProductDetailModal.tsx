@@ -128,13 +128,15 @@ export function ProductDetailModal({
                 <div className={`mx-auto ${galleryFrameWidth}`}>
                   <div className="relative aspect-[3/4] w-full overflow-hidden border border-line/20 bg-paper">
                     {activePhoto ? (
-                      <Image
-                        src={activePhoto.src}
-                        alt={activePhoto.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 40vw"
-                        className="object-cover object-center"
-                      />
+                      <div className="absolute inset-x-8 inset-y-8 sm:inset-x-12 sm:inset-y-10">
+                        <Image
+                          src={activePhoto.src}
+                          alt={activePhoto.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 40vw"
+                          className="object-contain object-center"
+                        />
+                      </div>
                     ) : null}
                   </div>
 
@@ -160,7 +162,7 @@ export function ProductDetailModal({
                               alt={item.alt}
                               fill
                               sizes="120px"
-                              className="object-cover object-center"
+                              className="object-contain object-center p-2"
                             />
                           </button>
                         ))}
