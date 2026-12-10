@@ -14,6 +14,7 @@ const {
   wordmark: brandWordmark,
   mark: brandMark,
   slug: brandSlug,
+  domainSlug: brandDomainSlug,
   faviconPath,
 } = brandConfig;
 
@@ -35,8 +36,27 @@ export const companyData: CompanyData = {
       alt: `${brandName} crest`,
     },
     favicon: faviconPath,
-    // Add the brand's real, live profiles here; the channel blocks stay hidden while this is empty.
-    socialLinks: [],
+    // Placeholder profiles: replace with the brand's real, live links (an empty list hides the channel blocks).
+    socialLinks: [
+      {
+        platform: "Instagram",
+        label: "Instagram",
+        href: `https://instagram.com/${brandSlug}-placeholder`,
+        handle: `@${brandDomainSlug}.house`,
+      },
+      {
+        platform: "Journal",
+        label: "Editorial Journal",
+        href: "/about",
+        handle: "House Notes",
+      },
+      {
+        platform: "LinkedIn",
+        label: "LinkedIn",
+        href: `https://linkedin.com/company/${brandSlug}-placeholder`,
+        handle: `${brandName} House`,
+      },
+    ],
   },
   theme: {
     visualSettings: {
@@ -281,13 +301,23 @@ export const companyData: CompanyData = {
     },
     contactInfo: {
       heading: "Contact Details",
-      // Fill in the brand's real details; each block stays hidden while it is empty.
+      // Placeholder details: replace with the brand's real ones (an empty value hides its block).
       emailLabel: "Email",
+      email: `concierge@${brandDomainSlug}.example`,
       phoneLabel: "Phone",
+      phone: "+44 (0) 1463 000 184",
       addressLabel: "Address",
-      addressLines: [],
-      hoursLabel: "Hours",
-      businessHours: [],
+      addressLines: [
+        `${brandName} House, Glenvoor Road`,
+        `Inverness-shire IV00 1${brandMark} (Placeholder)`,
+        "Northern Highlands, Scotland",
+      ],
+      hoursLabel: "Correspondence Hours",
+      businessHours: [
+        { days: "Monday — Thursday", hours: "09:30 – 17:30 GMT" },
+        { days: "Friday", hours: "09:30 – 16:00 GMT" },
+        { days: "Saturday — Sunday", hours: "By Private Appointment" },
+      ],
       socialHeading: "Follow Us",
     },
     form: {
@@ -303,8 +333,8 @@ export const companyData: CompanyData = {
   footer: {
     brandStatement: `Home of ${rangeSentence}—bold bottlings with character, made to be shared.`,
     navigationHeading: "Navigation",
-    contactHeading: "Contact",
-    socialHeading: "Follow",
+    contactHeading: "House Desk",
+    socialHeading: "Channels",
     copyrightPrefix: "©",
     copyrightSuffix: `${brandName}. All rights reserved.`,
   },
