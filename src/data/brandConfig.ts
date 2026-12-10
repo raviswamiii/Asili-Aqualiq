@@ -24,5 +24,5 @@ export const brandConfig = {
   mark: derivedMark || "AA",
   slug: derivedSlug || "asili-aqualiq",
   domainSlug: derivedDomainSlug || "asiliaqualiq",
-  faviconPath: "/favicon/favicon.png",
+  faviconPath: "/favicon/favicon-arch.png",
 } as const;

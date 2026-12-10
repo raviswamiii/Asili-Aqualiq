@@ -62,19 +62,19 @@ export function buildRootMetadata(): Metadata {
     icons: {
       icon: [
         {
-          url: new URL(brand.favicon, seo.canonicalBaseUrl).toString(),
+          url: brand.favicon,
           type: "image/png",
           sizes: "256x256",
         },
         {
-          url: new URL("/favicon.ico", seo.canonicalBaseUrl).toString(),
+          url: "/favicon.ico",
           sizes: "32x32",
         },
       ],
-      shortcut: new URL(brand.favicon, seo.canonicalBaseUrl).toString(),
+      shortcut: brand.favicon,
       apple: [
         {
-          url: new URL("/apple-icon.png", seo.canonicalBaseUrl).toString(),
+          url: "/apple-icon.png",
           sizes: "180x180",
           type: "image/png",
         },
