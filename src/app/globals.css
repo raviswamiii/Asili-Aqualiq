@@ -191,12 +191,6 @@ a[href^="tel:"].font-editorial {
   }
 }
 
-@media (min-width: 768px) {
-  .hero-shell {
-    --hero-nav: 72px;
-  }
-}
-
 @media (orientation: landscape) {
   .hero-shell {
     align-items: center;
@@ -205,8 +199,8 @@ a[href^="tel:"].font-editorial {
   }
 }
 
-/* Desktop: the navbar floats over the hero */
-@media (min-width: 1024px) {
+/* Tablet and up: the navbar floats over the hero and the crest sits top-left */
+@media (min-width: 768px) {
   .hero-shell {
     --hero-nav: 0px;
     padding-top: 7rem;
@@ -251,6 +245,18 @@ a[href^="tel:"].font-editorial {
   .hero-copy > :last-child {
     margin-top: 0.85rem;
   }
+
+  /* No room for the crest: the navbar keeps its own logo instead */
+  .hero-crest {
+    display: none;
+  }
+}
+
+/* Sideways phones wider than 768px: keep the hero below the navbar */
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 560px) {
+  .hero-shell {
+    --hero-nav: 5.5rem;
+  }
 }
 
 /*
@@ -277,6 +283,13 @@ a[href^="tel:"].font-editorial {
     position: absolute;
     inset: 0;
     height: auto;
+  }
+}
+
+/* Upright tablets: start the bottles below the crest */
+@media (orientation: portrait) and (min-width: 768px) {
+  .hero-shell--crest {
+    padding-top: 8rem;
   }
 }
 

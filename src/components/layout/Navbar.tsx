@@ -25,7 +25,7 @@ export function Navbar() {
       setScrolled(window.scrollY > 28);
 
 
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 768) {
         setHeroLogoExited(false);
         return;
       }
@@ -64,17 +64,17 @@ export function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-40 flex items-center transition-[background-color,padding] duration-500 h-14 sm:h-16 md:h-[72px] lg:block lg:h-auto ${
+        className={`fixed inset-x-0 top-0 z-40 flex items-center transition-[background-color,padding] duration-500 h-14 sm:h-16 md:block md:h-auto ${
           scrolled
-            ? "bg-paper/92 backdrop-blur-md lg:py-3.5"
-            : "bg-paper lg:bg-transparent lg:bg-gradient-to-b lg:from-paper/85 lg:via-paper/45 lg:to-transparent lg:py-5"
+            ? "bg-paper/92 backdrop-blur-md md:py-3.5"
+            : "bg-paper md:bg-transparent md:bg-gradient-to-b md:from-paper/85 md:via-paper/45 md:to-transparent md:py-5"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label={companyData.brand.logo.alt}
-            className="relative z-50 inline-flex items-center lg:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
+            className="relative z-50 inline-flex items-center md:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
           >
             <BrandLogo compact />
           </Link>
@@ -90,7 +90,7 @@ export function Navbar() {
               duration: showDesktopBrand ? 0.65 : 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`hidden lg:block relative z-50 ${showDesktopBrand ? "" : "pointer-events-none"}`}
+            className={`hidden md:block relative z-50 ${showDesktopBrand ? "" : "pointer-events-none"}`}
           >
             <Link
               href="/"

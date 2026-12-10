@@ -10,10 +10,10 @@ interface HeroCrestProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-/** Brand crest between two gold rules, top-left of every page hero (desktop). */
+/** Brand crest between two gold rules, top-left of every page hero (tablet and up). */
 export function HeroCrest({ ref }: HeroCrestProps) {
   return (
-    <div className="hidden lg:block pointer-events-none absolute inset-x-0 top-5 z-20">
+    <div className="hero-crest hidden md:block pointer-events-none absolute inset-x-0 top-5 z-20">
       <Container size="wide">
         <div
           id={HERO_CREST_ID}
