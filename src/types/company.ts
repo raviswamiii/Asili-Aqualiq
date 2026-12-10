@@ -179,16 +179,6 @@ export interface CompanyData {
         aroma: string;
         flavour: string;
         finish: string;
-        tastingNotes: string;
-        details: string;
-        abv: string;
-        volume: string;
-        age: string;
-        origin: string;
-        ingredients: string;
-        process: string;
-        availability: string;
-        gallery: string;
         inquireCta: string;
         inquireHref: string;
       };
