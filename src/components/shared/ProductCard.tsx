@@ -28,8 +28,8 @@ export function ProductCard({
     <article className="group relative flex h-full w-full flex-col min-[550px]:flex-row md:flex-col border border-line/20 bg-panel/80 transition-colors duration-500 hover:border-line/65">
       {/* Consistent dark slate bottle stage */}
       <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-paper border-b border-line/15 min-[550px]:w-[44%] min-[550px]:border-b-0 min-[550px]:border-r md:w-full md:border-r-0 md:border-b">
-        {/* Inset stage: keeps the bottle clear of the frame */}
-        <div className="absolute inset-x-8 inset-y-8 min-[550px]:inset-x-5 min-[550px]:inset-y-6 md:inset-x-10 md:inset-y-10">
+        {/* Full-bleed on phones (the photo is already 3:4 like the frame); inset stage from 550px up */}
+        <div className="absolute inset-0 min-[550px]:inset-x-5 min-[550px]:inset-y-6 md:inset-x-10 md:inset-y-10">
           <Image
             src={product.primaryImage}
             alt={product.primaryImageAlt}
