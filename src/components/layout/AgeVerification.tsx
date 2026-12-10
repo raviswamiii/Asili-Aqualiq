@@ -80,13 +80,14 @@ export function AgeVerification() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-paper/96 backdrop-blur-md px-5 py-8"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-paper/96 backdrop-blur-md px-5 py-8"
         >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-lg border border-line/35 bg-panel p-8 sm:p-12 text-center shadow-2xl"
+          className="relative m-auto w-full max-w-lg border border-line/35 bg-panel p-8 sm:p-12 text-center shadow-2xl"
         >
           <div className="mb-8 flex justify-center">
             <BrandLogo showSubmark />

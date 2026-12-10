@@ -7,8 +7,8 @@ import { registerGsap, ScrollTrigger } from "@/animations/gsapConfig";
 import { setLenis } from "@/lib/scroll";
 
 /**
- * Smooth scrolling provider synced cleanly with GSAP ScrollTrigger.
- * Automatically bypassed when reduced motion is enabled or on coarse pointers.
+ * Smooth scrolling for every device (mouse wheel, trackpad and touch),
+ * synced with GSAP ScrollTrigger. Reduced-motion users get a shorter glide.
  */
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -16,15 +16,25 @@ export function SmoothScroll() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReduced || isCoarsePointer) return;
 
     const gsap = registerGsap();
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Lerp glides continuously toward the target, so rapid wheel/trackpad
+      // events blend into one motion instead of restarting an easing curve.
+      lerp: prefersReduced ? 0.2 : 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
+      // Touch screens get the same smoothing, with natural momentum on release.
+      syncTouch: true,
+      syncTouchLerp: prefersReduced ? 0.15 : 0.075,
+      touchMultiplier: 1,
+      // Lenis would otherwise drop all smoothing (lerp 1) when the OS asks for
+      // reduced motion, e.g. Windows with animation effects off; the shorter lerp above covers that case.
+      respectReducedMotion: false,
+      // Overlays (age gate, mobile menu, product modal) scroll natively even while the page is locked.
+      allowNestedScroll: true,
+      // Clicking a link mid-glide stops the glide instead of carrying it onto the next page.
+      stopInertiaOnNavigate: true,
     });
     lenisRef.current = lenis;
     setLenis(lenis);
