@@ -82,6 +82,7 @@ export const companyData: CompanyData = {
       description: `Shaped in stone warehouses and patient oak, ${brandName} honours stillness above haste.`,
       image: "/images/hero-home-wide.webp",
       mobileImage: "/images/hero-home-stage.webp",
+      mobileImageAspect: "1158 / 1016",
       imageAlt:
         "Mambo Waragi Gin, Oui Kifaru Gold whiskey and Kitoko Tangawizi in a lit crimson arch on black",
       primaryCta: {
@@ -175,6 +176,7 @@ export const companyData: CompanyData = {
       description: `${brandName} was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.`,
       image: "/images/hero-about-wide.webp",
       mobileImage: "/images/hero-about-stage.webp",
+      mobileImageAspect: "694 / 1014",
       imageAlt:
         "Oui Kifaru Gold whiskey flask in a lit crimson arch on black",
     },
@@ -246,6 +248,7 @@ export const companyData: CompanyData = {
         "An editorial archive of our bottlings—whiskey, waragi gin, and Kitoko Tangawizi—each defined by bold character and balance.",
       image: "/images/hero-collection-wide.webp",
       mobileImage: "/images/hero-collection-stage.webp",
+      mobileImageAspect: "812 / 988",
       imageAlt:
         "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin grouped in a lit crimson arch on black",
     },
@@ -300,6 +303,7 @@ export const companyData: CompanyData = {
         "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
       image: "/images/hero-contact-wide.webp",
       mobileImage: "/images/hero-contact-stage.webp",
+      mobileImageAspect: "975 / 993",
       imageAlt:
         "Mambo Waragi Gin and Kitoko Tangawizi side by side in a lit crimson arch on black",
     },

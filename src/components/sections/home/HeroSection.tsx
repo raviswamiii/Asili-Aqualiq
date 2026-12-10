@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { useRef } from "react";
 import { companyData } from "@/data/companyData";
@@ -130,6 +131,7 @@ export function HeroSection() {
       ref={sectionRef}
       aria-label={hero.headlineLines.join(" ")}
       className="hero-shell hero-shell--crest relative flex overflow-hidden bg-paper"
+      style={{ "--stage-aspect": hero.mobileImageAspect } as CSSProperties}
     >
       {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
       <div

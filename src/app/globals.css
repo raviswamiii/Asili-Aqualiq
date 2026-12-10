@@ -191,7 +191,7 @@ a[href^="tel:"].font-editorial {
   }
 }
 
-@media (orientation: landscape) {
+@media (min-aspect-ratio: 4/5) {
   .hero-shell {
     align-items: center;
     padding-top: 4rem;
@@ -260,10 +260,11 @@ a[href^="tel:"].font-editorial {
 }
 
 /*
- * Portrait screens: stack instead of overlap. The bottles take whatever height
+ * Tall screens (narrower than 4:5): stack instead of overlap. The bottles take whatever height
  * is left above the copy and are fitted inside it, so they never sit behind text.
+ * Near-square screens use the split below instead: stacked, their bottles would shrink to a sliver.
  */
-@media (orientation: portrait) {
+@media (aspect-ratio < 4/5) {
   .hero-shell {
     flex-direction: column;
     align-items: stretch;
@@ -287,7 +288,7 @@ a[href^="tel:"].font-editorial {
 }
 
 /* Upright tablets: start the bottles below the crest */
-@media (orientation: portrait) and (min-width: 768px) {
+@media (aspect-ratio < 4/5) and (min-width: 768px) {
   .hero-shell--crest {
     padding-top: 8rem;
   }
@@ -305,11 +306,11 @@ a[href^="tel:"].font-editorial {
 }
 
 /*
- * Landscape screens narrower than 16:10 (iPad landscape, 4:3 and 3:2 laptops):
+ * Screens between 4:5 and 16:10 (near-square tablets, iPad landscape, 4:3 and 3:2 laptops):
  * the full-width stage would slide its arch under the copy, so split the hero.
  * The copy keeps the left half; the tight arch crop sits in the right half.
  */
-@media (orientation: landscape) and (max-aspect-ratio: 1599/1000) {
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1599/1000) {
   .hero-shell > .hero-media {
     left: 50%;
   }
@@ -320,13 +321,27 @@ a[href^="tel:"].font-editorial {
 }
 
 /* Same split, tall enough for the crest: size the headline to the half-width column */
-@media (orientation: landscape) and (max-aspect-ratio: 1599/1000) and (min-height: 561px) {
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1599/1000) and (min-height: 561px) {
   .hero-shell h1.font-editorial {
     font-size: clamp(2.25rem, 5.4vw, 4.75rem);
   }
 
   .hero-shell--crest {
     padding-top: 8rem;
+  }
+
+  /* The stage image is width-limited to the right half: size the hero to it (--stage-aspect = its width / height,
+     set per hero) instead of the full screen height, so the bottles don't float in empty space */
+  .hero-shell {
+    min-height: min(calc(100svh - var(--hero-nav)), 62rem, calc(50vw / (var(--stage-aspect, 1)) + 7rem));
+  }
+}
+
+/* Same split under the floating navbar (md+): keep the bottles clear of it. */
+@media (min-width: 768px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1599/1000) and (min-height: 561px) {
+  .hero-shell > .hero-media {
+    top: 5.5rem;
+    bottom: 1.5rem;
   }
 }
 

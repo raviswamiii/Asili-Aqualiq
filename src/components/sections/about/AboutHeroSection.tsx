@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { scrollToElement } from "@/lib/scroll";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { companyData } from "@/data/companyData";
@@ -23,6 +24,7 @@ export function AboutHeroSection() {
       ref={sectionRef}
       aria-label={hero.heading}
       className="hero-shell hero-shell--crest relative flex overflow-hidden bg-paper"
+      style={{ "--stage-aspect": hero.mobileImageAspect } as CSSProperties}
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
       <div

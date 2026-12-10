@@ -80,6 +80,8 @@ export interface CompanyData {
       description: string;
       image: string;
       mobileImage: string;
+      /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
+      mobileImageAspect: string;
       imageAlt: string;
       primaryCta: ActionLink;
       secondaryCta: ActionLink;
@@ -128,6 +130,8 @@ export interface CompanyData {
       description: string;
       image: string;
       mobileImage: string;
+      /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
+      mobileImageAspect: string;
       imageAlt: string;
     };
     philosophy: {
@@ -163,6 +167,8 @@ export interface CompanyData {
       description: string;
       image: string;
       mobileImage: string;
+      /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
+      mobileImageAspect: string;
       imageAlt: string;
     };
     categories: {
@@ -205,6 +211,8 @@ export interface CompanyData {
       description: string;
       image: string;
       mobileImage: string;
+      /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
+      mobileImageAspect: string;
       imageAlt: string;
     };
     introduction: {
