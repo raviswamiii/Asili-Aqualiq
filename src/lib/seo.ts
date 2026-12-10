@@ -84,7 +84,7 @@ export const pageSeo: Record<PageKey, PageSeo> = {
   contact: {
     path: routes.contact,
     title: sectionTitle(routes.contact, contactPage.hero.heading),
-    description: `${contactPage.hero.description} ${contactPage.introduction.heading}`,
+    description: `${contactPage.hero.description} ${contactPage.hero.tagline}`,
     image: contactPage.hero.image,
     imageAlt: contactPage.hero.imageAlt,
   },

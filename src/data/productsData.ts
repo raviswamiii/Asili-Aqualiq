@@ -16,7 +16,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-oui-kifaru-gold-v3.webp",
     primaryImageAlt:
       "Oui Kifaru Gold 90 ml glass flask of amber whiskey with black and gold rhino crest label",
-    bottleImage: "/images/product-oui-kifaru-gold-v3.webp",
     gallery: [
       {
         src: "/images/product-oui-kifaru-gold-v3.webp",
@@ -30,11 +29,8 @@ export const productsData: WhiskyProduct[] = [
     aroma: "Warm honeyed malt, vanilla, and light toasted oak.",
     flavour: "Rich golden malt, caramel, dried fruit, and gentle spice.",
     finish: "Smooth and warming with a lingering oak sweetness.",
-    tastingNotes: ["Honeyed Malt", "Caramel", "Vanilla", "Toasted Oak", "Spice"],
-    ingredients: "Blended malt whiskey",
     featured: true,
     displayOrder: 1,
-    availability: "Available",
   },
   {
     id: `${idPrefix}-02`,
@@ -48,7 +44,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-mambo-waragi-v4.webp",
     primaryImageAlt:
       "Mambo Waragi Gin 300 ml clear bottle with red cap and red and gold crowned lion label",
-    bottleImage: "/images/product-mambo-waragi-v4.webp",
     gallery: [
       {
         src: "/images/product-mambo-waragi-v4.webp",
@@ -63,13 +58,8 @@ export const productsData: WhiskyProduct[] = [
     aroma: "Clean grain spirit with bright citrus and fresh botanical lift.",
     flavour: "Crisp and clear with citrus peel and a light peppery edge.",
     finish: "Clean, dry, and warming.",
-    tastingNotes: ["Citrus Peel", "Clean Grain", "Botanicals", "Pepper"],
-    ingredients: "Distilled from grain",
-    productionProcess:
-      "Distilled and bottled by Mambo Spirits Ltd., Nairobi, Kenya.",
     featured: true,
     displayOrder: 2,
-    availability: "For Export Only",
   },
   {
     id: `${idPrefix}-03`,
@@ -83,7 +73,6 @@ export const productsData: WhiskyProduct[] = [
     primaryImage: "/images/product-kitoko-tangawizi-v3.webp",
     primaryImageAlt:
       "Kitoko Tangawizi deep red bottle with red cap and yellow ginger root label",
-    bottleImage: "/images/product-kitoko-tangawizi-v3.webp",
     gallery: [
       {
         src: "/images/product-kitoko-tangawizi-v3.webp",
@@ -94,10 +83,7 @@ export const productsData: WhiskyProduct[] = [
     aroma: "Fresh-cut ginger root, citrus, and warm spice.",
     flavour: "Zesty ginger heat balanced by a bright, sweet body.",
     finish: "Lively and warming with a clean ginger tingle.",
-    tastingNotes: ["Fresh Ginger", "Citrus", "Warm Spice", "Sweet Finish"],
-    ingredients: "Ginger root",
     featured: true,
     displayOrder: 3,
-    availability: "Available",
   },
 ];

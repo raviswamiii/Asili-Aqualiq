@@ -11,7 +11,7 @@ import { Button } from "@/components/shared/Button";
 import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
 export function AboutHeroSection() {
-  const { hero, closing } = companyData.about;
+  const { hero } = companyData.about;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 
@@ -103,10 +103,10 @@ export function AboutHeroSection() {
               {hero.primaryCtaLabel}
             </Button>
             <Button
-              href={closing.cta.href}
+              href={hero.secondaryCta.href}
               variant="secondary"
             >
-              {closing.cta.label}
+              {hero.secondaryCta.label}
             </Button>
           </div>
 

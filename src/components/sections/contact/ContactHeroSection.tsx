@@ -12,13 +12,12 @@ import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 import { hasContactDetails } from "@/lib/contact";
 
 export function ContactHeroSection() {
-  const { hero, introduction, form } = companyData.contactPage;
-  const { closing } = companyData.about;
+  const { hero } = companyData.contactPage;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 
 
-  const scrollToForm = () => {
+  const scrollToDetails = () => {
     scrollToElement(sectionRef.current?.nextElementSibling);
   };
 
@@ -81,7 +80,7 @@ export function ContactHeroSection() {
             }}
             className="mt-3 sm:mt-4 lg:mt-6 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gold leading-snug"
           >
-            {introduction.heading}
+            {hero.tagline}
           </p>
 
           <p
@@ -102,17 +101,17 @@ export function ContactHeroSection() {
             {/* Scrolls to the details section, which only exists once real details are filled in */}
             {hasContactDetails ? (
               <Button
-                onClick={scrollToForm}
+                onClick={scrollToDetails}
                 variant="primary"
               >
-                {form.heading}
+                {hero.detailsCtaLabel}
               </Button>
             ) : null}
             <Button
-              href={closing.cta.href}
+              href={hero.secondaryCta.href}
               variant={hasContactDetails ? "secondary" : "primary"}
             >
-              {closing.cta.label}
+              {hero.secondaryCta.label}
             </Button>
           </div>
 

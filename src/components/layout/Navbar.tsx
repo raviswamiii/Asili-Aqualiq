@@ -65,8 +65,14 @@ export function Navbar() {
     return lockScroll();
   }, [mobileOpen]);
 
-  const { items, mobileOpenLabel, mobileCloseLabel } =
-    companyData.navigation;
+  const {
+    items,
+    mobileOpenLabel,
+    mobileCloseLabel,
+    primaryNavLabel,
+    mobileDrawerLabel,
+    mobileNavLabel,
+  } = companyData.navigation;
 
   return (
     <>
@@ -84,7 +90,7 @@ export function Navbar() {
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
           <Link
             href={companyData.routes.home}
-            aria-label={companyData.brand.logo.alt}
+            aria-label={companyData.brand.homeLinkLabel}
             className="relative z-50 inline-flex items-center md:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
           >
             <BrandLogo compact />
@@ -99,7 +105,7 @@ export function Navbar() {
           >
             <Link
               href={companyData.routes.home}
-              aria-label={companyData.brand.logo.alt}
+              aria-label={companyData.brand.homeLinkLabel}
               tabIndex={showDesktopBrand ? undefined : -1}
               aria-hidden={!showDesktopBrand}
               className="inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
@@ -109,7 +115,7 @@ export function Navbar() {
           </div>
 
           <nav
-            aria-label="Primary navigation"
+            aria-label={primaryNavLabel}
             className="hidden md:flex ml-auto items-center gap-6 lg:gap-9 pointer-events-auto"
           >
             {items.map((item) => {
@@ -162,7 +168,7 @@ export function Navbar() {
             id="mobile-navigation-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation"
+            aria-label={mobileDrawerLabel}
             data-lenis-prevent
             style={{ "--fade-duration": `${DRAWER_FADE_MS}ms` } as CSSProperties}
             className={`fixed inset-0 z-30 flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-paper/98 px-6 pt-16 sm:pt-20 pb-10 md:hidden ${
@@ -170,7 +176,7 @@ export function Navbar() {
             }`}
           >
             <nav
-              aria-label="Mobile primary navigation"
+              aria-label={mobileNavLabel}
               className="flex flex-col divide-y divide-line/15 border-y border-line/15"
             >
               {items.map((item, idx) => {

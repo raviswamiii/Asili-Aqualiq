@@ -52,10 +52,10 @@ export interface CompanyData {
     name: string;
     tagline: string;
     description: string;
-    philosophy: string;
     originLabel: string;
+    /** Accessible name for links that go to the home page via the logo or crest */
+    homeLinkLabel: string;
     logo: {
-      mark: string;
       wordmark: string;
       submark: string;
       alt: string;
@@ -72,14 +72,16 @@ export interface CompanyData {
     themeColor: string;
     visualSettings: {
       enableFilmGrain: boolean;
-      enableSubtleVignette: boolean;
     };
   };
   navigation: {
     items: NavItem[];
-    cta: ActionLink;
     mobileOpenLabel: string;
     mobileCloseLabel: string;
+    /** Screen-reader names for the desktop menu, the mobile drawer and the menu inside it */
+    primaryNavLabel: string;
+    mobileDrawerLabel: string;
+    mobileNavLabel: string;
   };
   home: {
     hero: {
@@ -136,6 +138,7 @@ export interface CompanyData {
       /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
       mobileImageAspect: string;
       imageAlt: string;
+      secondaryCta: ActionLink;
     };
     philosophy: {
       heading: string;
@@ -164,6 +167,7 @@ export interface CompanyData {
     hero: {
       primaryCtaLabel: string;
       heading: string;
+      tagline: string;
       description: string;
       image: string;
       mobileImage: string;
@@ -185,10 +189,10 @@ export interface CompanyData {
         aroma: string;
         flavour: string;
         finish: string;
-        inquireCta: string;
-        inquireHref: string;
       };
     };
+    /** Enquiry link shared by the collection hero, the showcase and the product dossier */
+    inquiryCta: ActionLink;
     signatureShowcase: {
       heading: string;
       description: string;
@@ -208,15 +212,16 @@ export interface CompanyData {
   contactPage: {
     hero: {
       heading: string;
+      tagline: string;
       description: string;
       image: string;
       mobileImage: string;
       /** Width / height of mobileImage, e.g. "812 / 988"; sizes the split hero */
       mobileImageAspect: string;
       imageAlt: string;
-    };
-    introduction: {
-      heading: string;
+      /** Label of the button that scrolls down to the contact details */
+      detailsCtaLabel: string;
+      secondaryCta: ActionLink;
     };
     contactInfo: {
       heading: string;
@@ -230,9 +235,6 @@ export interface CompanyData {
       hoursLabel: string;
       businessHours: BusinessHour[];
       socialHeading: string;
-    };
-    form: {
-      heading: string;
     };
     closing: {
       heading: string;
@@ -249,9 +251,28 @@ export interface CompanyData {
     copyrightPrefix: string;
     copyrightSuffix: string;
   };
+  /** Shown for unknown addresses (app/not-found.tsx) */
+  notFound: {
+    metaTitle: string;
+    code: string;
+    heading: string;
+    tagline: string;
+    description: string;
+    primaryCta: ActionLink;
+    secondaryCta: ActionLink;
+  };
+  /** Shown when a page fails (app/error.tsx) or the whole site fails (app/global-error.tsx) */
+  errorPage: {
+    label: string;
+    heading: string;
+    description: string;
+    retryLabel: string;
+    homeCta: ActionLink;
+    siteHeading: string;
+    siteDescription: string;
+  };
   ageVerification: {
     enabled: boolean;
-    minimumAge: number;
     persistenceDays: number;
     storageKey: string;
     heading: string;

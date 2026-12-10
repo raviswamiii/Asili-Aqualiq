@@ -36,10 +36,6 @@ export function setLenis(instance: Lenis | null): void {
   if (instance && lockCount > 0) instance.stop();
 }
 
-export function getLenis(): Lenis | null {
-  return lenis;
-}
-
 export function lockScroll(): () => void {
   lockCount += 1;
   if (lockCount === 1) {

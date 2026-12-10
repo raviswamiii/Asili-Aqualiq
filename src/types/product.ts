@@ -13,7 +13,6 @@ export interface WhiskyProduct {
   primaryImage: string;
   primaryImageAlt: string;
   gallery: ProductGalleryImage[];
-  bottleImage: string;
   alcoholPercentage?: string;
   volume?: string;
   origin?: string;
@@ -21,11 +20,7 @@ export interface WhiskyProduct {
   aroma: string;
   flavour: string;
   finish: string;
-  tastingNotes: string[];
-  ingredients?: string;
-  productionProcess?: string;
   featured: boolean;
   displayOrder: number;
-  availability: string;
   caskType?: string;
 }

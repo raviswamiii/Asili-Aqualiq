@@ -34,7 +34,7 @@ export function HeroCrest({ ref }: HeroCrestProps) {
           {/* The overlay ignores clicks so the hero stays usable; only the crest itself is a link */}
           <Link
             href={companyData.routes.home}
-            aria-label={`${companyData.brand.name} home`}
+            aria-label={companyData.brand.homeLinkLabel}
             className="pointer-events-auto shrink-0 transition-opacity duration-300 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <Image

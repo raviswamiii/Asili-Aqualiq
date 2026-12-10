@@ -11,7 +11,7 @@ import { Button } from "@/components/shared/Button";
 import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
 export function ProductsHeroSection() {
-  const { hero, collection } = companyData.productsPage;
+  const { hero, inquiryCta } = companyData.productsPage;
   const { sectionRef, mediaParallaxRef, mediaLayerRef, staggerItemsRef } =
     useHeroChoreography();
 
@@ -79,7 +79,7 @@ export function ProductsHeroSection() {
             }}
             className="mt-3 sm:mt-4 lg:mt-6 font-editorial italic text-[1.15rem] sm:text-2xl md:text-[1.65rem] lg:text-3xl text-gold leading-snug"
           >
-            {companyData.home.signatureCollection.heading}
+            {hero.tagline}
           </p>
 
           <p
@@ -104,10 +104,10 @@ export function ProductsHeroSection() {
               {hero.primaryCtaLabel}
             </Button>
             <Button
-              href={collection.modalLabels.inquireHref}
+              href={inquiryCta.href}
               variant="secondary"
             >
-              {collection.modalLabels.inquireCta}
+              {inquiryCta.label}
             </Button>
           </div>
 

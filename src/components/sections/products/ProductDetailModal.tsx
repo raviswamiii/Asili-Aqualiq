@@ -31,6 +31,7 @@ export function ProductDetailModal({
   onClose,
 }: ProductDetailModalProps) {
   const { modalLabels } = companyData.productsPage.collection;
+  const { inquiryCta } = companyData.productsPage;
   const [selection, setSelection] = useState<{ productId: string; index: number }>({
     productId: "",
     index: 0,
@@ -218,13 +219,13 @@ export function ProductDetailModal({
 
                     <div className="pt-2 flex flex-wrap items-center gap-4">
                       <Button
-                        href={modalLabels.inquireHref}
+                        href={inquiryCta.href}
                         // Close first: Next keeps the collection page alive in the background,
                         // so an open dossier would pop back up on Back.
                         onClick={onClose}
                         variant="primary"
                       >
-                        {modalLabels.inquireCta}
+                        {inquiryCta.label}
                       </Button>
                     </div>
                   </div>

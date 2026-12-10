@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
 import { buttonClassName } from "@/components/shared/Button";
 
@@ -12,6 +13,8 @@ export default function Error({
   error: unknown;
   retry: () => void;
 }) {
+  const { errorPage } = companyData;
+
   useEffect(() => {
     // Keep the failure visible in the browser console / monitoring tools.
     console.error(error);
@@ -20,13 +23,12 @@ export default function Error({
   return (
     <section className="flex min-h-[80svh] items-center pt-28 pb-20">
       <Container size="narrow">
-        <p className="text-label text-gold">Something went wrong</p>
+        <p className="text-label text-gold">{errorPage.label}</p>
         <h1 className="mt-4 font-editorial text-4xl sm:text-6xl text-ink">
-          This page didn&rsquo;t load
+          {errorPage.heading}
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-          A temporary fault stopped the page from loading. Try again, or go
-          back to the home page.
+          {errorPage.description}
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <button
@@ -34,10 +36,10 @@ export default function Error({
             onClick={() => retry()}
             className={buttonClassName("primary")}
           >
-            Try again
+            {errorPage.retryLabel}
           </button>
-          <Link href="/" className={buttonClassName("secondary")}>
-            Go to home page
+          <Link href={errorPage.homeCta.href} className={buttonClassName("secondary")}>
+            {errorPage.homeCta.label}
           </Link>
         </div>
       </Container>

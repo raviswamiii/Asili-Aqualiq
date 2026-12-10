@@ -8,7 +8,7 @@ import { Button } from "@/components/shared/Button";
 import { SectionTransition } from "@/components/shared/SectionTransition";
 
 export function SignatureShowcaseSection() {
-  const { signatureShowcase, collection } = companyData.productsPage;
+  const { signatureShowcase, collection, inquiryCta } = companyData.productsPage;
   const featured =
     productsData.find((p) => p.slug === signatureShowcase.featuredProductSlug) ??
     productsData[0];
@@ -63,7 +63,7 @@ export function SignatureShowcaseSection() {
             <div className="relative aspect-[3/4] w-full min-[480px]:max-w-xs overflow-hidden border border-line/20 bg-paper sm:col-start-1 sm:row-start-2 sm:max-w-none">
               <LazyMount>
                 <Image
-                  src={featured.bottleImage}
+                  src={featured.primaryImage}
                   alt={featured.primaryImageAlt}
                   fill
                   sizes="(max-width: 640px) 320px, (max-width: 1024px) 240px, 24vw"
@@ -108,10 +108,10 @@ export function SignatureShowcaseSection() {
 
             <div className="flex flex-wrap gap-4">
               <Button
-                href={collection.modalLabels.inquireHref}
+                href={inquiryCta.href}
                 variant="primary"
               >
-                {collection.modalLabels.inquireCta}
+                {inquiryCta.label}
               </Button>
             </div>
           </SectionTransition>

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { companyData } from "@/data/companyData";
 
 // Replaces the root layout when it fails, so it cannot rely on globals.css or the site fonts.
+// Colours mirror the theme tokens in globals.css (--bg-main, --text-main, --accent-gold, --accent-crimson).
 export default function GlobalError({
   error,
   retry,
@@ -10,12 +12,14 @@ export default function GlobalError({
   error: unknown;
   retry: () => void;
 }) {
+  const { errorPage, brand, seo } = companyData;
+
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <html lang="en-GB">
+    <html lang={seo.locale.replace("_", "-")}>
       <body
         style={{
           margin: 0,
@@ -29,16 +33,16 @@ export default function GlobalError({
           padding: "24px",
         }}
       >
-        <title>Something went wrong | Asili Aqualiq</title>
+        <title>{`${errorPage.label} | ${brand.name}`}</title>
         <main style={{ maxWidth: 520 }}>
           <p style={{ color: "#f0c24b", fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase" }}>
-            Something went wrong
+            {errorPage.label}
           </p>
           <h1 style={{ fontSize: 36, lineHeight: 1.1, margin: "12px 0 16px" }}>
-            The site didn&rsquo;t load
+            {errorPage.siteHeading}
           </h1>
           <p style={{ color: "#a1a1aa", lineHeight: 1.6, margin: "0 0 28px" }}>
-            A temporary fault stopped the page from loading. Try again in a moment.
+            {errorPage.siteDescription}
           </p>
           <button
             type="button"
@@ -56,7 +60,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Try again
+            {errorPage.retryLabel}
           </button>
         </main>
       </body>

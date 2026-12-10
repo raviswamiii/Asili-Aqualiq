@@ -38,11 +38,9 @@ export const companyData: CompanyData = {
     name: brandName,
     tagline: "Where time becomes character.",
     description: `${brandName} brings together ${rangeSentence}—bold bottlings made with character and poured to be shared.`,
-    philosophy:
-      "A bottle should say one thing clearly, and say it well.",
     originLabel: "Whiskey · Waragi Gin · Tangawizi",
+    homeLinkLabel: `${brandName} home`,
     logo: {
-      mark: brandMark,
       wordmark: brandWordmark,
       submark: "FINE SPIRITS",
       alt: `${brandName} crest`,
@@ -78,7 +76,6 @@ export const companyData: CompanyData = {
     themeColor: "#09090b",
     visualSettings: {
       enableFilmGrain: true,
-      enableSubtleVignette: true,
     },
   },
   navigation: {
@@ -88,12 +85,11 @@ export const companyData: CompanyData = {
       { label: "Collection", href: routes.collection },
       { label: "Contact", href: routes.contact },
     ],
-    cta: {
-      label: "The Collection",
-      href: routes.collection,
-    },
     mobileOpenLabel: "Open navigation menu",
     mobileCloseLabel: "Close navigation menu",
+    primaryNavLabel: "Primary navigation",
+    mobileDrawerLabel: "Mobile navigation",
+    mobileNavLabel: "Mobile primary navigation",
   },
   home: {
     hero: {
@@ -192,6 +188,10 @@ export const companyData: CompanyData = {
       mobileImageAspect: "694 / 1014",
       imageAlt:
         "Oui Kifaru Gold whiskey flask in a lit crimson arch on black",
+      secondaryCta: {
+        label: "View Collection",
+        href: routes.collection,
+      },
     },
     philosophy: {
       heading: "One clear idea in every glass.",
@@ -250,6 +250,7 @@ export const companyData: CompanyData = {
     hero: {
       primaryCtaLabel: "View the Range",
       heading: "Bold by name, bold in the glass.",
+      tagline: "Three characters, one house.",
       description: `Our range—${rangeSentence}—each defined by bold character and balance.`,
       image: "/images/hero-collection-wide.webp",
       mobileImage: "/images/hero-collection-stage.webp",
@@ -272,10 +273,12 @@ export const companyData: CompanyData = {
         aroma: "Aroma",
         flavour: "Palate",
         finish: "Finish",
-        inquireCta: "Make an Inquiry",
-        // Lands on the contact details section (ContactInfoSection), not the page hero.
-        inquireHref: `${routes.contact}#contact-details`,
       },
+    },
+    inquiryCta: {
+      label: "Make an Inquiry",
+      // Lands on the contact details section (ContactInfoSection), not the page hero.
+      href: `${routes.contact}#contact-details`,
     },
     signatureShowcase: {
       heading: "Detail in light, glass, and amber.",
@@ -306,6 +309,7 @@ export const companyData: CompanyData = {
   contactPage: {
     hero: {
       heading: "Speak with the House.",
+      tagline: "Every message is read by a person.",
       description:
         "For trade, distribution, hospitality and press inquiries.",
       image: "/images/hero-contact-wide.webp",
@@ -313,9 +317,11 @@ export const companyData: CompanyData = {
       mobileImageAspect: "975 / 993",
       imageAlt:
         "Mambo Waragi Gin and Kitoko Tangawizi side by side in a lit crimson arch on black",
-    },
-    introduction: {
-      heading: "Every message is read by a person.",
+      detailsCtaLabel: "Contact Details",
+      secondaryCta: {
+        label: "View Collection",
+        href: routes.collection,
+      },
     },
     contactInfo: {
       heading: "Contact Details",
@@ -338,9 +344,6 @@ export const companyData: CompanyData = {
       ],
       socialHeading: "Follow Us",
     },
-    form: {
-      heading: "Contact Details",
-    },
     closing: {
       heading: "Until the next pour.",
       description: "Enjoy responsibly, in good company.",
@@ -356,9 +359,37 @@ export const companyData: CompanyData = {
     copyrightPrefix: "©",
     copyrightSuffix: `${brandName}. All rights reserved.`,
   },
+  notFound: {
+    metaTitle: "Page not found",
+    code: "404",
+    heading: "Page not found",
+    tagline: "This bottle isn’t on the shelf.",
+    description: "The link may be broken, or the page has moved.",
+    primaryCta: {
+      label: "Go to home page",
+      href: routes.home,
+    },
+    secondaryCta: {
+      label: "Browse the collection",
+      href: routes.collection,
+    },
+  },
+  errorPage: {
+    label: "Something went wrong",
+    heading: "This page didn’t load",
+    description:
+      "A temporary fault stopped the page from loading. Try again, or go back to the home page.",
+    retryLabel: "Try again",
+    homeCta: {
+      label: "Go to home page",
+      href: routes.home,
+    },
+    siteHeading: "The site didn’t load",
+    siteDescription:
+      "A temporary fault stopped the page from loading. Try again in a moment.",
+  },
   ageVerification: {
     enabled: true,
-    minimumAge: 18,
     persistenceDays: 30,
     storageKey: `${brandSlug.replaceAll("-", "_")}_age_verified_v1`,
     heading: `Welcome to ${brandName}`,
