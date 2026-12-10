@@ -26,7 +26,8 @@ export function HeroImage({ src, mobileSrc, alt, className }: HeroImageProps) {
 
   return (
     <picture>
-      <source media="(orientation: landscape)" srcSet={desktopSrcSet} />
+      {/* Wide screens get the full stage; anything narrower than 16:10 gets the tight arch crop */}
+        <source media="(orientation: landscape) and (min-aspect-ratio: 8/5)" srcSet={desktopSrcSet} />
       <source srcSet={mobileSrcSet} />
       <img {...rest} alt={alt} className={className} />
     </picture>

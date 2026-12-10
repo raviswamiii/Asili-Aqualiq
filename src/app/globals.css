@@ -304,6 +304,32 @@ a[href^="tel:"].font-editorial {
   }
 }
 
+/*
+ * Landscape screens narrower than 16:10 (iPad landscape, 4:3 and 3:2 laptops):
+ * the full-width stage would slide its arch under the copy, so split the hero.
+ * The copy keeps the left half; the tight arch crop sits in the right half.
+ */
+@media (orientation: landscape) and (max-aspect-ratio: 1599/1000) {
+  .hero-shell > .hero-media {
+    left: 50%;
+  }
+
+  .hero-copy {
+    max-width: min(100%, 42vw);
+  }
+}
+
+/* Same split, tall enough for the crest: size the headline to the half-width column */
+@media (orientation: landscape) and (max-aspect-ratio: 1599/1000) and (min-height: 561px) {
+  .hero-shell h1.font-editorial {
+    font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+  }
+
+  .hero-shell--crest {
+    padding-top: 8rem;
+  }
+}
+
 /* Editorial hairlines */
 .hairline-bronze {
   border-color: var(--border-subtle);
