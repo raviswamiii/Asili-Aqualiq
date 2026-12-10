@@ -225,15 +225,12 @@ export function HeroSection() {
             <Button
               href={hero.primaryCta.href}
               variant="primary"
-              showArrow
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {hero.primaryCta.label}
             </Button>
             <Button
               href={hero.secondaryCta.href}
               variant="secondary"
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {hero.secondaryCta.label}
             </Button>

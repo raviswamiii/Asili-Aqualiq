@@ -91,15 +91,12 @@ export function ProductsHeroSection() {
             <Button
               onClick={scrollToCollection}
               variant="primary"
-              showArrow
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {hero.primaryCtaLabel}
             </Button>
             <Button
               href={collection.modalLabels.inquireHref}
               variant="secondary"
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {collection.modalLabels.inquireCta}
             </Button>

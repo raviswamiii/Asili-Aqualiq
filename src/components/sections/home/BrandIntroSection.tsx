@@ -28,7 +28,7 @@ export function BrandIntroSection() {
             </p>
 
             <div className="mt-6 sm:mt-8 lg:mt-10">
-              <Button href={brandIntroduction.cta.href} variant="ghost" showArrow>
+              <Button href={brandIntroduction.cta.href} variant="secondary">
                 {brandIntroduction.cta.label}
               </Button>
             </div>

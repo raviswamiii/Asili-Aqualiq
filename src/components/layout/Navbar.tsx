@@ -142,7 +142,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? mobileCloseLabel : mobileOpenLabel}
-            className="relative z-50 ml-auto inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-line/30 bg-panel/70 text-ink md:hidden cursor-pointer"
+            className="relative z-50 ml-auto inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-line/25 bg-panel/70 text-gold transition-colors duration-300 hover:border-accent hover:text-ink md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

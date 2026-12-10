@@ -92,15 +92,12 @@ export function ContactHeroSection() {
             <Button
               onClick={scrollToForm}
               variant="primary"
-              showArrow
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {form.heading}
             </Button>
             <Button
               href={closing.cta.href}
               variant="secondary"
-              className="px-4 sm:px-6 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em]"
             >
               {closing.cta.label}
             </Button>

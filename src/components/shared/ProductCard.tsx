@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { WhiskyProduct } from "@/types/product";
+import { secondaryInCardClassName } from "@/components/shared/Button";
 
 interface ProductCardProps {
   product: WhiskyProduct;
@@ -76,13 +76,7 @@ export function ProductCard({
         </div>
 
         <div className="mt-6 pt-2">
-          <span className="inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-gold group-hover:text-ink transition-colors min-h-[44px]">
-            <span>{exploreLabel}</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 text-accent transition-transform duration-300 group-hover:translate-x-1.5"
-              aria-hidden="true"
-            />
-          </span>
+          <span className={secondaryInCardClassName}>{exploreLabel}</span>
         </div>
       </div>
     </article>

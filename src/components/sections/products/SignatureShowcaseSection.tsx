@@ -98,7 +98,6 @@ export function SignatureShowcaseSection() {
               <Button
                 href={collection.modalLabels.inquireHref}
                 variant="primary"
-                showArrow
               >
                 {collection.modalLabels.inquireCta}
               </Button>

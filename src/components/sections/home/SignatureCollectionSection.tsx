@@ -26,7 +26,6 @@ export function SignatureCollectionSection() {
             <Button
               href={signatureCollection.cta.href}
               variant="secondary"
-              showArrow
             >
               {signatureCollection.cta.label}
             </Button>

@@ -111,7 +111,7 @@ export function ProductDetailModal({
                 type="button"
                 onClick={onClose}
                 aria-label={modalLabels.close}
-                className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-line/35 bg-paper/90 text-ink transition-colors hover:border-gold hover:text-gold cursor-pointer"
+                className="pointer-events-auto mr-3 mt-3 sm:mr-4 sm:mt-4 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center border border-line/25 bg-paper/90 text-gold transition-colors duration-300 hover:border-accent hover:text-ink cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -255,7 +255,6 @@ export function ProductDetailModal({
                       <Button
                         href={modalLabels.inquireHref}
                         variant="primary"
-                        showArrow
                       >
                         {modalLabels.inquireCta}
                       </Button>

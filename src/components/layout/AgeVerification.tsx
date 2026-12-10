@@ -5,6 +5,7 @@ import { lockScroll } from "@/lib/scroll";
 import { AnimatePresence, motion } from "motion/react";
 import { companyData } from "@/data/companyData";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { Button } from "@/components/shared/Button";
 
 interface StoredVerification {
   verified: boolean;
@@ -103,21 +104,21 @@ export function AgeVerification() {
                 {config.message}
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3.5 justify-center">
-                <button
-                  type="button"
+              <div className="mt-8 flex flex-col gap-3">
+                <Button
                   onClick={handleConfirm}
-                  className="min-h-[46px] flex-1 border border-line/80 bg-accent/20 px-6 py-3 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:bg-accent/35 hover:border-gold cursor-pointer"
+                  variant="primary"
+                  className="w-full"
                 >
                   {config.confirmLabel}
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
                   onClick={handleDecline}
-                  className="min-h-[46px] flex-1 border border-line/20 bg-transparent px-6 py-3 text-xs tracking-[0.2em] uppercase text-muted transition-colors hover:border-line/50 hover:text-ink cursor-pointer"
+                  variant="secondary"
+                  className="w-full"
                 >
                   {config.declineLabel}
-                </button>
+                </Button>
               </div>
 
               <p className="mt-6 text-xs text-muted/75">{config.notice}</p>
@@ -134,13 +135,12 @@ export function AgeVerification() {
                 {config.declinedMessage}
               </p>
               <div className="mt-8">
-                <button
-                  type="button"
+                <Button
                   onClick={() => setSessionOverride("open")}
-                  className="min-h-[44px] border border-line/25 px-6 py-3 text-xs tracking-[0.2em] uppercase text-gold transition-colors hover:border-accent cursor-pointer"
+                  variant="secondary"
                 >
                   {config.reconsiderLabel}
-                </button>
+                </Button>
               </div>
             </>
           )}

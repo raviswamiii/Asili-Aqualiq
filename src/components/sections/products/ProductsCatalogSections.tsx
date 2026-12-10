@@ -103,8 +103,8 @@ export function ProductsCatalogSections() {
                     onClick={() => setSelectedCategory(category)}
                     className={`relative min-h-[40px] sm:min-h-[42px] px-2 sm:px-4 py-2 text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.18em] uppercase border text-center flex items-center justify-center whitespace-nowrap transition-colors duration-300 cursor-pointer ${
                       isActive
-                        ? "border-accent bg-accent/20 text-ink"
-                        : "border-line/20 bg-panel/60 text-muted hover:border-line/50 hover:text-gold"
+                        ? "border-crimson bg-crimson text-white"
+                        : "border-line/25 bg-transparent text-gold hover:border-accent hover:text-ink"
                     }`}
                   >
                     <span>{category}</span>
