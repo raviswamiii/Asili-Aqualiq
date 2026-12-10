@@ -41,7 +41,7 @@ export function SignatureShowcaseSection() {
                 />
               </div>
               <div className="space-y-3">
-                <p className="text-eyebrow text-accent">
+                <p className="text-label text-accent">
                   {featured.category}
                 </p>
                 <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
@@ -69,7 +69,7 @@ export function SignatureShowcaseSection() {
 
             <div className="divide-y divide-line/20 border-y border-line/20">
               <div className="py-4">
-                <p className="text-eyebrow text-accent">
+                <p className="text-label text-accent">
                   {collection.modalLabels.aroma}
                 </p>
                 <p className="mt-1.5 text-sm text-ink/90">
@@ -77,7 +77,7 @@ export function SignatureShowcaseSection() {
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-accent">
+                <p className="text-label text-accent">
                   {collection.modalLabels.flavour}
                 </p>
                 <p className="mt-1.5 text-sm text-ink/90">
@@ -85,7 +85,7 @@ export function SignatureShowcaseSection() {
                 </p>
               </div>
               <div className="py-4">
-                <p className="text-eyebrow text-accent">
+                <p className="text-label text-accent">
                   {collection.modalLabels.finish}
                 </p>
                 <p className="mt-1.5 text-sm text-ink/90">

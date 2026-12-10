@@ -40,7 +40,7 @@ export function TastingExperienceSection() {
                     <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1 text-[11px] tracking-[0.2em] uppercase text-accent">
+                    <p className="mt-1 text-label text-accent">
                       {pillar.subtitle}
                     </p>
                   </div>
@@ -51,7 +51,7 @@ export function TastingExperienceSection() {
               ))}
             </div>
 
-            <p className="mt-6 text-xs tracking-[0.14em] uppercase text-muted/80">
+            <p className="mt-6 text-xs text-muted/80">
               {tastingExperience.disclaimer}
             </p>
           </SectionTransition>

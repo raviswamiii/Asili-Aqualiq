@@ -175,7 +175,7 @@ export function ProductDetailModal({
                 >
                   <div className="my-auto p-6 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="pr-12 sm:pr-14">
-                      <span className="text-eyebrow text-accent">
+                      <span className="text-label text-accent">
                         {product.category}
                       </span>
                       <h2
@@ -192,26 +192,19 @@ export function ProductDetailModal({
                     {/* Tasting Notes Tags */}
                     {product.tastingNotes.length > 0 ? (
                       <div>
-                        <p className="text-eyebrow text-accent mb-2">
+                        <p className="text-label text-accent mb-2">
                           {modalLabels.tastingNotes}
                         </p>
-                        <div className="flex flex-wrap gap-2">
-                          {product.tastingNotes.map((note) => (
-                            <span
-                              key={note}
-                              className="border border-line/25 bg-well px-2.5 py-1 text-[11px] tracking-[0.12em] uppercase text-gold"
-                            >
-                              {note}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="text-sm leading-relaxed text-ink/90">
+                          {product.tastingNotes.join(", ")}
+                        </p>
                       </div>
                     ) : null}
 
                     {/* Aroma / Palate / Finish */}
                     <div className="divide-y divide-line/15 border-y border-line/15">
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
+                        <span className="sm:col-span-3 text-label text-accent">
                           {modalLabels.aroma}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
@@ -219,7 +212,7 @@ export function ProductDetailModal({
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
+                        <span className="sm:col-span-3 text-label text-accent">
                           {modalLabels.flavour}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
@@ -227,7 +220,7 @@ export function ProductDetailModal({
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <span className="sm:col-span-3 text-xs tracking-[0.2em] uppercase text-accent">
+                        <span className="sm:col-span-3 text-label text-accent">
                           {modalLabels.finish}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
@@ -239,7 +232,7 @@ export function ProductDetailModal({
                     {/* Optional Expression Specifications */}
                     {optionalSpecs.length > 0 ? (
                       <div>
-                        <p className="text-eyebrow text-accent mb-2">
+                        <p className="text-label text-accent mb-2">
                           {modalLabels.details}
                         </p>
                         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 text-sm">
@@ -248,7 +241,7 @@ export function ProductDetailModal({
                               key={spec.label}
                               className="border-b border-line/10 pb-2"
                             >
-                              <dt className="text-[11px] tracking-[0.16em] uppercase text-muted">
+                              <dt className="text-label text-muted">
                                 {spec.label}
                               </dt>
                               <dd className="mt-0.5 text-ink">{spec.value}</dd>

@@ -22,14 +22,14 @@ export function Footer() {
               <p className="max-w-md text-sm leading-relaxed text-muted">
                 {footer.brandStatement}
               </p>
-              <p className="text-xs tracking-[0.18em] uppercase text-accent">
+              <p className="text-label text-accent">
                 {brand.originLabel}
               </p>
             </div>
 
             {/* Navigation Column */}
             <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-eyebrow text-accent">
+              <h2 className="text-label text-accent">
                 {footer.navigationHeading}
               </h2>
               <ul className="space-y-3 text-sm">
@@ -48,7 +48,7 @@ export function Footer() {
 
             {/* Contact Column */}
             <div className="lg:col-span-3 space-y-4">
-              <h2 className="text-eyebrow text-accent">
+              <h2 className="text-label text-accent">
                 {footer.contactHeading}
               </h2>
               <div className="space-y-2.5 text-sm text-muted">
@@ -80,7 +80,7 @@ export function Footer() {
 
             {/* Social / Channels Column */}
             <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-eyebrow text-accent">
+              <h2 className="text-label text-accent">
                 {footer.socialHeading}
               </h2>
               <ul className="flex flex-wrap items-center gap-3">

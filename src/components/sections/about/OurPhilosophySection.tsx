@@ -40,12 +40,9 @@ export function OurPhilosophySection() {
             </div>
 
             <div className="divide-y divide-line/20 border-y border-line/20">
-              {philosophy.principles.map((item, idx) => (
-                <div key={item.title} className="py-6 grid grid-cols-1 gap-2 sm:grid-cols-12">
-                  <span className="sm:col-span-2 text-xs tracking-[0.22em] uppercase text-accent">
-                    0{idx + 1}
-                  </span>
-                  <div className="sm:col-span-10">
+              {philosophy.principles.map((item) => (
+                <div key={item.title} className="py-6">
+                  <div>
                     <h3 className="font-editorial text-2xl text-ink">
                       {item.title}
                     </h3>

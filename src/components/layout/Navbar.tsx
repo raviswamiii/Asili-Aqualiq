@@ -191,9 +191,6 @@ export function Navbar() {
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="text-xs tracking-[0.2em] uppercase text-accent">
-                        0{idx + 1}
-                      </span>
                     </Link>
                   </motion.div>
                 );

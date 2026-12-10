@@ -22,7 +22,7 @@ export function ContactInfoSection() {
             <div className="border border-line/20 bg-panel p-7 space-y-3">
               <div className="flex items-center gap-2.5 text-accent">
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <span className="text-eyebrow">{contactInfo.emailLabel}</span>
+                <span className="text-label">{contactInfo.emailLabel}</span>
               </div>
               <p className="pt-1">
                 <a
@@ -38,7 +38,7 @@ export function ContactInfoSection() {
             <div className="border border-line/20 bg-panel p-7 space-y-3">
               <div className="flex items-center gap-2.5 text-accent">
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                <span className="text-eyebrow">{contactInfo.phoneLabel}</span>
+                <span className="text-label">{contactInfo.phoneLabel}</span>
               </div>
               <p className="pt-1">
                 <a
@@ -54,7 +54,7 @@ export function ContactInfoSection() {
             <div className="border border-line/20 bg-panel p-7 space-y-3">
               <div className="flex items-center gap-2.5 text-accent">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span className="text-eyebrow">{contactInfo.addressLabel}</span>
+                <span className="text-label">{contactInfo.addressLabel}</span>
               </div>
               <address className="not-italic pt-1 space-y-1 text-sm leading-relaxed text-muted">
                 {contactInfo.addressLines.map((line) => (
@@ -69,7 +69,7 @@ export function ContactInfoSection() {
             <div className="border border-line/20 bg-panel p-7 space-y-3">
               <div className="flex items-center gap-2.5 text-accent">
                 <Clock className="h-4 w-4" aria-hidden="true" />
-                <span className="text-eyebrow">{contactInfo.hoursLabel}</span>
+                <span className="text-label">{contactInfo.hoursLabel}</span>
               </div>
               <dl className="pt-1 space-y-2 text-sm">
                 {contactInfo.businessHours.map((slot) => (
@@ -84,7 +84,7 @@ export function ContactInfoSection() {
 
           {/* Social Links Row */}
           <div className="mt-8 border border-line/20 bg-panel/60 p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-eyebrow text-accent">
+            <span className="text-label text-accent">
               {contactInfo.socialHeading}
             </span>
 

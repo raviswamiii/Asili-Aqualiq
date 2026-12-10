@@ -134,12 +134,13 @@ a[href^="tel:"].font-editorial {
   text-transform: uppercase;
 }
 
-.text-eyebrow {
+/* Small labels (footer headings, contact fields, tasting labels): plain case, no spaced capitals */
+.text-label {
   font-family: var(--font-body);
-  font-size: clamp(0.625rem, 0.6rem + 0.12vw, 0.75rem);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-weight: 500;
 }
 
 /* Signature: embossed gold-foil fill, as on the OUI and MAMBO labels */

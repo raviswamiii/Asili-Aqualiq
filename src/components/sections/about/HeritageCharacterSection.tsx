@@ -23,7 +23,7 @@ export function HeritageCharacterSection() {
             <div className="grid grid-cols-1 gap-5 border-t border-line/20 pt-6 sm:grid-cols-3">
               {heritageCharacter.metrics.map((metric) => (
                 <div key={metric.label}>
-                  <p className="text-eyebrow text-accent">{metric.label}</p>
+                  <p className="text-label text-accent">{metric.label}</p>
                   <p className="mt-1.5 font-editorial text-xl text-ink">
                     {metric.value}
                   </p>
