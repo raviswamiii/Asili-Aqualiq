@@ -26,6 +26,9 @@ const routes = {
   contact: "/contact",
 } as const;
 
+/** The brand's phone number, used for the phone link and WhatsApp. */
+const phoneNumber = "+243 844 520 634";
+
 const rangeSentence =
   "Oui Kifaru Gold whiskey, Mambo Waragi Gin and Kitoko Tangawizi";
 
@@ -59,9 +62,9 @@ export const companyData: CompanyData = {
       {
         platform: "WhatsApp",
         label: "WhatsApp",
-        // Placeholder number (same as contactInfo.phone): use the real WhatsApp number, digits only
-        href: "https://wa.me/441463000184",
-        handle: "+44 (0) 1463 000 184",
+        // wa.me takes the number as digits only, with the country code
+        href: `https://wa.me/${phoneNumber.replace(/\D/g, "")}`,
+        handle: phoneNumber,
       },
       {
         platform: "LinkedIn",
@@ -319,7 +322,7 @@ export const companyData: CompanyData = {
       emailLabel: "Email",
       email: `concierge@${brandDomainSlug}.example`,
       phoneLabel: "Phone",
-      phone: "+44 (0) 1463 000 184",
+      phone: phoneNumber,
       addressLabel: "Address",
       addressLines: [
         `${brandName} House, Glenvoor Road`,
