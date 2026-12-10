@@ -14,9 +14,9 @@ export function Footer() {
     <footer className="relative border-t border-line/20 bg-panel text-ink">
       <Container size="wide" className="py-12 sm:py-16 lg:py-20">
         <SectionTransition>
-          <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-10">
             {/* Brand Column */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="sm:col-span-2 md:col-span-3 lg:col-span-5 space-y-6">
               <Link href="/" className="inline-block">
                 <BrandLogo showSubmark />
               </Link>
@@ -49,7 +49,7 @@ export function Footer() {
 
             {/* Contact Column: real details only, hidden until there are some */}
             {contactInfo.email || contactInfo.phone || contactInfo.addressLines.length > 0 ? (
-              <div className="lg:col-span-3 space-y-4">
+              <div className="sm:order-last sm:col-span-2 md:order-none md:col-span-1 lg:col-span-3 space-y-4">
                 <h2 className="text-label text-accent">
                   {footer.contactHeading}
                 </h2>
