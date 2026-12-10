@@ -45,10 +45,11 @@ export const companyData: CompanyData = {
         handle: `@${brandDomainSlug}.house`,
       },
       {
-        platform: "Journal",
-        label: "Editorial Journal",
-        href: "/about",
-        handle: "House Notes",
+        platform: "WhatsApp",
+        label: "WhatsApp",
+        // Placeholder number (same as contactInfo.phone): use the real WhatsApp number, digits only
+        href: "https://wa.me/441463000184",
+        handle: "+44 (0) 1463 000 184",
       },
       {
         platform: "LinkedIn",

@@ -103,7 +103,6 @@ export function ContactInfoSection() {
                     social={social}
                     ariaLabel={`${social.label} (${social.handle})`}
                     title={`${social.label} · ${social.handle}`}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-line/25 bg-paper/70 text-gold transition-colors hover:border-accent hover:text-ink"
                   />
                 ))}
               </div>
