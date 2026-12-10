@@ -90,7 +90,6 @@ export interface CompanyData {
       body: string;
       image: string;
       imageAlt: string;
-      caption: string;
       cta: ActionLink;
     };
     signatureCollection: {
@@ -104,7 +103,6 @@ export interface CompanyData {
       description: string;
       image: string;
       imageAlt: string;
-      noteLabel: string;
       pillars: TastingPillar[];
       featuredNotes: {
         aroma: string;

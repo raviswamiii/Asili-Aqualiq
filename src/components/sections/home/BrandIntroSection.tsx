@@ -43,7 +43,6 @@ export function BrandIntroSection() {
               className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
               objectPosition="object-center"
               sizes="(max-width: 1024px) 100vw, 42vw"
-              caption={brandIntroduction.caption}
             />
           </div>
         </div>

@@ -21,7 +21,6 @@ export const productsData: WhiskyProduct[] = [
       {
         src: "/images/product-oui-kifaru-gold-v3.webp",
         alt: "Oui Kifaru Gold whiskey flask glowing amber against a dark background",
-        caption: "90 ml glass flask with embossed base and branded black cap",
       },
     ],
     alcoholPercentage: "20° UP · 62.8% v/v",
@@ -54,7 +53,6 @@ export const productsData: WhiskyProduct[] = [
       {
         src: "/images/product-mambo-waragi-v4.webp",
         alt: "Mambo Waragi Gin clear bottle with crowned lion label against a dark background",
-        caption: "300 ml clear bottle with red and gold crowned lion label",
       },
     ],
     alcoholPercentage: "42.8% v/v",
@@ -90,7 +88,6 @@ export const productsData: WhiskyProduct[] = [
       {
         src: "/images/product-kitoko-tangawizi-v3.webp",
         alt: "Kitoko Tangawizi bottle glowing red against a dark background",
-        caption: "Ruby bottle with yellow ginger root label",
       },
     ],
     caskType: "Ginger Root",

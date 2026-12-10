@@ -1,7 +1,6 @@
 export interface ProductGalleryImage {
   src: string;
   alt: string;
-  caption?: string;
 }
 
 export interface WhiskyProduct {

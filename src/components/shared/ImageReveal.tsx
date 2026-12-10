@@ -16,7 +16,6 @@ interface ImageRevealProps {
   objectFit?: "cover" | "contain";
   className?: string;
   imageClassName?: string;
-  caption?: string;
 }
 
 export function ImageReveal({
@@ -29,7 +28,6 @@ export function ImageReveal({
   objectFit = "cover",
   className = "",
   imageClassName = "",
-  caption,
 }: ImageRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
@@ -69,12 +67,6 @@ export function ImageReveal({
           />
         </div>
       </div>
-
-      {caption ? (
-        <figcaption className="mt-3 text-xs tracking-[0.14em] uppercase text-muted">
-          {caption}
-        </figcaption>
-      ) : null}
     </figure>
   );
 }

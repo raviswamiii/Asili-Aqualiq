@@ -101,7 +101,6 @@ export const companyData: CompanyData = {
       image: "/images/intro-mambo-portrait.webp",
       imageAlt:
         "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
-      caption: "Oak char & crystal · Illustrative house study",
       cta: {
         label: "Read the House Story",
         href: "/about",
@@ -124,7 +123,6 @@ export const companyData: CompanyData = {
       image: "/images/tasting-oui-portrait.webp",
       imageAlt:
         "Oui Kifaru Gold 90 ml whiskey flask glowing amber in a crimson arch",
-      noteLabel: "House Sensory Profile",
       pillars: [
         {
           title: "Aroma",
