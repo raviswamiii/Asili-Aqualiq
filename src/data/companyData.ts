@@ -273,7 +273,8 @@ export const companyData: CompanyData = {
         flavour: "Palate",
         finish: "Finish",
         inquireCta: "Make an Inquiry",
-        inquireHref: routes.contact,
+        // Lands on the contact details section (ContactInfoSection), not the page hero.
+        inquireHref: `${routes.contact}#contact-details`,
       },
     },
     signatureShowcase: {

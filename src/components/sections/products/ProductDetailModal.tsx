@@ -219,6 +219,9 @@ export function ProductDetailModal({
                     <div className="pt-2 flex flex-wrap items-center gap-4">
                       <Button
                         href={modalLabels.inquireHref}
+                        // Close first: Next keeps the collection page alive in the background,
+                        // so an open dossier would pop back up on Back.
+                        onClick={onClose}
                         variant="primary"
                       >
                         {modalLabels.inquireCta}

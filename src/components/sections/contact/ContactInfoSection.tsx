@@ -14,7 +14,10 @@ export function ContactInfoSection() {
   if (!hasContactDetails) return null;
 
   return (
-    <section className="border-t border-line/15 bg-paper py-12 sm:py-16 lg:py-28">
+    <section
+      id="contact-details"
+      className="scroll-mt-14 sm:scroll-mt-16 md:scroll-mt-20 border-t border-line/15 bg-paper py-12 sm:py-16 lg:py-28"
+    >
       <Container size="wide">
         <SectionTransition>
           <SectionHeading
