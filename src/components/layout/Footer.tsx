@@ -8,6 +8,7 @@ import { SocialChannelLink } from "@/components/shared/SocialIcon";
 
 export function Footer() {
   const { brand, navigation, contactPage, footer } = companyData;
+  const { contactInfo } = contactPage;
 
   return (
     <footer className="relative border-t border-line/20 bg-panel text-ink">
@@ -46,51 +47,61 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Contact Column */}
-            <div className="lg:col-span-3 space-y-4">
-              <h2 className="text-label text-accent">
-                {footer.contactHeading}
-              </h2>
-              <div className="space-y-2.5 text-sm text-muted">
-                <p>
-                  <a
-                    href={`mailto:${contactPage.contactInfo.email}`}
-                    className="transition-colors duration-200 hover:text-gold"
-                  >
-                    {contactPage.contactInfo.email}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`tel:${contactPage.contactInfo.phone.replace(/[^\d+]/g, "")}`}
-                    className="transition-colors duration-200 hover:text-gold"
-                  >
-                    {contactPage.contactInfo.phone}
-                  </a>
-                </p>
-                <address className="not-italic pt-1 leading-relaxed text-xs text-muted/85">
-                  {contactPage.contactInfo.addressLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
+            {/* Contact Column: real details only, hidden until there are some */}
+            {contactInfo.email || contactInfo.phone || contactInfo.addressLines.length > 0 ? (
+              <div className="lg:col-span-3 space-y-4">
+                <h2 className="text-label text-accent">
+                  {footer.contactHeading}
+                </h2>
+                <div className="space-y-2.5 text-sm text-muted">
+                  {contactInfo.email ? (
+                    <p>
+                      <a
+                        href={`mailto:${contactInfo.email}`}
+                        className="transition-colors duration-200 hover:text-gold"
+                      >
+                        {contactInfo.email}
+                      </a>
+                    </p>
+                  ) : null}
+                  {contactInfo.phone ? (
+                    <p>
+                      <a
+                        href={`tel:${contactInfo.phone.replace(/[^\d+]/g, "")}`}
+                        className="transition-colors duration-200 hover:text-gold"
+                      >
+                        {contactInfo.phone}
+                      </a>
+                    </p>
+                  ) : null}
+                  {contactInfo.addressLines.length > 0 ? (
+                    <address className="not-italic pt-1 leading-relaxed text-xs text-muted/85">
+                      {contactInfo.addressLines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
+                  ) : null}
+                </div>
               </div>
-            </div>
+            ) : null}
 
             {/* Social / Channels Column */}
-            <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-label text-accent">
-                {footer.socialHeading}
-              </h2>
-              <ul className="flex flex-wrap items-center gap-3">
-                {brand.socialLinks.map((social) => (
-                  <li key={social.platform}>
-                    <SocialChannelLink social={social} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {brand.socialLinks.length > 0 ? (
+              <div className="lg:col-span-2 space-y-4">
+                <h2 className="text-label text-accent">
+                  {footer.socialHeading}
+                </h2>
+                <ul className="flex flex-wrap items-center gap-3">
+                  {brand.socialLinks.map((social) => (
+                    <li key={social.platform}>
+                      <SocialChannelLink social={social} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           <div className="mt-10 sm:mt-12 lg:mt-14 border-t border-line/15 pt-6 sm:pt-7 lg:pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

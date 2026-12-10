@@ -106,11 +106,6 @@ export interface CompanyData {
       image: string;
       imageAlt: string;
       pillars: TastingPillar[];
-      featuredNotes: {
-        aroma: string;
-        flavour: string;
-        finish: string;
-      };
       disclaimer: string;
     };
     closingStatement: {
@@ -144,10 +139,7 @@ export interface CompanyData {
     };
     heritageCharacter: {
       heading: string;
-      originTitle: string;
       originDescription: string;
-      placeholderDisclaimer: string;
-      paragraphs: string[];
       image: string;
       imageAlt: string;
       metrics: HeritageHighlight[];
@@ -220,10 +212,11 @@ export interface CompanyData {
     };
     contactInfo: {
       heading: string;
+      /* Leave a detail empty to hide it: only real, published contact details belong here */
       emailLabel: string;
-      email: string;
+      email?: string;
       phoneLabel: string;
-      phone: string;
+      phone?: string;
       addressLabel: string;
       addressLines: string[];
       hoursLabel: string;
@@ -268,7 +261,8 @@ export interface CompanyData {
     defaultDescription: string;
     canonicalBaseUrl: string;
     defaultOgImage: string;
-    twitterHandle: string;
+    /** The real X/Twitter handle, e.g. "@brand"; omit if the brand has none */
+    twitterHandle?: string;
     twitterCard: "summary_large_image" | "summary";
     locale: string;
     pages: {

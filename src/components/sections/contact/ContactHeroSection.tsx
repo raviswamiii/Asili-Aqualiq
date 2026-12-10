@@ -9,6 +9,7 @@ import { Container } from "@/components/shared/Container";
 import { HeroCrest } from "@/components/shared/HeroCrest";
 import { Button } from "@/components/shared/Button";
 import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
+import { hasContactDetails } from "@/lib/contact";
 
 export function ContactHeroSection() {
   const { hero, introduction, form } = companyData.contactPage;
@@ -98,15 +99,18 @@ export function ContactHeroSection() {
             }}
             className="mt-6 sm:mt-7 lg:mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
           >
-            <Button
-              onClick={scrollToForm}
-              variant="primary"
-            >
-              {form.heading}
-            </Button>
+            {/* Scrolls to the details section, which only exists once real details are filled in */}
+            {hasContactDetails ? (
+              <Button
+                onClick={scrollToForm}
+                variant="primary"
+              >
+                {form.heading}
+              </Button>
+            ) : null}
             <Button
               href={closing.cta.href}
-              variant="secondary"
+              variant={hasContactDetails ? "secondary" : "primary"}
             >
               {closing.cta.label}
             </Button>

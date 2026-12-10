@@ -14,46 +14,29 @@ const {
   wordmark: brandWordmark,
   mark: brandMark,
   slug: brandSlug,
-  domainSlug: brandDomainSlug,
   faviconPath,
 } = brandConfig;
+
+const rangeSentence =
+  "Oui Kifaru Gold whiskey, Mambo Waragi Gin and Kitoko Tangawizi";
 
 export const companyData: CompanyData = {
   brand: {
     name: brandName,
     tagline: "Where time becomes character.",
-    description:
-      "A fictional independent Scotch whisky house devoted to slow maturation, quiet restraint, and unhurried craft.",
+    description: `${brandName} brings together ${rangeSentence}—bold bottlings made with character and poured to be shared.`,
     philosophy:
-      "Time is not an ingredient we accelerate. Every cask is left to speak at its own pace in stone silence.",
-    originLabel: "Glenvoor Valley · Fictional Placeholder Estate",
+      "A bottle should say one thing clearly, and say it well.",
+    originLabel: "Whiskey · Waragi Gin · Tangawizi",
     logo: {
       mark: brandMark,
       wordmark: brandWordmark,
-      submark: "SCOTCH WHISKY HOUSE",
-      alt: `${brandName} Scotch Whisky House Crest`,
+      submark: "FINE SPIRITS",
+      alt: `${brandName} crest`,
     },
     favicon: faviconPath,
-    socialLinks: [
-      {
-        platform: "Instagram",
-        label: "Instagram",
-        href: `https://instagram.com/${brandSlug}-placeholder`,
-        handle: `@${brandDomainSlug}.house`,
-      },
-      {
-        platform: "Journal",
-        label: "Editorial Journal",
-        href: "/about",
-        handle: "House Notes",
-      },
-      {
-        platform: "LinkedIn",
-        label: "LinkedIn",
-        href: `https://linkedin.com/company/${brandSlug}-placeholder`,
-        handle: `${brandName} House`,
-      },
-    ],
+    // Add the brand's real, live profiles here; the channel blocks stay hidden while this is empty.
+    socialLinks: [],
   },
   theme: {
     visualSettings: {
@@ -79,7 +62,7 @@ export const companyData: CompanyData = {
     hero: {
       headlineLines: ["THE ART", "OF TIME"],
       supportingHeadline: "Some spirits are made to be remembered.",
-      description: `Shaped in stone warehouses and patient oak, ${brandName} honours stillness above haste.`,
+      description: `Whiskey, waragi gin and ginger: three bottlings from ${brandName}, each with a character all its own.`,
       image: "/images/hero-home-wide.webp",
       mobileImage: "/images/hero-home-stage.webp",
       mobileImageAspect: "1158 / 1016",
@@ -90,37 +73,37 @@ export const companyData: CompanyData = {
         href: "/collection",
       },
       secondaryCta: {
-        label: "Our Craft",
+        label: "Our Story",
         href: "/about",
       },
     },
     brandIntroduction: {
       heading: "Some things cannot be rushed.",
       statement:
-        "Crafted with patience. Defined by character. Drawn only when the wood has finished its quiet work.",
-      body: "Inside dark stone walls, spirit and oak enter a slow conversation measured in seasons rather than schedules. Our fictional house exists to celebrate measured restraint, natural colour, and unhurried balance.",
+        "Made with character. Bottled with pride. Poured to be shared.",
+      body: `Every ${brandName} bottling is built around one clear idea—the warmth of golden malt, the clean edge of grain spirit, the fire of fresh ginger root—and carries it all the way to a label you remember.`,
       image: "/images/intro-mambo-portrait.webp",
       imageAlt:
         "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
       cta: {
-        label: "Read the House Story",
+        label: "Read Our Story",
         href: "/about",
       },
     },
     signatureCollection: {
-      heading: "A quiet study in amber and oak.",
+      heading: "Three characters, one house.",
       description:
-        "Each release represents a distinct dialogue between spirit weight, cask wood, and time in warehouse silence.",
+        "Golden blended malt, clear waragi gin and ruby-red ginger—each with its own crest, its own character and its own place at the table.",
       cta: {
         label: "View Full Collection",
         href: "/collection",
       },
-      exploreActionLabel: "Explore Expression",
+      exploreActionLabel: "Explore Bottling",
     },
     tastingExperience: {
       heading: "Measured in warmth, texture, and lingering silence.",
       description:
-        "True character reveals itself gradually in the glass—first as toasted cedar and orchard honey, then unfolding across silk spice and dark cocoa.",
+        "Oui Kifaru Gold opens with honeyed malt and vanilla, moves through caramel and dried fruit, and settles into a smooth, warming oak sweetness.",
       image: "/images/tasting-oui-portrait.webp",
       imageAlt:
         "Oui Kifaru Gold 90 ml whiskey flask glowing amber in a crimson arch",
@@ -128,33 +111,26 @@ export const companyData: CompanyData = {
         {
           title: "Aroma",
           subtitle: "The First Invitation",
-          description:
-            "Warm heather honey, Seville orange peel, antique leather, and faint hearth ember.",
+          description: "Warm honeyed malt, vanilla, and light toasted oak.",
         },
         {
           title: "Palate",
           subtitle: "Weight & Structure",
           description:
-            "Velvety malt sweetness layered with roasted fig, dark cacao, and toasted walnut.",
+            "Rich golden malt, caramel, dried fruit, and gentle spice.",
         },
         {
           title: "Finish",
           subtitle: "The Quiet Echo",
-          description:
-            "Long, poised warmth with dry oak spice, nutmeg, and gentle sea-mist salinity.",
+          description: "Smooth and warming with a lingering oak sweetness.",
         },
       ],
-      featuredNotes: {
-        aroma: "Heather honey, charred oak, dried apricot, toasted almond.",
-        flavour: "Velvet malt, dark treacle, warm clove, Seville marmalade.",
-        finish: "Long dry oak resonance with lingering cocoa and gentle ember.",
-      },
-      disclaimer: "Savour thoughtfully. Intended for adult appreciation only.",
+      disclaimer: "Enjoy responsibly. For adults of legal drinking age only.",
     },
     closingStatement: {
       heading: "An expression shaped by craft.",
       description:
-        "Enter the collection to inspect every bottling, sensory note, and warehouse study in detail.",
+        "Enter the collection for the tasting notes, strength and bottle details of every bottling.",
       image: "/images/closing-bokeh.webp",
       imageAlt:
         "Blurred red, amber and clear bottle shapes glowing against black",
@@ -163,7 +139,7 @@ export const companyData: CompanyData = {
         href: "/collection",
       },
       secondaryCta: {
-        label: "Arrange an Inquiry",
+        label: "Get in Touch",
         href: "/contact",
       },
     },
@@ -171,9 +147,9 @@ export const companyData: CompanyData = {
   about: {
     hero: {
       primaryCtaLabel: "Our Philosophy",
-      heading: "Patience etched in oak and stone.",
-      subheading: "Fictional Scotch Whisky House · Editorial Monograph",
-      description: `${brandName} was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.`,
+      heading: "Character in every bottle.",
+      subheading: "Whiskey · Waragi Gin · Tangawizi",
+      description: `${brandName} takes its name from asili, the Swahili word for origin—and builds every bottling around bold character and a clear identity.`,
       image: "/images/hero-about-wide.webp",
       mobileImage: "/images/hero-about-stage.webp",
       mobileImageAspect: "694 / 1014",
@@ -181,57 +157,50 @@ export const companyData: CompanyData = {
         "Oui Kifaru Gold whiskey flask in a lit crimson arch on black",
     },
     philosophy: {
-      heading: "Restraint is our rarest ingredient.",
-      quote:
-        "“We do not ask the cask for speed. We give it darkness, cool air, and decades of uninterrupted quiet.”",
+      heading: "One clear idea in every glass.",
+      quote: "“A bottle should say one thing clearly—and say it well.”",
       paragraphs: [
-        `Modern spirits often chase spectacle. ${brandName} chooses permanence: heavy flint glass, honest wood, and flavours composed like an unhurried evening conversation.`,
-        "Every creative choice—from water warmth to cask charring—serves texture and balance rather than haste.",
+        `Every ${brandName} label carries a symbol you remember: the charging Kifaru rhino, the crowned Mambo lion, the golden root of Kitoko Tangawizi.`,
+        "Each symbol is matched to what is in the glass—golden malt warmth, clean grain spirit, and fresh ginger fire.",
       ],
       image: "/images/intro-mambo-portrait.webp",
       imageAlt:
         "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
       principles: [
         {
-          title: "Unhurried Maturation",
+          title: "Bold Character",
           description:
-            "Casks rest in cool, humid stone chambers where temperature shifts gently across the seasons.",
+            "Each bottling is built around one clear idea, from malt warmth to ginger fire, and never blurred into the next.",
         },
         {
-          title: "Copper Integrity",
+          title: "Made to Travel",
           description:
-            "Slow vapour ascent allows heavy impurities to fall back, leaving a supple, luminous new-make spirit.",
+            "From the 90 ml Oui Kifaru Gold flask to the 300 ml Mambo Waragi Gin bottle, our formats are made to carry and to share.",
         },
         {
-          title: "Measured Blending",
+          title: "Labels with Meaning",
           description:
-            "Small-parcel marriages balance oak tannin, sherry richness, and delicate highland smoke.",
+            "“Le pouvoir est en toi” on Mambo. “Fungola moko, fungola esengo” on Kitoko. Every label carries words worth repeating.",
         },
       ],
     },
     heritageCharacter: {
-      heading: "A fictional house built on timeless craft codes.",
-      originTitle: "Glenvoor Valley (Fictional Origin Placeholder)",
-      originDescription: `While ${brandName} is an entirely fictional showcase house, its visual and sensory architecture honours classic Scottish distillation traditions—granite hills, peat heather, and quiet stone warehouses.`,
-      placeholderDisclaimer:
-        "All geographical references, distillery names, and archival notes in this showcase are fictional placeholders editable via companyData.ts.",
-      paragraphs: [
-        "Our house aesthetic pairs obsidian slate with warm burnished bronze—echoing dark warehouse shadows illuminated by a single shaft of amber light through oak and crystal.",
-        "Every element on this platform can be adapted cleanly to a real heritage archive simply by replacing the two central data files.",
-      ],
+      heading: "Names with roots.",
+      originDescription:
+        "Asili means origin in Swahili. Kifaru is the rhinoceros and tangawizi is ginger; kitoko means beautiful in Lingala. Every name in our range carries its meaning on the label.",
       image: "/images/pair-oui-kitoko.webp",
       imageAlt:
         "Oui Kifaru Gold and Kitoko Tangawizi together in a lit crimson arch on black",
       metrics: [
-        { label: "House Archetype", value: "Fictional Highland Reserve" },
-        { label: "Maturation Vessels", value: "Oloroso & Ex-Bourbon Oak" },
-        { label: "Editorial Tone", value: "Quiet Luxury" },
+        { label: "Bottlings", value: "Three" },
+        { label: "Range", value: "Whiskey, Gin & Ginger" },
+        { label: "Names", value: "Swahili & Lingala" },
       ],
     },
     closing: {
       heading: "Expressions shaped by this house.",
       description:
-        "Explore each bottling’s sensory profile, wood lineage, and tasting character.",
+        "Explore the tasting notes, strength and character of each bottling.",
       image: "/images/closing-bokeh.webp",
       imageAlt: "Blurred red, amber and clear bottle shapes glowing against black",
       cta: {
@@ -242,10 +211,9 @@ export const companyData: CompanyData = {
   },
   productsPage: {
     hero: {
-      primaryCtaLabel: "Bottling Archive",
-      heading: "Expressions of Silence & Oak.",
-      description:
-        "An editorial archive of our bottlings—whiskey, waragi gin, and Kitoko Tangawizi—each defined by bold character and balance.",
+      primaryCtaLabel: "View the Range",
+      heading: "Bold by name, bold in the glass.",
+      description: `Our range—${rangeSentence}—each defined by bold character and balance.`,
       image: "/images/hero-collection-wide.webp",
       mobileImage: "/images/hero-collection-stage.webp",
       mobileImageAspect: "812 / 988",
@@ -253,45 +221,46 @@ export const companyData: CompanyData = {
         "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin grouped in a lit crimson arch on black",
     },
     categories: {
-      heading: "Filter by Expression",
-      allLabel: "All Expressions",
-      emptyMessage: "No expressions match the selected category.",
+      heading: "Filter by Category",
+      allLabel: "All Bottlings",
+      emptyMessage: "No bottlings match the selected category.",
     },
     collection: {
-      heading: "Signature & Reserve Releases",
+      heading: "The Range",
       description:
-        "Select any bottling to open its complete sensory dossier, cask lineage, and macro photography.",
+        "Select any bottling for its tasting notes, strength and bottle details.",
       exploreLabel: "Explore Details",
       modalLabels: {
-        close: "Close dossier",
+        close: "Close details",
         aroma: "Aroma",
         flavour: "Palate",
         finish: "Finish",
-        inquireCta: "Private House Inquiry",
+        inquireCta: "Make an Inquiry",
         inquireHref: "/contact",
       },
     },
     signatureShowcase: {
       heading: "Detail in light, glass, and amber.",
       description:
-        "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
+        "A closer look at our flagship flask—the charging Kifaru rhino, the black and gold label, and the deep amber malt behind it.",
       macroImage: "/images/showcase-oui-macro.webp",
       macroImageAlt:
         "Close study of the Oui Kifaru Gold flask: amber whiskey behind the black and gold rhino label",
       featuredProductSlug: "oui-kifaru-gold",
     },
     closing: {
-      heading: "Wish to explore our archive?",
-      description: `${brandName} does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.`,
+      heading: "Looking for our bottlings?",
+      description:
+        "For trade, distribution, hospitality and press inquiries, reach our team directly.",
       image: "/images/closing-bokeh.webp",
       imageAlt:
         "Blurred red, amber and clear bottle shapes glowing against black",
       primaryCta: {
-        label: "Contact the House",
+        label: "Contact Us",
         href: "/contact",
       },
       secondaryCta: {
-        label: "Read Craft Story",
+        label: "Read Our Story",
         href: "/about",
       },
     },
@@ -300,7 +269,7 @@ export const companyData: CompanyData = {
     hero: {
       heading: "Speak with the House.",
       description:
-        "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
+        "For trade, distribution, hospitality and press inquiries.",
       image: "/images/hero-contact-wide.webp",
       mobileImage: "/images/hero-contact-stage.webp",
       mobileImageAspect: "975 / 993",
@@ -308,106 +277,92 @@ export const companyData: CompanyData = {
         "Mambo Waragi Gin and Kitoko Tangawizi side by side in a lit crimson arch on black",
     },
     introduction: {
-      heading: "Quiet attention, never automated haste.",
+      heading: "Every message is read by a person.",
     },
     contactInfo: {
-      heading: "Direct Details",
-      emailLabel: "Electronic Mail",
-      email: `concierge@${brandDomainSlug}.example`,
-      phoneLabel: "Telephone",
-      phone: "+44 (0) 1463 000 184",
-      addressLabel: "Fictional Tasting House",
-      addressLines: [
-        `${brandName} House, Glenvoor Road`,
-        `Inverness-shire IV00 1${brandMark} (Placeholder)`,
-        "Northern Highlands, Scotland",
-      ],
-      hoursLabel: "Correspondence Hours",
-      businessHours: [
-        { days: "Monday — Thursday", hours: "09:30 – 17:30 GMT" },
-        { days: "Friday", hours: "09:30 – 16:00 GMT" },
-        { days: "Saturday — Sunday", hours: "By Private Appointment" },
-      ],
-      socialHeading: "House Channels",
+      heading: "Contact Details",
+      // Fill in the brand's real details; each block stays hidden while it is empty.
+      emailLabel: "Email",
+      phoneLabel: "Phone",
+      addressLabel: "Address",
+      addressLines: [],
+      hoursLabel: "Hours",
+      businessHours: [],
+      socialHeading: "Follow Us",
     },
     form: {
-      heading: "Compose a Message",
+      heading: "Contact Details",
     },
     closing: {
-      heading: "Until the next quiet dram.",
-      description:
-        "Crafted for unhurried moments. Enjoyed responsibly in good company.",
+      heading: "Until the next pour.",
+      description: "Enjoy responsibly, in good company.",
       image: "/images/closing-bokeh.webp",
       imageAlt: "Blurred red, amber and clear bottle shapes glowing against black",
     },
   },
   footer: {
-    brandStatement:
-      "A fictional luxury Scotch whisky house dedicated to patient oak maturation, quiet design, and enduring character.",
+    brandStatement: `Home of ${rangeSentence}—bold bottlings with character, made to be shared.`,
     navigationHeading: "Navigation",
-    contactHeading: "House Desk",
-    socialHeading: "Channels",
+    contactHeading: "Contact",
+    socialHeading: "Follow",
     copyrightPrefix: "©",
-    copyrightSuffix: `${brandName} House. Fictional brand showcase.`,
-   
+    copyrightSuffix: `${brandName}. All rights reserved.`,
   },
   ageVerification: {
     enabled: true,
     minimumAge: 18,
     persistenceDays: 30,
     storageKey: `${brandSlug.replaceAll("-", "_")}_age_verified_v1`,
-    heading: `Enter ${brandName} House`,
+    heading: `Welcome to ${brandName}`,
     message:
-      "By entering this showcase, you confirm that you meet the legal age required to view alcoholic spirit content in your country or jurisdiction.",
+      "By entering this site, you confirm that you are of legal drinking age in your country of residence.",
     confirmLabel: "I Am of Legal Age",
     declineLabel: "I Am Under Legal Age",
     declinedHeading: "Access Restricted",
-    declinedMessage: `Thank you for visiting ${brandName}. Access to this whisky showcase is reserved strictly for individuals of legal drinking age.`,
+    declinedMessage: `Thank you for visiting ${brandName}. This site is only for people of legal drinking age.`,
     reconsiderLabel: "Reconfirm Age",
-    notice: `Enjoy ${brandName} thoughtfully and responsibly.`,
+    notice: `Please enjoy ${brandName} responsibly.`,
   },
   seo: {
-    siteTitle: `${brandWordmark} | The Art of Time — Luxury Scotch Whisky Showcase`,
+    siteTitle: `${brandWordmark} | The Art of Time — Whiskey, Waragi Gin & Tangawizi`,
     titleTemplate: `%s | ${brandWordmark}`,
-    defaultDescription: `Explore ${brandName}, a fictional luxury Scotch whisky house defined by patient maturation, copper distillation, and quiet Highland character.`,
+    defaultDescription: `${brandName}: ${rangeSentence}. Bold bottlings made with character.`,
     canonicalBaseUrl: derivedSiteBaseUrl,
     defaultOgImage: "/images/og-lineup.jpg",
-    twitterHandle: `@${brandDomainSlug}_house`,
     twitterCard: "summary_large_image",
     locale: "en_GB",
     pages: {
       home: {
-        title: `${brandWordmark} | The Art of Time — Luxury Scotch Whisky`,
-        description: `Some spirits are made to be remembered. Enter the ${brandName} House digital showcase of unhurried Scotch whisky craftsmanship.`,
+        title: `${brandWordmark} | The Art of Time`,
+        description: `Some spirits are made to be remembered. Discover ${brandName}: ${rangeSentence}.`,
         ogTitle: `${brandWordmark} — The Art of Time`,
-        ogDescription:
-          "A cinematic luxury Scotch whisky brand showcase celebrating patient maturation, copper stills, and amber craft.",
+        ogDescription: `${rangeSentence}—bold bottlings made with character.`,
         ogImage: "/images/og-lineup.jpg",
         canonicalPath: "/",
       },
       about: {
-        title: "About & Craftsmanship",
-        description: `Discover the philosophy, copper distillation stages, and fictional Highland provenance behind ${brandName} Scotch Whisky House.`,
-        ogTitle: `About ${brandName} — Craftsmanship & Heritage`,
+        title: "About",
+        description: `The story behind ${brandName}: the names, labels and character of our whiskey, waragi gin and Kitoko Tangawizi.`,
+        ogTitle: `About ${brandName}`,
         ogDescription:
-          "Inside our unhurried four-stage discipline: barley, copper distillation, dunnage oak maturation, and hand selection.",
+          "Where our names come from and what every bottling stands for.",
         ogImage: "/images/stage-mambo-label.webp",
         canonicalPath: "/about",
       },
       products: {
         title: "The Collection",
-        description: `Browse ${brandName}’s curated archive of fictional single malt, cask strength, and peated Scotch whisky expressions.`,
-        ogTitle: `The ${brandName} Collection — Whisky Expressions`,
+        description: `Browse the ${brandName} range—Oui Kifaru Gold blended malt whiskey, Mambo Waragi Gin and Kitoko Tangawizi—with tasting notes and bottle details.`,
+        ogTitle: `The ${brandName} Collection`,
         ogDescription:
-          "Explore tasting notes, aroma profiles, and detailed craftsmanship studies across our signature expressions.",
+          "Tasting notes, strength and bottle details for every bottling.",
         ogImage: "/images/product-oui-kifaru-gold-v3.webp",
         canonicalPath: "/collection",
       },
       contact: {
-        title: "Contact & Inquiries",
-        description: `Connect with the ${brandName} House concierge desk for editorial requests, hospitality inquiries, and private tasting correspondence.`,
-        ogTitle: `Contact ${brandName} House`,
-        ogDescription: `Reach our correspondence desk or prepare a direct inquiry regarding the ${brandName} whisky showcase.`,
+        title: "Contact",
+        description: `Contact ${brandName} for trade, distribution, hospitality and press inquiries.`,
+        ogTitle: `Contact ${brandName}`,
+        ogDescription: `Trade, distribution, hospitality and press inquiries for ${brandName}.`,
         ogImage: "/images/pair-oui-kitoko.webp",
         canonicalPath: "/contact",
       },
