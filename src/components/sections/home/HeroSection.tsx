@@ -175,6 +175,8 @@ export function HeroSection() {
                   className="block will-change-transform text-foil"
                 >
                   {line}
+                  {/* Keeps a word break between lines in the heading text ("THE ART OF TIME") without changing the layout */}
+                  {index < hero.headlineLines.length - 1 ? " " : null}
                 </span>
               </span>
             ))}
