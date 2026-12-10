@@ -49,7 +49,8 @@ export function SocialIcon({
       );
     case "whatsapp":
       return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+        // The bubble fills its whole box; pad the viewBox so it matches the other glyphs' visual size
+        <svg viewBox="-2.5 -2.5 29 29" aria-hidden="true" className={className}>
           <path fill="#25d366" d={WHATSAPP_PATH} />
         </svg>
       );

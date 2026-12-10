@@ -96,7 +96,7 @@ export function ContactInfoSection() {
                 {contactInfo.socialHeading}
               </span>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-1">
                 {socialLinks.map((social) => (
                   <SocialChannelLink
                     key={social.platform}

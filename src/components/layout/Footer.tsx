@@ -93,7 +93,7 @@ export function Footer() {
                 <h2 className="text-label text-accent">
                   {footer.socialHeading}
                 </h2>
-                <ul className="flex flex-wrap items-center gap-3">
+                <ul className="-ml-1.5 flex flex-wrap items-center gap-1">
                   {brand.socialLinks.map((social) => (
                     <li key={social.platform}>
                       <SocialChannelLink social={social} />
