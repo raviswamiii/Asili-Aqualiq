@@ -10,9 +10,17 @@ export function TastingExperienceSection() {
   return (
     <section className="relative border-t border-line/15 bg-paper py-12 sm:py-16 lg:py-40">
       <Container size="wide">
-        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Left Macro Crystal Glass Study */}
-          <div className="lg:col-span-5">
+        {/* Small screens: heading, image, pillars. lg: image left across both rows, heading and pillars right. */}
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
+          <SectionTransition className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-end">
+            <SectionHeading
+              heading={tastingExperience.heading}
+              description={tastingExperience.description}
+            />
+          </SectionTransition>
+
+          {/* Macro Crystal Glass Study */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
             <ImageReveal
               src={tastingExperience.image}
               alt={tastingExperience.imageAlt}
@@ -23,14 +31,9 @@ export function TastingExperienceSection() {
             />
           </div>
 
-          {/* Right Sensory Editorial Breakdown */}
-          <SectionTransition className="lg:col-span-7">
-            <SectionHeading
-              heading={tastingExperience.heading}
-              description={tastingExperience.description}
-            />
-
-            <div className="mt-6 sm:mt-8 lg:mt-10 divide-y divide-line/20 border-y border-line/20">
+          {/* Sensory Editorial Breakdown */}
+          <SectionTransition delay={0.08} className="lg:col-span-7 lg:col-start-6 lg:self-start">
+            <div className="divide-y divide-line/20 border-y border-line/20">
               {tastingExperience.pillars.map((pillar) => (
                 <div
                   key={pillar.title}

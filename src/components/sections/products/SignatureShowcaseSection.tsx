@@ -17,9 +17,17 @@ export function SignatureShowcaseSection() {
   return (
     <section className="relative border-t border-line/15 bg-panel py-12 sm:py-16 lg:py-40 overflow-hidden">
       <Container size="wide">
-        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14 items-center">
-          {/* Left: Full Uncropped Flagship Bottle & Studio Detail */}
-          <SectionTransition className="lg:col-span-6 space-y-6">
+        {/* Small screens: heading, images, notes. lg: images left across both rows, heading and notes right. */}
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-8">
+          <SectionTransition className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end">
+            <SectionHeading
+              heading={signatureShowcase.heading}
+              description={signatureShowcase.description}
+            />
+          </SectionTransition>
+
+          {/* Full Uncropped Flagship Bottle & Studio Detail */}
+          <SectionTransition className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center space-y-6">
             <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/25 bg-paper">
               <Image
                 src={signatureShowcase.macroImage}
@@ -40,7 +48,8 @@ export function SignatureShowcaseSection() {
                   className="object-contain object-center"
                 />
               </div>
-              <div className="space-y-3">
+              {/* Name above the bottle when stacked; beside it from sm */}
+              <div className="order-first sm:order-none space-y-3">
                 <p className="text-label text-accent">
                   {featured.category}
                 </p>
@@ -56,13 +65,8 @@ export function SignatureShowcaseSection() {
             </div>
           </SectionTransition>
 
-          {/* Right: Editorial Character & Tasting Notes */}
-          <SectionTransition delay={0.08} className="lg:col-span-6 space-y-8">
-            <SectionHeading
-              heading={signatureShowcase.heading}
-              description={signatureShowcase.description}
-            />
-
+          {/* Editorial Character & Tasting Notes */}
+          <SectionTransition delay={0.08} className="lg:col-span-6 lg:col-start-7 lg:self-start space-y-8">
             <p className="text-sm sm:text-base leading-relaxed text-gold">
               {featured.fullDescription}
             </p>
