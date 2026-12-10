@@ -14,7 +14,6 @@ export function ContactInfoSection() {
       <Container size="wide">
         <SectionTransition>
           <SectionHeading
-            eyebrow={contactInfo.eyebrow}
             heading={contactInfo.heading}
           />
 

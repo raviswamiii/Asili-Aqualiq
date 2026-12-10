@@ -77,7 +77,6 @@ export const companyData: CompanyData = {
   },
   home: {
     hero: {
-      eyebrow: "Single Malt Reserve",
       headlineLines: ["THE ART", "OF TIME"],
       supportingHeadline: "Some spirits are made to be remembered.",
       description: `Shaped in stone warehouses and patient oak, ${brandName} honours stillness above haste.`,
@@ -95,7 +94,6 @@ export const companyData: CompanyData = {
       },
     },
     brandIntroduction: {
-      eyebrow: "The House Philosophy",
       heading: "Some things cannot be rushed.",
       statement:
         "Crafted with patience. Defined by character. Drawn only when the wood has finished its quiet work.",
@@ -110,7 +108,6 @@ export const companyData: CompanyData = {
       },
     },
     signatureCollection: {
-      eyebrow: "Signature Expressions",
       heading: "A quiet study in amber and oak.",
       description:
         "Each release represents a distinct dialogue between spirit weight, cask wood, and time in warehouse silence.",
@@ -121,7 +118,6 @@ export const companyData: CompanyData = {
       exploreActionLabel: "Explore Expression",
     },
     tastingExperience: {
-      eyebrow: "The Tasting Experience",
       heading: "Measured in warmth, texture, and lingering silence.",
       description:
         "True character reveals itself gradually in the glass—first as toasted cedar and orchard honey, then unfolding across silk spice and dark cocoa.",
@@ -157,7 +153,6 @@ export const companyData: CompanyData = {
       disclaimer: "Savour thoughtfully. Intended for adult appreciation only.",
     },
     closingStatement: {
-      eyebrow: "Private House Archive",
       heading: "An expression shaped by craft.",
       description:
         "Enter the collection to inspect every bottling, sensory note, and warehouse study in detail.",
@@ -176,7 +171,7 @@ export const companyData: CompanyData = {
   },
   about: {
     hero: {
-      eyebrow: "About the House",
+      primaryCtaLabel: "Our Philosophy",
       heading: "Patience etched in oak and stone.",
       subheading: "Fictional Scotch Whisky House · Editorial Monograph",
       description: `${brandName} was imagined as a tribute to quiet provenance—where craftsmanship is measured not by volume, but by stillness.`,
@@ -186,7 +181,6 @@ export const companyData: CompanyData = {
         "Oui Kifaru Gold whiskey flask in a lit crimson arch on black",
     },
     philosophy: {
-      eyebrow: "Our Philosophy",
       heading: "Restraint is our rarest ingredient.",
       quote:
         "“We do not ask the cask for speed. We give it darkness, cool air, and decades of uninterrupted quiet.”",
@@ -216,7 +210,6 @@ export const companyData: CompanyData = {
       ],
     },
     heritageCharacter: {
-      eyebrow: "Heritage & Character",
       heading: "A fictional house built on timeless craft codes.",
       originTitle: "Glenvoor Valley (Fictional Origin Placeholder)",
       originDescription: `While ${brandName} is an entirely fictional showcase house, its visual and sensory architecture honours classic Scottish distillation traditions—granite hills, peat heather, and quiet stone warehouses.`,
@@ -236,7 +229,6 @@ export const companyData: CompanyData = {
       ],
     },
     closing: {
-      eyebrow: "Continue the Journey",
       heading: "Expressions shaped by this house.",
       description:
         "Explore each bottling’s sensory profile, wood lineage, and tasting character.",
@@ -250,7 +242,7 @@ export const companyData: CompanyData = {
   },
   productsPage: {
     hero: {
-      eyebrow: "The Collection",
+      primaryCtaLabel: "Bottling Archive",
       heading: "Expressions of Silence & Oak.",
       description:
         "An editorial archive of our bottlings—whiskey, waragi gin, and Kitoko Tangawizi—each defined by bold character and balance.",
@@ -260,13 +252,11 @@ export const companyData: CompanyData = {
         "Kitoko Tangawizi, Oui Kifaru Gold and Mambo Waragi Gin grouped in a lit crimson arch on black",
     },
     categories: {
-      eyebrow: "Curated Categories",
       heading: "Filter by Expression",
       allLabel: "All Expressions",
       emptyMessage: "No expressions match the selected category.",
     },
     collection: {
-      eyebrow: "Bottling Archive",
       heading: "Signature & Reserve Releases",
       description:
         "Select any bottling to open its complete sensory dossier, cask lineage, and macro photography.",
@@ -291,7 +281,6 @@ export const companyData: CompanyData = {
       },
     },
     signatureShowcase: {
-      eyebrow: "Signature Showcase",
       heading: "Detail in light, glass, and amber.",
       description:
         "A closer sensory study of our flagship expression—where heavy flint glass, embossed crest paper, and long-rested spirit meet.",
@@ -301,7 +290,6 @@ export const companyData: CompanyData = {
       featuredProductSlug: "oui-kifaru-gold",
     },
     closing: {
-      eyebrow: "House Concierge",
       heading: "Wish to explore our archive?",
       description: `${brandName} does not sell spirits online. For editorial, hospitality, or private house inquiries, reach our team directly.`,
       image: "/images/closing-bokeh.webp",
@@ -319,7 +307,6 @@ export const companyData: CompanyData = {
   },
   contactPage: {
     hero: {
-      eyebrow: "Correspondence",
       heading: "Speak with the House.",
       description:
         "For editorial inquiries, hospitality collaborations, and private tasting house requests.",
@@ -332,7 +319,6 @@ export const companyData: CompanyData = {
       heading: "Quiet attention, never automated haste.",
     },
     contactInfo: {
-      eyebrow: "House Directory",
       heading: "Direct Details",
       emailLabel: "Electronic Mail",
       email: `concierge@${brandDomainSlug}.example`,
@@ -356,7 +342,6 @@ export const companyData: CompanyData = {
       heading: "Compose a Message",
     },
     closing: {
-      eyebrow: "Glenvoor House",
       heading: "Until the next quiet dram.",
       description:
         "Crafted for unhurried moments. Enjoyed responsibly in good company.",
@@ -379,7 +364,6 @@ export const companyData: CompanyData = {
     minimumAge: 18,
     persistenceDays: 30,
     storageKey: `${brandSlug.replaceAll("-", "_")}_age_verified_v1`,
-    eyebrow: "Age Verification",
     heading: `Enter ${brandName} House`,
     message:
       "By entering this showcase, you confirm that you meet the legal age required to view alcoholic spirit content in your country or jurisdiction.",

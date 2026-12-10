@@ -10,7 +10,7 @@
   --bg-secondary: #111114; /* panel: raised cards and bands */
   --bg-surface: #1a1a1f; /* well: inputs and chips */
   --accent-primary: #eb2f48; /* accent: lit crimson, readable as text on black */
-  --accent-gold: #f0c24b; /* gold: Oui label gold for eyebrows and taglines */
+  --accent-gold: #f0c24b; /* gold: Oui label gold for labels and taglines */
   --accent-crimson: #c8102e; /* crimson: Mambo cap red, button fills and selection */
   --text-main: #f2f2f4; /* ink: cool white type */
   --text-secondary: #9a9aa3; /* muted */
@@ -240,7 +240,6 @@ a[href^="tel:"].font-editorial {
 
   .hero-copy > :first-child {
     margin-top: 0;
-    margin-bottom: 0.5rem;
   }
 
   .hero-copy p:not(:first-child) {

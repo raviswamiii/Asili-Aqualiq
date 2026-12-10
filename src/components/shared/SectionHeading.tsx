@@ -1,5 +1,4 @@
 interface SectionHeadingProps {
-  eyebrow?: string;
   heading: string;
   description?: string;
   align?: "left" | "center";
@@ -9,7 +8,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
   heading,
   description,
   align = "left",
@@ -30,13 +28,6 @@ export function SectionHeading({
 
   return (
     <div className={`flex flex-col ${alignClasses} ${className}`}>
-      {eyebrow ? (
-        <span className="text-eyebrow text-accent mb-4 inline-flex items-center gap-3">
-          <span className="h-px w-6 bg-accent/60" aria-hidden="true" />
-          <span>{eyebrow}</span>
-        </span>
-      ) : null}
-
       <HeadingTag className={`${sizeClass} text-ink text-balance`}>
         {heading}
       </HeadingTag>

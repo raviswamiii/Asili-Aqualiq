@@ -13,7 +13,6 @@ export function HeritageCharacterSection() {
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16 items-center">
           <SectionTransition className="lg:col-span-6 space-y-6">
             <SectionHeading
-              eyebrow={heritageCharacter.eyebrow}
               heading={heritageCharacter.heading}
             />
 

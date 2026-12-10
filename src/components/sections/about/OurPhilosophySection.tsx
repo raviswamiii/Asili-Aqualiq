@@ -12,7 +12,6 @@ export function OurPhilosophySection() {
       <Container size="wide">
         <SectionTransition className="max-w-5xl">
           <SectionHeading
-            eyebrow={philosophy.eyebrow}
             heading={philosophy.heading}
           />
 

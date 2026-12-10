@@ -59,7 +59,6 @@ export function SignatureShowcaseSection() {
           {/* Right: Editorial Character & Tasting Notes */}
           <SectionTransition delay={0.08} className="lg:col-span-6 space-y-8">
             <SectionHeading
-              eyebrow={signatureShowcase.eyebrow}
               heading={signatureShowcase.heading}
               description={signatureShowcase.description}
             />

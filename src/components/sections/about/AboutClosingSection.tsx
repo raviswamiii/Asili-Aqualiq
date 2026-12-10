@@ -24,7 +24,6 @@ export function AboutClosingSection() {
 
       <Container size="wide" className="relative z-10 text-center">
         <SectionTransition>
-          <p className="text-eyebrow text-accent mb-4">{closing.eyebrow}</p>
           <h2 className="text-section text-ink lg:whitespace-nowrap">
             {closing.heading}
           </h2>

@@ -17,7 +17,6 @@ export function SignatureCollectionSection() {
       <Container size="wide">
         <SectionTransition className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <SectionHeading
-            eyebrow={signatureCollection.eyebrow}
             heading={signatureCollection.heading}
             description={signatureCollection.description}
             className="max-w-3xl"

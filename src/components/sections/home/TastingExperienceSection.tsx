@@ -27,7 +27,6 @@ export function TastingExperienceSection() {
           {/* Right Sensory Editorial Breakdown */}
           <SectionTransition className="lg:col-span-7">
             <SectionHeading
-              eyebrow={tastingExperience.eyebrow}
               heading={tastingExperience.heading}
               description={tastingExperience.description}
             />

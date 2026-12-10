@@ -15,7 +15,6 @@ export function BrandIntroSection() {
           {/* Left Asymmetric Typography */}
           <SectionTransition className="lg:col-span-6 lg:pr-8">
             <SectionHeading
-              eyebrow={brandIntroduction.eyebrow}
               heading={brandIntroduction.heading}
               size="section"
             />

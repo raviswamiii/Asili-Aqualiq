@@ -93,9 +93,6 @@ export function AgeVerification() {
 
           {gateState === "open" ? (
             <>
-              <p className="text-eyebrow text-accent mb-3">
-                {config.eyebrow} · {config.minimumAge}+
-              </p>
               <h2
                 id="age-gate-heading"
                 className="font-editorial text-3xl sm:text-4xl text-ink"
@@ -127,9 +124,6 @@ export function AgeVerification() {
             </>
           ) : (
             <>
-              <p className="text-eyebrow text-accent mb-3">
-                {config.eyebrow}
-              </p>
               <h2
                 id="age-gate-heading"
                 className="font-editorial text-3xl sm:text-4xl text-ink"

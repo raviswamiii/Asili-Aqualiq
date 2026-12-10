@@ -15,7 +15,6 @@ export function HeroSection() {
   const mediaParallaxRef = useRef<HTMLDivElement | null>(null);
   const mediaLayerRef = useRef<HTMLDivElement | null>(null);
   const crestRef = useRef<HTMLDivElement | null>(null);
-  const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const supportingRef = useRef<HTMLParagraphElement | null>(null);
   const bodyRef = useRef<HTMLParagraphElement | null>(null);
@@ -49,15 +48,6 @@ export function HeroSection() {
           { autoAlpha: 0, y: 12 },
           { autoAlpha: 1, y: 0, duration: 0.55 },
           0.06
-        );
-      }
-
-      if (eyebrowRef.current) {
-        tl.fromTo(
-          eyebrowRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.5 },
-          0.14
         );
       }
 
@@ -138,7 +128,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label={hero.eyebrow}
+      aria-label={hero.headlineLines.join(" ")}
       className="hero-shell hero-shell--crest relative flex overflow-hidden bg-paper"
     >
       {/* Full-Screen Right-Aligned Bottle Campaign Layer */}
@@ -198,13 +188,6 @@ export function HeroSection() {
       {/* Left-Aligned Editorial Copy */}
       <Container size="wide" className="relative z-10">
         <div className="hero-copy max-w-lg md:max-w-md lg:max-w-2xl text-left">
-          <p
-            ref={eyebrowRef}
-            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-accent mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
-          >
-            <span className="h-px w-5 sm:w-8 bg-accent/75" aria-hidden="true" />
-            <span>{hero.eyebrow}</span>
-          </p>
 
           <h1 className="font-editorial font-normal uppercase tracking-[-0.015em] leading-[0.96] text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(2.75rem,6.2vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,5.5rem)] text-ink">
             {hero.headlineLines.map((line, index) => (

@@ -75,7 +75,6 @@ export interface CompanyData {
   };
   home: {
     hero: {
-      eyebrow: string;
       headlineLines: string[];
       supportingHeadline: string;
       description: string;
@@ -86,7 +85,6 @@ export interface CompanyData {
       secondaryCta: ActionLink;
     };
     brandIntroduction: {
-      eyebrow: string;
       heading: string;
       statement: string;
       body: string;
@@ -96,14 +94,12 @@ export interface CompanyData {
       cta: ActionLink;
     };
     signatureCollection: {
-      eyebrow: string;
       heading: string;
       description: string;
       cta: ActionLink;
       exploreActionLabel: string;
     };
     tastingExperience: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -118,7 +114,6 @@ export interface CompanyData {
       disclaimer: string;
     };
     closingStatement: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -129,7 +124,7 @@ export interface CompanyData {
   };
   about: {
     hero: {
-      eyebrow: string;
+      primaryCtaLabel: string;
       heading: string;
       subheading: string;
       description: string;
@@ -138,7 +133,6 @@ export interface CompanyData {
       imageAlt: string;
     };
     philosophy: {
-      eyebrow: string;
       heading: string;
       quote: string;
       paragraphs: string[];
@@ -147,7 +141,6 @@ export interface CompanyData {
       principles: PrincipleItem[];
     };
     heritageCharacter: {
-      eyebrow: string;
       heading: string;
       originTitle: string;
       originDescription: string;
@@ -158,7 +151,6 @@ export interface CompanyData {
       metrics: HeritageHighlight[];
     };
     closing: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -168,7 +160,7 @@ export interface CompanyData {
   };
   productsPage: {
     hero: {
-      eyebrow: string;
+      primaryCtaLabel: string;
       heading: string;
       description: string;
       image: string;
@@ -176,13 +168,11 @@ export interface CompanyData {
       imageAlt: string;
     };
     categories: {
-      eyebrow: string;
       heading: string;
       allLabel: string;
       emptyMessage: string;
     };
     collection: {
-      eyebrow: string;
       heading: string;
       description: string;
       exploreLabel: string;
@@ -206,7 +196,6 @@ export interface CompanyData {
       };
     };
     signatureShowcase: {
-      eyebrow: string;
       heading: string;
       description: string;
       macroImage: string;
@@ -214,7 +203,6 @@ export interface CompanyData {
       featuredProductSlug: string;
     };
     closing: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -225,7 +213,6 @@ export interface CompanyData {
   };
   contactPage: {
     hero: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -236,7 +223,6 @@ export interface CompanyData {
       heading: string;
     };
     contactInfo: {
-      eyebrow: string;
       heading: string;
       emailLabel: string;
       email: string;
@@ -252,7 +238,6 @@ export interface CompanyData {
       heading: string;
     };
     closing: {
-      eyebrow: string;
       heading: string;
       description: string;
       image: string;
@@ -272,7 +257,6 @@ export interface CompanyData {
     minimumAge: number;
     persistenceDays: number;
     storageKey: string;
-    eyebrow: string;
     heading: string;
     message: string;
     confirmLabel: string;

@@ -79,10 +79,6 @@ export function ProductsCatalogSections() {
         <Container size="wide">
           <div className="flex flex-col gap-5 sm:gap-6 border-b border-line/15 pb-5 sm:pb-7 xl:flex-row xl:items-end xl:justify-between">
             <div className="max-w-xl">
-              <p className="text-eyebrow text-accent mb-2 inline-flex items-center gap-3">
-                <span className="h-px w-6 bg-accent/70" aria-hidden="true" />
-                <span>{collection.eyebrow}</span>
-              </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-ink">
                 {collection.heading}
               </h2>

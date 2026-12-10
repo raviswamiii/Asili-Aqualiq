@@ -22,7 +22,7 @@ export function ContactHeroSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label={hero.eyebrow}
+      aria-label={hero.heading}
       className="hero-shell relative flex overflow-hidden bg-paper"
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
@@ -55,15 +55,6 @@ export function ContactHeroSection() {
 
       <Container size="wide" className="relative z-10">
         <div className="hero-copy max-w-lg md:max-w-md lg:max-w-2xl">
-          <p
-            ref={(el) => {
-              staggerItemsRef.current[0] = el;
-            }}
-            className="text-[11px] sm:text-xs lg:text-eyebrow tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium text-accent mb-2.5 sm:mb-3.5 lg:mb-5 inline-flex items-center gap-2.5 sm:gap-3"
-          >
-            <span className="h-px w-5 sm:w-8 bg-accent/75" aria-hidden="true" />
-            <span>{hero.eyebrow}</span>
-          </p>
 
           <h1
             ref={(el) => {
