@@ -1,17 +1,17 @@
 import { getImageProps } from "next/image";
 
 interface HeroImageProps {
-  /** Wide 16:9 composition used from the md breakpoint up. */
+  /** Wide 16:9 composition used on landscape screens. */
   src: string;
-  /** Portrait 9:16 composition used on phones, bottles framed in the upper half. */
+  /** Portrait 9:16 composition used on portrait screens, bottles framed in the upper half. */
   mobileSrc: string;
   alt: string;
   className?: string;
 }
 
 /**
- * Art-directed full-bleed hero image: phones get a portrait composition so the
- * bottles are never cropped, larger screens keep the wide campaign image.
+ * Art-directed full-bleed hero image chosen by orientation: portrait screens get the
+ * tall composition, landscape screens the wide one. Both are fitted, never cropped.
  */
 export function HeroImage({ src, mobileSrc, alt, className }: HeroImageProps) {
   const common = { alt, fill: true, sizes: "100vw", fetchPriority: "high" as const };
@@ -26,7 +26,7 @@ export function HeroImage({ src, mobileSrc, alt, className }: HeroImageProps) {
 
   return (
     <picture>
-      <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+      <source media="(orientation: landscape)" srcSet={desktopSrcSet} />
       <source srcSet={mobileSrcSet} />
       <img {...rest} alt={alt} className={className} />
     </picture>

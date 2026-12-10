@@ -168,6 +168,129 @@ a[href^="tel:"].font-editorial {
   background-size: 3px 3px;
 }
 
+/*
+ * Hero frame shared by every page hero: home, about, collection, contact.
+ * One screen tall below the fixed navbar, never taller than 62rem on very tall screens.
+ * Portrait screens: bottles fill the upper part, copy sits at the bottom.
+ * Landscape screens: copy on the left, centred, bottles on the right.
+ */
+.hero-shell {
+  --hero-nav: 3.5rem;
+  margin-top: var(--hero-nav);
+  min-height: min(calc(100svh - var(--hero-nav)), 62rem);
+  align-items: flex-end;
+  padding-top: 6rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-shell {
+    --hero-nav: 4rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-shell {
+    --hero-nav: 72px;
+  }
+}
+
+@media (orientation: landscape) {
+  .hero-shell {
+    align-items: center;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Desktop: the navbar floats over the hero */
+@media (min-width: 1024px) {
+  .hero-shell {
+    --hero-nav: 0px;
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-shell--crest {
+    padding-top: 10rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Short landscape screens (phones turned sideways): compact the copy so it fits */
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero-shell,
+  .hero-shell--crest {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-copy {
+    max-width: 54%;
+  }
+
+  .hero-shell h1.font-editorial {
+    font-size: clamp(1.75rem, 10vh, 2.75rem);
+  }
+
+  .hero-copy > * {
+    margin-top: 0.5rem;
+  }
+
+  .hero-copy > :first-child {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-copy p:not(:first-child) {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .hero-copy > :last-child {
+    margin-top: 0.85rem;
+  }
+}
+
+/*
+ * Portrait screens: stack instead of overlap. The bottles take whatever height
+ * is left above the copy and are fitted inside it, so they never sit behind text.
+ */
+@media (orientation: portrait) {
+  .hero-shell {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 1rem;
+  }
+
+  .hero-shell > .hero-media {
+    position: relative;
+    inset: auto;
+    flex: 1 1 0%;
+    min-height: 11rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* The box has no definite height, so its child fills it by position instead of h-full. */
+  .hero-shell > .hero-media > * {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+}
+
+/* Very short landscape screens: headline, tagline and actions only */
+@media (orientation: landscape) and (max-height: 440px) {
+  .hero-shell h1.font-editorial {
+    font-size: clamp(1.5rem, 9vh, 2.25rem);
+  }
+
+  .hero-copy > p:last-of-type {
+    display: none;
+  }
+}
+
 /* Editorial hairlines */
 .hairline-bronze {
   border-color: var(--border-subtle);

@@ -21,12 +21,12 @@ export function AboutHeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.eyebrow}
-      className="relative mt-14 sm:mt-16 md:mt-[72px] lg:mt-0 min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex items-end md:items-center overflow-hidden bg-paper pt-24 pb-10 sm:pt-28 sm:pb-14 md:py-20 lg:py-28"
+      className="hero-shell relative flex overflow-hidden bg-paper"
     >
       {/* Background Image with Home-Matched Reveal & Scroll Parallax */}
       <div
         ref={mediaParallaxRef}
-        className="absolute inset-0 will-change-transform"
+        className="hero-media absolute inset-0 will-change-transform"
       >
         <div
           ref={mediaLayerRef}
@@ -36,15 +36,15 @@ export function AboutHeroSection() {
             src={hero.image}
             mobileSrc={hero.mobileImage}
             alt={hero.imageAlt}
-            className="object-cover object-top md:object-[66%_center] lg:object-center"
+            className="object-contain object-center landscape:object-right"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-paper via-paper/75 via-[42%] to-transparent md:from-paper/70 md:via-transparent md:via-[24%] md:to-transparent"
+            className="absolute inset-0 hidden landscape:block bg-gradient-to-t from-paper via-paper/70 via-[28%] to-transparent to-[52%] landscape:from-paper/70 landscape:via-transparent landscape:via-[24%] landscape:to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 hidden md:block bg-gradient-to-r from-paper/85 via-paper/25 md:from-paper md:via-paper/45 md:via-[34%] to-transparent"
+            className="absolute inset-0 hidden landscape:block bg-gradient-to-r from-paper via-paper/45 via-[34%] to-transparent"
           />
         </div>
       </div>
@@ -52,7 +52,7 @@ export function AboutHeroSection() {
       <HeroAmbientChrome />
 
       <Container size="wide" className="relative z-10">
-        <div className="max-w-lg md:max-w-md lg:max-w-2xl">
+        <div className="hero-copy max-w-lg md:max-w-md lg:max-w-2xl">
           <p
             ref={(el) => {
               staggerItemsRef.current[0] = el;
