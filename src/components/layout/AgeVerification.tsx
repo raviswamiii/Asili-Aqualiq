@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { CSSProperties } from "react";
 import { lockScroll } from "@/lib/scroll";
-import { AnimatePresence, motion } from "motion/react";
+import { usePresence } from "@/hooks/usePresence";
+
+/** Gate fade, in and out. */
+const GATE_FADE_MS = 350;
 import { companyData } from "@/data/companyData";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Button } from "@/components/shared/Button";
@@ -66,34 +70,33 @@ export function AgeVerification() {
     setSessionOverride("declined");
   };
 
-  const isVisible =
-    config.enabled && gateState !== "checking" && gateState !== "verified";
+  const visibleState =
+    config.enabled && (gateState === "open" || gateState === "declined")
+      ? gateState
+      : null;
+  // Keeps the last screen (question or declined notice) on show while the gate fades out.
+  const { item: shownState, closing } = usePresence(visibleState, GATE_FADE_MS);
 
-  return (
-    <AnimatePresence>
-      {isVisible ? (
-        <motion.div
+  return shownState ? (
+        <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="age-gate-heading"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
           data-lenis-prevent
-          className="fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-paper/96 backdrop-blur-md px-5 py-8"
+          style={{ "--fade-duration": `${GATE_FADE_MS}ms` } as CSSProperties}
+          className={`fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-paper/96 backdrop-blur-md px-5 py-8 ${
+            closing ? "overlay-exit pointer-events-none" : "overlay-enter"
+          }`}
         >
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative m-auto w-full max-w-lg border border-line/35 bg-panel p-8 sm:p-12 text-center shadow-2xl"
+        <div
+          style={{ "--from-y": "16px", "--rise-duration": "0.4s" } as CSSProperties}
+          className="rise-enter relative m-auto w-full max-w-lg border border-line/35 bg-panel p-8 sm:p-12 text-center shadow-2xl"
         >
           <div className="mb-8 flex justify-center">
             <BrandLogo showSubmark />
           </div>
 
-          {gateState === "open" ? (
+          {shownState === "open" ? (
             <>
               <h2
                 id="age-gate-heading"
@@ -122,7 +125,7 @@ export function AgeVerification() {
                 </Button>
               </div>
 
-              <p className="mt-6 text-xs text-muted/75">{config.notice}</p>
+              <p className="mt-6 text-xs text-muted">{config.notice}</p>
             </>
           ) : (
             <>
@@ -145,9 +148,7 @@ export function AgeVerification() {
               </div>
             </>
           )}
-        </motion.div>
-      </motion.div>
-      ) : null}
-    </AnimatePresence>
-  );
+        </div>
+      </div>
+      ) : null;
 }

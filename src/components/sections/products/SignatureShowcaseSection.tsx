@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LazyMount } from "@/components/shared/LazyMount";
 import { companyData } from "@/data/companyData";
 import { productsData } from "@/data/productsData";
 import { Container } from "@/components/shared/Container";
@@ -34,13 +35,15 @@ export function SignatureShowcaseSection() {
           */}
           <SectionTransition className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center grid grid-cols-1 gap-6 sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-2">
             <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/25 bg-paper sm:col-start-2 sm:row-start-2 sm:aspect-auto lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:aspect-[16/9]">
-              <Image
-                src={signatureShowcase.macroImage}
-                alt={signatureShowcase.macroImageAlt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 48vw"
-                className="object-cover object-center"
-              />
+              <LazyMount>
+                <Image
+                  src={signatureShowcase.macroImage}
+                  alt={signatureShowcase.macroImageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 48vw"
+                  className="object-cover object-center"
+                />
+              </LazyMount>
             </div>
 
             <div className="space-y-3 sm:col-span-2 sm:row-start-1 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:self-center">
@@ -58,13 +61,15 @@ export function SignatureShowcaseSection() {
             </div>
 
             <div className="relative aspect-[3/4] w-full min-[480px]:max-w-xs overflow-hidden border border-line/20 bg-paper sm:col-start-1 sm:row-start-2 sm:max-w-none">
-              <Image
-                src={featured.bottleImage}
-                alt={featured.primaryImageAlt}
-                fill
-                sizes="(max-width: 640px) 320px, (max-width: 1024px) 240px, 24vw"
-                className="object-contain object-center"
-              />
+              <LazyMount>
+                <Image
+                  src={featured.bottleImage}
+                  alt={featured.primaryImageAlt}
+                  fill
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 240px, 24vw"
+                  className="object-contain object-center"
+                />
+              </LazyMount>
             </div>
           </SectionTransition>
 

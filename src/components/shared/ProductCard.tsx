@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { WhiskyProduct } from "@/types/product";
 import { secondaryInCardClassName } from "@/components/shared/Button";
+import { LazyMount } from "@/components/shared/LazyMount";
 
 interface ProductCardProps {
   product: WhiskyProduct;
@@ -29,7 +30,7 @@ export function ProductCard({
       {/* Consistent dark slate bottle stage */}
       <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-paper border-b border-line/15 min-[550px]:w-[44%] min-[550px]:border-b-0 min-[550px]:border-r md:w-full md:border-r-0 md:border-b">
         {/* Full-bleed on phones (the photo is already 3:4 like the frame); inset stage from 550px up */}
-        <div className="absolute inset-0 min-[550px]:inset-x-5 min-[550px]:inset-y-6 md:inset-x-10 md:inset-y-10">
+        <LazyMount className="absolute inset-0 min-[550px]:inset-x-5 min-[550px]:inset-y-6 md:inset-x-10 md:inset-y-10">
           <Image
             src={product.primaryImage}
             alt={product.primaryImageAlt}
@@ -37,7 +38,7 @@ export function ProductCard({
             sizes="(max-width: 549px) 100vw, (max-width: 767px) 44vw, (max-width: 1200px) 50vw, 25vw"
             className="object-contain object-center"
           />
-        </div>
+        </LazyMount>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper/55 via-transparent to-transparent opacity-60"

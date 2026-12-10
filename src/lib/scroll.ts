@@ -12,6 +12,24 @@ import type Lenis from "lenis";
 
 let lenis: Lenis | null = null;
 let lockCount = 0;
+const scrollListeners = new Set<() => void>();
+
+/**
+ * Runs `listener` in the same frame Lenis moves the page (scroll-linked
+ * effects stay glued to the scroll). Pair with a window "scroll" listener as a
+ * fallback for when Lenis is not running. Returns an unsubscribe function.
+ */
+export function subscribeScroll(listener: () => void): () => void {
+  scrollListeners.add(listener);
+  return () => {
+    scrollListeners.delete(listener);
+  };
+}
+
+/** Called by the smooth-scroll provider on every Lenis scroll frame. */
+export function notifyScroll(): void {
+  scrollListeners.forEach((listener) => listener());
+}
 
 export function setLenis(instance: Lenis | null): void {
   lenis = instance;

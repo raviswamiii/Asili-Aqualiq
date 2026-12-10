@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { registerGsap } from "@/animations/gsapConfig";
-import { animateImageCurtain } from "@/animations/scrollAnimations";
+import { EASE, revealOnScroll } from "@/animations/motion";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
+import { LazyMount } from "@/components/shared/LazyMount";
 
 interface ImageRevealProps {
   src: string;
@@ -34,17 +34,29 @@ export function ImageReveal({
 
   useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
-    if (!container || priority) return;
+    const imageWrap = imageWrapRef.current;
+    if (!container || !imageWrap || priority) return;
 
-    const gsap = registerGsap();
-    const ctx = gsap.context(() => {
-      animateImageCurtain(container, imageWrapRef.current);
-    }, containerRef);
-
-    return () => ctx.revert();
+    // Gentle scale settle once the frame's top passes 92% of the viewport; never clipped or hidden.
+    return revealOnScroll(imageWrap, { scale: 1.04 }, {
+      trigger: container,
+      start: 0.92,
+      duration: 1.15,
+      ease: EASE.power2Out,
+    });
   }, [priority]);
 
   const fitClass = objectFit === "contain" ? "object-contain" : "object-cover";
+  const image = (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      loading={priority ? "eager" : "lazy"}
+      className={`${fitClass} ${objectPosition} ${imageClassName}`}
+    />
+  );
 
   return (
     <figure className={`relative ${className}`}>
@@ -54,17 +66,9 @@ export function ImageReveal({
       >
         <div
           ref={imageWrapRef}
-          className="relative h-full w-full will-change-transform"
+          className="relative h-full w-full"
         >
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            loading={priority ? "eager" : "lazy"}
-            className={`${fitClass} ${objectPosition} ${imageClassName}`}
-          />
+          {priority ? image : <LazyMount>{image}</LazyMount>}
         </div>
       </div>
     </figure>

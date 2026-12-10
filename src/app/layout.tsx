@@ -20,7 +20,8 @@ const bigShoulders = Big_Shoulders({
 
 const barlow = Barlow({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  // Only the weights the site sets: body 400, labels 500, buttons 600.
+  weight: ["400", "500", "600"],
   variable: "--font-body-face",
   display: "swap",
 });

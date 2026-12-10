@@ -3,11 +3,23 @@
 import Image from "next/image";
 import { lockScroll } from "@/lib/scroll";
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import type { WhiskyProduct } from "@/types/product";
+import { usePresence } from "@/hooks/usePresence";
 import { companyData } from "@/data/companyData";
 import { Button } from "@/components/shared/Button";
+
+/** Longest exit animation (panel, 0.35s); the dossier unmounts after it. */
+const EXIT_MS = 350;
+
+/** Panel rises 18px and settles from 99% scale; leaves 12px down. */
+const PANEL_MOTION = {
+  "--from-y": "18px",
+  "--to-y": "12px",
+  "--from-scale": "0.99",
+  "--rise-duration": "0.35s",
+} as CSSProperties;
 
 interface ProductDetailModalProps {
   product: WhiskyProduct | null;
@@ -24,8 +36,11 @@ export function ProductDetailModal({
     index: 0,
   });
 
+  // Keeps the closing product rendered while the exit animation plays.
+  const { item: shownProduct, closing } = usePresence(product, EXIT_MS);
+
   const activeImageIndex =
-    product && selection.productId === product.id ? selection.index : 0;
+    shownProduct && selection.productId === shownProduct.id ? selection.index : 0;
 
   useEffect(() => {
     if (!product) return;
@@ -46,10 +61,10 @@ export function ProductDetailModal({
   }, [product, onClose]);
 
   const gallery =
-    product && product.gallery.length > 0
-      ? product.gallery
-      : product
-        ? [{ src: product.primaryImage, alt: product.primaryImageAlt }]
+    shownProduct && shownProduct.gallery.length > 0
+      ? shownProduct.gallery
+      : shownProduct
+        ? [{ src: shownProduct.primaryImage, alt: shownProduct.primaryImageAlt }]
         : [];
 
   const activePhoto = gallery[activeImageIndex] ?? gallery[0];
@@ -71,28 +86,23 @@ export function ProductDetailModal({
 
 
   return (
-    <AnimatePresence>
-      {product ? (
-        <motion.div
+    shownProduct ? (
+        <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="product-dossier-title"
           data-lenis-prevent
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-paper/92 backdrop-blur-md p-3 sm:p-5 lg:p-6 overflow-hidden"
+          style={{ "--fade-duration": "0.25s" } as CSSProperties}
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-paper/92 backdrop-blur-md p-3 sm:p-5 lg:p-6 overflow-hidden ${
+            closing ? "overlay-exit pointer-events-none" : "overlay-enter"
+          }`}
         >
-          <motion.div
+          <div
             data-lenis-prevent
-            initial={{ opacity: 0, y: 18, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.99 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className={`relative my-auto w-full ${modalMaxWidth} max-h-[90svh] overflow-y-auto overscroll-contain border border-line/35 bg-panel text-ink shadow-2xl`}
+            style={PANEL_MOTION}
+            className={`${closing ? "rise-exit" : "rise-enter"} relative my-auto w-full ${modalMaxWidth} max-h-[90svh] overflow-y-auto overscroll-contain border border-line/35 bg-panel text-ink shadow-2xl`}
           >
             {/* Close Button */}
             <div className="sticky top-0 z-20 flex h-0 justify-end overflow-visible pointer-events-none">
@@ -132,7 +142,7 @@ export function ProductDetailModal({
                             key={item.src}
                             type="button"
                             onClick={() =>
-                              setSelection({ productId: product.id, index: idx })
+                              setSelection({ productId: shownProduct.id, index: idx })
                             }
                             aria-label={item.alt}
                             className={`relative aspect-[3/4] overflow-hidden border bg-paper transition-all cursor-pointer ${
@@ -165,16 +175,16 @@ export function ProductDetailModal({
                   <div className="my-auto p-5 sm:p-8 space-y-4 sm:space-y-5">
                     <div className="md:pr-14">
                       <span className="text-label text-accent">
-                        {product.category}
+                        {shownProduct.category}
                       </span>
                       <h2
                         id="product-dossier-title"
                         className="mt-1.5 font-editorial text-3xl sm:text-4xl text-ink leading-tight"
                       >
-                        {product.name}
+                        {shownProduct.name}
                       </h2>
                       <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-muted">
-                        {product.fullDescription}
+                        {shownProduct.fullDescription}
                       </p>
                     </div>
 
@@ -185,7 +195,7 @@ export function ProductDetailModal({
                           {modalLabels.aroma}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
-                          {product.aroma}
+                          {shownProduct.aroma}
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -193,7 +203,7 @@ export function ProductDetailModal({
                           {modalLabels.flavour}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
-                          {product.flavour}
+                          {shownProduct.flavour}
                         </span>
                       </div>
                       <div className="py-2 grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -201,7 +211,7 @@ export function ProductDetailModal({
                           {modalLabels.finish}
                         </span>
                         <span className="sm:col-span-9 text-sm text-ink/90">
-                          {product.finish}
+                          {shownProduct.finish}
                         </span>
                       </div>
                     </div>
@@ -218,9 +228,8 @@ export function ProductDetailModal({
                 </div>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          </div>
+        </div>
+      ) : null
   );
 }

@@ -2,7 +2,8 @@
 
 import type { RefObject } from "react";
 import { useRef } from "react";
-import { registerGsap } from "@/animations/gsapConfig";
+import { animateFrom, EASE, prefersReducedMotion } from "@/animations/motion";
+import { useHeroParallax } from "@/hooks/useHeroParallax";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 
 export interface HeroChoreographyRefs {
@@ -13,8 +14,9 @@ export interface HeroChoreographyRefs {
 }
 
 /**
- * Mirrors Home HeroSection's GSAP entrance (image scale-down/fade-in + staggered text)
- * and desktop ScrollTrigger parallax zoom/dim scrub without duplicating boilerplate.
+ * Subpage hero entrance, matching the home hero: the image settles from a
+ * slight zoom and fade while the copy rises in a stagger. On desktop the media
+ * layer then deepens with scroll (see useHeroParallax).
  */
 export function useHeroChoreography(): HeroChoreographyRefs {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -23,62 +25,36 @@ export function useHeroChoreography(): HeroChoreographyRefs {
   const staggerItemsRef = useRef<(HTMLElement | null)[]>([]);
 
   useIsomorphicLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    if (!sectionRef.current || prefersReducedMotion()) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
+    const animations: Animation[] = [];
 
-    const gsap = registerGsap();
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      if (mediaLayerRef.current) {
-        tl.fromTo(
+    if (mediaLayerRef.current) {
+      animations.push(
+        animateFrom(
           mediaLayerRef.current,
           { scale: 1.05, opacity: 0.4 },
-          { scale: 1, opacity: 1, duration: 0.9, ease: "power2.out" }
-        );
-      }
+          { duration: 0.9, ease: EASE.power2Out }
+        )
+      );
+    }
 
-      const items = staggerItemsRef.current.filter(Boolean);
-      if (items.length > 0) {
-        tl.fromTo(
-          items,
-          { autoAlpha: 0, y: 14 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.65,
-            stagger: 0.09,
-            ease: "power3.out",
-          },
-          0.12
+    staggerItemsRef.current
+      .filter((item): item is HTMLElement => Boolean(item))
+      .forEach((item, index) => {
+        animations.push(
+          animateFrom(
+            item,
+            { opacity: 0, y: 14 },
+            { duration: 0.65, delay: 0.12 + index * 0.09, ease: EASE.power3Out }
+          )
         );
-      }
-
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        if (!mediaParallaxRef.current) return;
-        gsap.to(mediaParallaxRef.current, {
-          scale: 1.07,
-          yPercent: 4,
-          opacity: 0.45,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
       });
-    }, sectionRef);
 
-    return () => ctx.revert();
+    return () => animations.forEach((animation) => animation.cancel());
   }, []);
+
+  useHeroParallax(sectionRef, mediaParallaxRef);
 
   return {
     sectionRef,

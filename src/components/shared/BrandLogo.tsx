@@ -13,6 +13,10 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   const { logo } = companyData.brand;
+  // Intrinsic size = largest rendered height (h-11 / h-16 / h-14), so the
+  // optimizer serves a ~50px crest instead of the 357px source.
+  const displayHeight = compact ? 44 : showSubmark ? 64 : 56;
+  const displayWidth = Math.round((logo.width * displayHeight) / logo.height);
 
   return (
     <span
@@ -21,11 +25,11 @@ export function BrandLogo({
       } ${className}`}
     >
       <Image
-        src={companyData.brand.logo.src}
+        src={logo.src}
         alt={logo.alt}
-        width={companyData.brand.logo.width}
-        height={companyData.brand.logo.height}
-        priority={compact}
+        width={displayWidth}
+        height={displayHeight}
+        loading={compact ? "eager" : "lazy"}
         className={`shrink-0 w-auto object-contain ${
           compact
             ? "h-8 sm:h-9 md:h-10 lg:h-11"

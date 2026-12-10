@@ -7,6 +7,12 @@ import { Container } from "@/components/shared/Container";
 /** The navbar hides its small logo while this crest is on screen. */
 export const HERO_CREST_ID = "hero-crest";
 
+/** Intrinsic size = largest rendered height (xl:h-24 = 96px), so the optimizer serves a small file. */
+const CREST_HEIGHT = 96;
+const CREST_WIDTH = Math.round(
+  (companyData.brand.logo.width * CREST_HEIGHT) / companyData.brand.logo.height
+);
+
 interface HeroCrestProps {
   ref?: Ref<HTMLDivElement>;
 }
@@ -34,9 +40,11 @@ export function HeroCrest({ ref }: HeroCrestProps) {
             <Image
               src={companyData.brand.logo.src}
               alt={companyData.brand.logo.alt}
-              width={companyData.brand.logo.width}
-              height={companyData.brand.logo.height}
-              loading="eager"
+              width={CREST_WIDTH}
+              height={CREST_HEIGHT}
+              // Hidden below md: lazy means phones never download it; md+ renders 57px wide, xl+ 69px.
+              sizes={`(min-width: 1280px) ${CREST_WIDTH}px, ${Math.round((CREST_WIDTH * 80) / CREST_HEIGHT)}px`}
+              loading="lazy"
               className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto object-contain"
             />
           </Link>

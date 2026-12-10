@@ -2,8 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useRef } from "react";
-import { registerGsap } from "@/animations/gsapConfig";
-import { animateEditorialReveal } from "@/animations/scrollAnimations";
+import { EASE, revealOnScroll } from "@/animations/motion";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 
 interface SectionTransitionProps {
@@ -25,12 +24,13 @@ export function SectionTransition({
     const el = ref.current;
     if (!el) return;
 
-    const gsap = registerGsap();
-    const ctx = gsap.context(() => {
-      animateEditorialReveal(el, { delay, y });
-    }, ref);
-
-    return () => ctx.revert();
+    // Subtle editorial rise once the block's top passes 95% of the viewport; never hidden.
+    return revealOnScroll(el, { y }, {
+      start: 0.95,
+      duration: 0.85,
+      delay,
+      ease: EASE.power3Out,
+    });
   }, [delay, y]);
 
   return (

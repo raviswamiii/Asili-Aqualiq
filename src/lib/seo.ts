@@ -131,10 +131,9 @@ export function buildRootMetadata(): Metadata {
       },
     },
     icons: {
-      icon: [
-        { url: brand.favicon, type: "image/png", sizes: "256x256" },
-        { url: "/favicon.ico", sizes: "32x32" },
-      ],
+      // One linked tab icon: browsers fetch every linked icon at high priority during
+      // page load. /favicon.ico stays in public/ for clients that request it by default.
+      icon: [{ url: brand.favicon, type: "image/png", sizes: "256x256" }],
       shortcut: brand.favicon,
       apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },

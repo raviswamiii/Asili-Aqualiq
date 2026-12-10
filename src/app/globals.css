@@ -167,6 +167,44 @@ a[href^="tel:"].font-editorial {
 .film-grain-overlay {
   background-image: radial-gradient(rgba(255, 255, 255, 0.035) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
+  /* Own GPU layer: painted once, then only composited while the page scrolls beneath it */
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/*
+ * Overlay enter/exit (age gate, mobile menu, product dossier).
+ * Opacity + transform only, so they run on the compositor. Timings via custom properties.
+ */
+@keyframes overlay-in {
+  from { opacity: 0; }
+}
+@keyframes overlay-out {
+  to { opacity: 0; }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--from-x, 0), var(--from-y, 16px), 0) scale(var(--from-scale, 1));
+  }
+}
+@keyframes rise-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, var(--to-y, 12px), 0) scale(var(--from-scale, 1));
+  }
+}
+.overlay-enter {
+  animation: overlay-in var(--fade-duration, 0.3s) ease-out both;
+}
+.overlay-exit {
+  animation: overlay-out var(--fade-duration, 0.3s) ease-out both;
+}
+.rise-enter {
+  animation: rise-in var(--rise-duration, 0.4s) cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s) both;
+}
+.rise-exit {
+  animation: rise-out var(--rise-duration, 0.4s) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /*

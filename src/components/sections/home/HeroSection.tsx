@@ -4,7 +4,9 @@ import type { CSSProperties } from "react";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { useRef } from "react";
 import { companyData } from "@/data/companyData";
-import { registerGsap } from "@/animations/gsapConfig";
+import { animateFrom, EASE, prefersReducedMotion } from "@/animations/motion";
+import type { FromState } from "@/animations/motion";
+import { useHeroParallax } from "@/hooks/useHeroParallax";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Button } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
@@ -20,111 +22,36 @@ export function HeroSection() {
   const supportingRef = useRef<HTMLParagraphElement | null>(null);
   const bodyRef = useRef<HTMLParagraphElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
-  const scrollHintRef = useRef<HTMLDivElement | null>(null);
 
+  // Entrance: the bottles settle from a slight zoom while crest, headline lines and copy rise in turn.
   useIsomorphicLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    if (!sectionRef.current || prefersReducedMotion()) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
+    const animations: Animation[] = [];
+    const play = (
+      element: Element | null,
+      from: FromState,
+      duration: number,
+      delay: number,
+      ease: string = EASE.power3Out
+    ) => {
+      if (element) animations.push(animateFrom(element, from, { duration, delay, ease }));
+    };
 
-    const gsap = registerGsap();
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    play(mediaLayerRef.current, { scale: 1.05, opacity: 0.4 }, 0.9, 0, EASE.power2Out);
+    play(crestRef.current, { opacity: 0, y: 12 }, 0.55, 0.06);
+    lineRefs.current.forEach((line, index) =>
+      play(line, { yPercent: 100, opacity: 0 }, 0.7, 0.18 + index * 0.1)
+    );
+    play(supportingRef.current, { opacity: 0, y: 14 }, 0.6, 0.32);
+    play(bodyRef.current, { opacity: 0, y: 12 }, 0.6, 0.4);
+    play(ctaRef.current, { opacity: 0, y: 12 }, 0.55, 0.48);
 
-      if (mediaLayerRef.current) {
-        tl.fromTo(
-          mediaLayerRef.current,
-          { scale: 1.05, opacity: 0.4 },
-          { scale: 1, opacity: 1, duration: 0.9, ease: "power2.out" }
-        );
-      }
-
-      if (crestRef.current) {
-        tl.fromTo(
-          crestRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.55 },
-          0.06
-        );
-      }
-
-      const validLines = lineRefs.current.filter(Boolean);
-      if (validLines.length > 0) {
-        tl.fromTo(
-          validLines,
-          { yPercent: 100, autoAlpha: 0 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: 0.7,
-            stagger: 0.1,
-            ease: "power3.out",
-          },
-          0.18
-        );
-      }
-
-      if (supportingRef.current) {
-        tl.fromTo(
-          supportingRef.current,
-          { autoAlpha: 0, y: 14 },
-          { autoAlpha: 1, y: 0, duration: 0.6 },
-          0.32
-        );
-      }
-
-      if (bodyRef.current) {
-        tl.fromTo(
-          bodyRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.6 },
-          0.4
-        );
-      }
-
-      if (ctaRef.current) {
-        tl.fromTo(
-          ctaRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.55 },
-          0.48
-        );
-      }
-
-      if (scrollHintRef.current) {
-        tl.fromTo(
-          scrollHintRef.current,
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 0.5 },
-          0.65
-        );
-      }
-
-      // Desktop scroll-linked subtle hero bottle scale/dimming on separate wrapper
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        if (!mediaParallaxRef.current) return;
-        gsap.to(mediaParallaxRef.current, {
-          scale: 1.07,
-          yPercent: 4,
-          opacity: 0.45,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return () => animations.forEach((animation) => animation.cancel());
   }, []);
+
+  // Desktop: the bottles deepen and dim as the hero scrolls away.
+  useHeroParallax(sectionRef, mediaParallaxRef);
 
   return (
     <section

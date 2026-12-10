@@ -4,8 +4,12 @@ import Link from "next/link";
 import { lockScroll } from "@/lib/scroll";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { usePresence } from "@/hooks/usePresence";
+
+/** Mobile drawer fade, in and out. */
+const DRAWER_FADE_MS = 280;
 import { companyData } from "@/data/companyData";
 import { HERO_CREST_ID } from "@/components/shared/HeroCrest";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -18,6 +22,10 @@ export function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
 
   const mobileOpen = openForPath === pathname;
+  const { item: drawerVisible, closing: drawerClosing } = usePresence(
+    mobileOpen ? true : null,
+    DRAWER_FADE_MS
+  );
   const showDesktopBrand = heroLogoExited;
 
   useEffect(() => {
@@ -69,7 +77,7 @@ export function Navbar() {
           showDesktopBrand ? "" : "md:pointer-events-none"
         } ${
           scrolled
-            ? "bg-paper/92 backdrop-blur-md md:py-3.5"
+            ? "bg-paper/95 md:py-3.5"
             : "bg-paper md:bg-transparent md:bg-gradient-to-b md:from-paper/85 md:via-paper/45 md:to-transparent md:py-5"
         }`}
       >
@@ -82,18 +90,12 @@ export function Navbar() {
             <BrandLogo compact />
           </Link>
 
-          <motion.div
-            initial={false}
-            animate={{
-              opacity: showDesktopBrand ? 1 : 0,
-              y: showDesktopBrand ? 0 : -6,
-              scale: showDesktopBrand ? 1 : 0.96,
-            }}
-            transition={{
-              duration: showDesktopBrand ? 0.65 : 0.35,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={`hidden md:block relative z-50 ${showDesktopBrand ? "" : "pointer-events-none"}`}
+          <div
+            className={`hidden md:block relative z-50 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              showDesktopBrand
+                ? "opacity-100 translate-y-0 scale-100 duration-[650ms]"
+                : "opacity-0 -translate-y-1.5 scale-[0.96] duration-[350ms] pointer-events-none"
+            }`}
           >
             <Link
               href={companyData.routes.home}
@@ -104,7 +106,7 @@ export function Navbar() {
             >
               <BrandLogo compact />
             </Link>
-          </motion.div>
+          </div>
 
           <nav
             aria-label="Primary navigation"
@@ -155,19 +157,17 @@ export function Navbar() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {mobileOpen ? (
-          <motion.div
+      {drawerVisible ? (
+          <div
             id="mobile-navigation-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
             data-lenis-prevent
-            className="fixed inset-0 z-30 flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-paper/98 px-6 pt-16 sm:pt-20 pb-10 md:hidden"
+            style={{ "--fade-duration": `${DRAWER_FADE_MS}ms` } as CSSProperties}
+            className={`fixed inset-0 z-30 flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-paper/98 px-6 pt-16 sm:pt-20 pb-10 md:hidden ${
+              drawerClosing ? "overlay-exit pointer-events-none" : "overlay-enter"
+            }`}
           >
             <nav
               aria-label="Mobile primary navigation"
@@ -180,11 +180,17 @@ export function Navbar() {
                     : pathname.startsWith(item.href);
 
                 return (
-                  <motion.div
+                  <div
                     key={item.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 + 0.08, duration: 0.3 }}
+                    className="rise-enter"
+                    style={
+                      {
+                        "--from-x": "-12px",
+                        "--from-y": "0px",
+                        "--rise-duration": "0.3s",
+                        "--rise-delay": `${idx * 0.05 + 0.08}s`,
+                      } as CSSProperties
+                    }
                   >
                     <Link
                       href={item.href}
@@ -195,7 +201,7 @@ export function Navbar() {
                     >
                       <span>{item.label}</span>
                     </Link>
-                  </motion.div>
+                  </div>
                 );
               })}
             </nav>
@@ -205,9 +211,8 @@ export function Navbar() {
                 {companyData.brand.tagline}
               </p>
             </div>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
     </>
   );
 }
