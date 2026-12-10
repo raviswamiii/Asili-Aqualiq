@@ -65,6 +65,9 @@ export function Navbar() {
       <header
         ref={headerRef}
         className={`fixed inset-x-0 top-0 z-40 flex items-center transition-[background-color,padding] duration-500 h-14 sm:h-16 md:block md:h-auto ${
+          /* While the hero crest shows, the bar's empty area lets clicks through to it; the links stay clickable */
+          showDesktopBrand ? "" : "md:pointer-events-none"
+        } ${
           scrolled
             ? "bg-paper/92 backdrop-blur-md md:py-3.5"
             : "bg-paper md:bg-transparent md:bg-gradient-to-b md:from-paper/85 md:via-paper/45 md:to-transparent md:py-5"
@@ -105,7 +108,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex ml-auto items-center gap-6 lg:gap-9"
+            className="hidden md:flex ml-auto items-center gap-6 lg:gap-9 pointer-events-auto"
           >
             {items.map((item) => {
               const isActive =

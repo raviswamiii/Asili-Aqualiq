@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Ref } from "react";
 import { companyData } from "@/data/companyData";
 import { Container } from "@/components/shared/Container";
@@ -24,14 +25,21 @@ export function HeroCrest({ ref }: HeroCrestProps) {
             aria-hidden="true"
             className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-gold/40 to-gold"
           />
-          <Image
-            src="/images/brand-logo.png"
-            alt={companyData.brand.logo.alt}
-            width={357}
-            height={499}
-            loading="eager"
-            className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain"
-          />
+          {/* The overlay ignores clicks so the hero stays usable; only the crest itself is a link */}
+          <Link
+            href="/"
+            aria-label={`${companyData.brand.name} home`}
+            className="pointer-events-auto shrink-0 transition-opacity duration-300 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            <Image
+              src="/images/brand-logo.png"
+              alt={companyData.brand.logo.alt}
+              width={357}
+              height={499}
+              loading="eager"
+              className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto object-contain"
+            />
+          </Link>
           <span
             aria-hidden="true"
             className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-gold/40 to-gold"
