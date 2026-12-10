@@ -7,7 +7,7 @@ const derivedSiteBaseUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://asili-aqua.vercel.app");
+      : "https://asili-aqualiq.vercel.app");
 
 const {
   name: brandName,
