@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { HeroImage } from "@/components/shared/HeroImage";
 import { useRef } from "react";
 import { companyData } from "@/data/companyData";
@@ -8,6 +7,7 @@ import { registerGsap } from "@/animations/gsapConfig";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Button } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
+import { HeroCrest } from "@/components/shared/HeroCrest";
 
 export function HeroSection() {
   const { hero } = companyData.home;
@@ -157,33 +157,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Top-Left Hero Brand Crest (Desktop) */}
-      <div className="hidden lg:block pointer-events-none absolute inset-x-0 top-5 z-20">
-        <Container size="wide">
-          <div
-            id="home-hero-crest"
-            ref={crestRef}
-            className="inline-flex items-center justify-center gap-3 sm:gap-3.5"
-          >
-            <span
-              aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-gold/40 to-gold"
-            />
-            <Image
-              src="/images/brand-logo.png"
-              alt={companyData.brand.logo.alt}
-              width={357}
-              height={499}
-              priority
-              className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain"
-            />
-            <span
-              aria-hidden="true"
-              className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-gold/40 to-gold"
-            />
-          </div>
-        </Container>
-      </div>
+      <HeroCrest ref={crestRef} />
 
       {/* Left-Aligned Editorial Copy */}
       <Container size="wide" className="relative z-10">

@@ -1,0 +1,43 @@
+import Image from "next/image";
+import type { Ref } from "react";
+import { companyData } from "@/data/companyData";
+import { Container } from "@/components/shared/Container";
+
+/** The navbar hides its small logo while this crest is on screen. */
+export const HERO_CREST_ID = "hero-crest";
+
+interface HeroCrestProps {
+  ref?: Ref<HTMLDivElement>;
+}
+
+/** Brand crest between two gold rules, top-left of every page hero (desktop). */
+export function HeroCrest({ ref }: HeroCrestProps) {
+  return (
+    <div className="hidden lg:block pointer-events-none absolute inset-x-0 top-5 z-20">
+      <Container size="wide">
+        <div
+          id={HERO_CREST_ID}
+          ref={ref}
+          className="inline-flex items-center justify-center gap-3 sm:gap-3.5"
+        >
+          <span
+            aria-hidden="true"
+            className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-r from-gold/40 to-gold"
+          />
+          <Image
+            src="/images/brand-logo.png"
+            alt={companyData.brand.logo.alt}
+            width={357}
+            height={499}
+            loading="eager"
+            className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto shrink-0 object-contain"
+          />
+          <span
+            aria-hidden="true"
+            className="h-px w-7 sm:w-10 lg:w-12 bg-gradient-to-l from-gold/40 to-gold"
+          />
+        </div>
+      </Container>
+    </div>
+  );
+}

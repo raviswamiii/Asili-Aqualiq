@@ -5,6 +5,7 @@ import { HeroImage } from "@/components/shared/HeroImage";
 import { companyData } from "@/data/companyData";
 import { useHeroChoreography } from "@/hooks/useHeroChoreography";
 import { Container } from "@/components/shared/Container";
+import { HeroCrest } from "@/components/shared/HeroCrest";
 import { Button } from "@/components/shared/Button";
 import { HeroAmbientChrome } from "@/components/shared/HeroAmbientChrome";
 
@@ -22,7 +23,7 @@ export function ProductsHeroSection() {
     <section
       ref={sectionRef}
       aria-label={hero.heading}
-      className="hero-shell relative flex overflow-hidden bg-paper"
+      className="hero-shell hero-shell--crest relative flex overflow-hidden bg-paper"
     >
       {/* Full-Viewport Bottle Stage with Home-Matched Reveal & Parallax */}
       <div
@@ -51,6 +52,12 @@ export function ProductsHeroSection() {
       </div>
 
       <HeroAmbientChrome />
+
+      <HeroCrest
+        ref={(el) => {
+          staggerItemsRef.current[0] = el;
+        }}
+      />
 
       <Container size="wide" className="relative z-10">
         <div className="hero-copy max-w-lg md:max-w-md lg:max-w-2xl">

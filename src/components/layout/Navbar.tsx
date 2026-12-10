@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { companyData } from "@/data/companyData";
+import { HERO_CREST_ID } from "@/components/shared/HeroCrest";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Navbar() {
@@ -17,25 +18,21 @@ export function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
 
   const mobileOpen = openForPath === pathname;
-  const showDesktopBrand = pathname !== "/" || heroLogoExited;
+  const showDesktopBrand = heroLogoExited;
 
   useEffect(() => {
     const updateVisibility = () => {
       setScrolled(window.scrollY > 28);
 
-      if (pathname !== "/") {
-        setHeroLogoExited(true);
-        return;
-      }
 
       if (window.innerWidth < 1024) {
         setHeroLogoExited(false);
         return;
       }
 
-      const heroCrest = document.getElementById("home-hero-crest");
+      const heroCrest = document.getElementById(HERO_CREST_ID);
       if (!heroCrest) {
-        setHeroLogoExited(window.scrollY > 120);
+        setHeroLogoExited(true);
         return;
       }
 
@@ -45,9 +42,11 @@ export function Navbar() {
     };
 
     updateVisibility();
+    const frame = requestAnimationFrame(updateVisibility);
     window.addEventListener("scroll", updateVisibility, { passive: true });
     window.addEventListener("resize", updateVisibility, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateVisibility);
       window.removeEventListener("resize", updateVisibility);
     };
