@@ -92,12 +92,12 @@ export const pageSeo: Record<PageKey, PageSeo> = {
 
 const titleTemplate = `%s | ${brand.name}`;
 
-/** The share image shows the home hero lineup, so it reuses that image's description. */
+/** The share image is the home hero card: logo, headline and tagline over the bottle lineup. */
 const shareImage = {
   url: seo.shareImage.src,
   width: seo.shareImage.width,
   height: seo.shareImage.height,
-  alt: home.hero.imageAlt,
+  alt: `${brand.name}: ${home.hero.headlineLines.join(" ")}. ${home.hero.supportingHeadline} ${home.hero.imageAlt}`,
 };
 
 const keywords = [

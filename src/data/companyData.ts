@@ -377,7 +377,8 @@ export const companyData: CompanyData = {
     locale: "en_GB",
     twitterCard: "summary_large_image",
     shareImage: {
-      src: "/images/og-lineup.jpg",
+      // Desktop home hero with logo, headline and tagline baked in (1200×630).
+      src: "/images/og-home.jpg",
       width: 1200,
       height: 630,
     },
