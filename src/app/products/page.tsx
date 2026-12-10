@@ -1,5 +1,7 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
+import { companyData } from "@/data/companyData";
 
+/** Old /products URL: permanent (308) redirect so search engines move it to the collection page. */
 export default function ProductsRedirectPage() {
-  redirect("/collection");
+  permanentRedirect(companyData.routes.collection);
 }

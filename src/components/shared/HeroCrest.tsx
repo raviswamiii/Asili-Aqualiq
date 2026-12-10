@@ -27,15 +27,15 @@ export function HeroCrest({ ref }: HeroCrestProps) {
           />
           {/* The overlay ignores clicks so the hero stays usable; only the crest itself is a link */}
           <Link
-            href="/"
+            href={companyData.routes.home}
             aria-label={`${companyData.brand.name} home`}
             className="pointer-events-auto shrink-0 transition-opacity duration-300 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <Image
-              src="/images/brand-logo.png"
+              src={companyData.brand.logo.src}
               alt={companyData.brand.logo.alt}
-              width={357}
-              height={499}
+              width={companyData.brand.logo.width}
+              height={companyData.brand.logo.height}
               loading="eager"
               className="h-14 sm:h-16 md:h-20 xl:h-24 w-auto object-contain"
             />

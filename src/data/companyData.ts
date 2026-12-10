@@ -18,10 +18,19 @@ const {
   faviconPath,
 } = brandConfig;
 
+/** Every page route, defined once: navigation, links, canonical URLs and the sitemap all read these. */
+const routes = {
+  home: "/",
+  about: "/about",
+  collection: "/collection",
+  contact: "/contact",
+} as const;
+
 const rangeSentence =
   "Oui Kifaru Gold whiskey, Mambo Waragi Gin and Kitoko Tangawizi";
 
 export const companyData: CompanyData = {
+  routes,
   brand: {
     name: brandName,
     tagline: "Where time becomes character.",
@@ -34,6 +43,9 @@ export const companyData: CompanyData = {
       wordmark: brandWordmark,
       submark: "FINE SPIRITS",
       alt: `${brandName} crest`,
+      src: "/images/brand-logo.png",
+      width: 357,
+      height: 499,
     },
     favicon: faviconPath,
     // Placeholder profiles: replace with the brand's real, live links (an empty list hides the channel blocks).
@@ -60,6 +72,7 @@ export const companyData: CompanyData = {
     ],
   },
   theme: {
+    themeColor: "#09090b",
     visualSettings: {
       enableFilmGrain: true,
       enableSubtleVignette: true,
@@ -67,14 +80,14 @@ export const companyData: CompanyData = {
   },
   navigation: {
     items: [
-      { label: "Home", href: "/" },
-      { label: "About", href: "/about" },
-      { label: "Collection", href: "/collection" },
-      { label: "Contact", href: "/contact" },
+      { label: "Home", href: routes.home },
+      { label: "About", href: routes.about },
+      { label: "Collection", href: routes.collection },
+      { label: "Contact", href: routes.contact },
     ],
     cta: {
       label: "The Collection",
-      href: "/collection",
+      href: routes.collection,
     },
     mobileOpenLabel: "Open navigation menu",
     mobileCloseLabel: "Close navigation menu",
@@ -91,11 +104,11 @@ export const companyData: CompanyData = {
         "Mambo Waragi Gin, Oui Kifaru Gold whiskey and Kitoko Tangawizi in a lit crimson arch on black",
       primaryCta: {
         label: "Explore Collection",
-        href: "/collection",
+        href: routes.collection,
       },
       secondaryCta: {
         label: "Our Story",
-        href: "/about",
+        href: routes.about,
       },
     },
     brandIntroduction: {
@@ -108,7 +121,7 @@ export const companyData: CompanyData = {
         "Mambo Waragi Gin bottle with its crowned lion label in a crimson arch",
       cta: {
         label: "Read Our Story",
-        href: "/about",
+        href: routes.about,
       },
     },
     signatureCollection: {
@@ -117,7 +130,7 @@ export const companyData: CompanyData = {
         "Golden blended malt, clear waragi gin and ruby-red ginger—each with its own crest, its own character and its own place at the table.",
       cta: {
         label: "View Full Collection",
-        href: "/collection",
+        href: routes.collection,
       },
       exploreActionLabel: "Explore Bottling",
     },
@@ -157,11 +170,11 @@ export const companyData: CompanyData = {
         "Blurred red, amber and clear bottle shapes glowing against black",
       primaryCta: {
         label: "Explore the Collection",
-        href: "/collection",
+        href: routes.collection,
       },
       secondaryCta: {
         label: "Get in Touch",
-        href: "/contact",
+        href: routes.contact,
       },
     },
   },
@@ -226,7 +239,7 @@ export const companyData: CompanyData = {
       imageAlt: "Blurred red, amber and clear bottle shapes glowing against black",
       cta: {
         label: "View Collection",
-        href: "/collection",
+        href: routes.collection,
       },
     },
   },
@@ -257,7 +270,7 @@ export const companyData: CompanyData = {
         flavour: "Palate",
         finish: "Finish",
         inquireCta: "Make an Inquiry",
-        inquireHref: "/contact",
+        inquireHref: routes.contact,
       },
     },
     signatureShowcase: {
@@ -278,11 +291,11 @@ export const companyData: CompanyData = {
         "Blurred red, amber and clear bottle shapes glowing against black",
       primaryCta: {
         label: "Contact Us",
-        href: "/contact",
+        href: routes.contact,
       },
       secondaryCta: {
         label: "Read Our Story",
-        href: "/about",
+        href: routes.about,
       },
     },
   },
@@ -354,49 +367,15 @@ export const companyData: CompanyData = {
     reconsiderLabel: "Reconfirm Age",
     notice: `Please enjoy ${brandName} responsibly.`,
   },
+  // Page titles, descriptions, URLs and images are derived from the content above in src/lib/seo.ts
   seo: {
-    siteTitle: `${brandWordmark} | The Art of Time — Whiskey, Waragi Gin & Tangawizi`,
-    titleTemplate: `%s | ${brandWordmark}`,
-    defaultDescription: `${brandName}: ${rangeSentence}. Bold bottlings made with character.`,
     canonicalBaseUrl: derivedSiteBaseUrl,
-    defaultOgImage: "/images/og-lineup.jpg",
-    twitterCard: "summary_large_image",
     locale: "en_GB",
-    pages: {
-      home: {
-        title: `${brandWordmark} | The Art of Time`,
-        description: `Some spirits are made to be remembered. Discover ${brandName}: ${rangeSentence}.`,
-        ogTitle: `${brandWordmark} — The Art of Time`,
-        ogDescription: `${rangeSentence}—bold bottlings made with character.`,
-        ogImage: "/images/og-lineup.jpg",
-        canonicalPath: "/",
-      },
-      about: {
-        title: "About",
-        description: `The story behind ${brandName}: the names, labels and character of our whiskey, waragi gin and Kitoko Tangawizi.`,
-        ogTitle: `About ${brandName}`,
-        ogDescription:
-          "Where our names come from and what every bottling stands for.",
-        ogImage: "/images/stage-mambo-label.webp",
-        canonicalPath: "/about",
-      },
-      products: {
-        title: "The Collection",
-        description: `Browse the ${brandName} range—Oui Kifaru Gold blended malt whiskey, Mambo Waragi Gin and Kitoko Tangawizi—with tasting notes and bottle details.`,
-        ogTitle: `The ${brandName} Collection`,
-        ogDescription:
-          "Tasting notes, strength and bottle details for every bottling.",
-        ogImage: "/images/product-oui-kifaru-gold-v3.webp",
-        canonicalPath: "/collection",
-      },
-      contact: {
-        title: "Contact",
-        description: `Contact ${brandName} for trade, distribution, hospitality and press inquiries.`,
-        ogTitle: `Contact ${brandName}`,
-        ogDescription: `Trade, distribution, hospitality and press inquiries for ${brandName}.`,
-        ogImage: "/images/pair-oui-kitoko.webp",
-        canonicalPath: "/contact",
-      },
+    twitterCard: "summary_large_image",
+    shareImage: {
+      src: "/images/og-lineup.jpg",
+      width: 1200,
+      height: 630,
     },
   },
 };

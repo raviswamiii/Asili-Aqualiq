@@ -17,7 +17,7 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-10">
             {/* Brand Column */}
             <div className="sm:col-span-2 md:col-span-3 lg:col-span-5 space-y-6">
-              <Link href="/" className="inline-block">
+              <Link href={companyData.routes.home} className="inline-block">
                 <BrandLogo showSubmark />
               </Link>
               <p className="max-w-md text-sm leading-relaxed text-muted">

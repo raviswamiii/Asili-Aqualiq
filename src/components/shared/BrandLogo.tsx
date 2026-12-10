@@ -21,10 +21,10 @@ export function BrandLogo({
       } ${className}`}
     >
       <Image
-        src="/images/brand-logo.png"
+        src={companyData.brand.logo.src}
         alt={logo.alt}
-        width={357}
-        height={499}
+        width={companyData.brand.logo.width}
+        height={companyData.brand.logo.height}
         priority={compact}
         className={`shrink-0 w-auto object-contain ${
           compact

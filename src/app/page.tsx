@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/sections/home/HeroSection";
 import { BrandIntroSection } from "@/components/sections/home/BrandIntroSection";
 import { SignatureCollectionSection } from "@/components/sections/home/SignatureCollectionSection";

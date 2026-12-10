@@ -36,16 +36,18 @@ export interface BusinessHour {
   hours: string;
 }
 
-export interface PageSeoConfig {
-  title: string;
-  description: string;
-  ogTitle: string;
-  ogDescription: string;
-  ogImage: string;
-  canonicalPath: string;
+/** Every page route, defined once and used by navigation, links, canonical URLs and the sitemap. */
+export interface SiteRoutes {
+  home: string;
+  about: string;
+  collection: string;
+  contact: string;
 }
 
+export type PageKey = keyof SiteRoutes;
+
 export interface CompanyData {
+  routes: SiteRoutes;
   brand: {
     name: string;
     tagline: string;
@@ -57,11 +59,17 @@ export interface CompanyData {
       wordmark: string;
       submark: string;
       alt: string;
+      /** Crest image, also used as the organisation logo in structured data */
+      src: string;
+      width: number;
+      height: number;
     };
     favicon: string;
     socialLinks: SocialLink[];
   };
   theme: {
+    /** Page ground colour for the browser UI and web manifest; matches --bg-main in globals.css */
+    themeColor: string;
     visualSettings: {
       enableFilmGrain: boolean;
       enableSubtleVignette: boolean;
@@ -255,21 +263,20 @@ export interface CompanyData {
     reconsiderLabel: string;
     notice: string;
   };
+  /**
+   * SEO-only settings. Titles, descriptions, URLs and images for each page are derived
+   * from the page content above (see src/lib/seo.ts), never duplicated here.
+   */
   seo: {
-    siteTitle: string;
-    titleTemplate: string;
-    defaultDescription: string;
     canonicalBaseUrl: string;
-    defaultOgImage: string;
-    /** The real X/Twitter handle, e.g. "@brand"; omit if the brand has none */
-    twitterHandle?: string;
-    twitterCard: "summary_large_image" | "summary";
+    /** Open Graph locale, e.g. "en_GB"; also sets the document language */
     locale: string;
-    pages: {
-      home: PageSeoConfig;
-      about: PageSeoConfig;
-      products: PageSeoConfig;
-      contact: PageSeoConfig;
+    twitterCard: "summary_large_image" | "summary";
+    /** 1200x630 social share image */
+    shareImage: {
+      src: string;
+      width: number;
+      height: number;
     };
   };
 }

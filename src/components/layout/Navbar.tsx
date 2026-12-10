@@ -75,7 +75,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2.5 sm:gap-3 lg:gap-4 px-5 sm:px-8 lg:px-12">
           <Link
-            href="/"
+            href={companyData.routes.home}
             aria-label={companyData.brand.logo.alt}
             className="relative z-50 inline-flex items-center md:hidden focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold"
           >
@@ -96,7 +96,7 @@ export function Navbar() {
             className={`hidden md:block relative z-50 ${showDesktopBrand ? "" : "pointer-events-none"}`}
           >
             <Link
-              href="/"
+              href={companyData.routes.home}
               aria-label={companyData.brand.logo.alt}
               tabIndex={showDesktopBrand ? undefined : -1}
               aria-hidden={!showDesktopBrand}

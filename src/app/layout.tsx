@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, Big_Shoulders } from "next/font/google";
 import { companyData } from "@/data/companyData";
-import { buildRootMetadata } from "@/lib/metadata";
+import { buildRootMetadata, htmlLang } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/structuredData";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AgeVerification } from "@/components/layout/AgeVerification";
@@ -33,12 +35,17 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = buildRootMetadata();
 
+export const viewport: Viewport = {
+  themeColor: companyData.theme.themeColor,
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const { enableFilmGrain } = companyData.theme.visualSettings;
 
   return (
     <html
-      lang="en"
+      lang={htmlLang}
       className={`${bigShoulders.variable} ${barlow.variable} ${barlowCondensed.variable} antialiased`}
     >
       <body className="relative min-h-screen flex flex-col bg-paper text-ink selection:bg-crimson/45">
@@ -49,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
         ) : null}
 
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SmoothScroll />
         <AgeVerification />
         <Navbar />
