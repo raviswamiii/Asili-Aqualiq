@@ -27,41 +27,44 @@ export function SignatureShowcaseSection() {
           </SectionTransition>
 
           {/* Full Uncropped Flagship Bottle & Studio Detail */}
-          <SectionTransition className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center space-y-6">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/25 bg-paper">
+          {/*
+            Phones: macro, name, bottle stacked.
+            sm–lg: name on top, then bottle card and macro side by side at the card's height (no full-width band).
+            lg: macro full width on top, bottle card and name below.
+          */}
+          <SectionTransition className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center grid grid-cols-1 gap-6 sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-2">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-line/25 bg-paper sm:col-start-2 sm:row-start-2 sm:aspect-auto lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:aspect-[16/9]">
               <Image
                 src={signatureShowcase.macroImage}
                 alt={signatureShowcase.macroImageAlt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 48vw"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 48vw"
                 className="object-cover object-center"
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-              <div className="relative aspect-[3/4] overflow-hidden border border-line/20 bg-paper">
-                <Image
-                  src={featured.bottleImage}
-                  alt={featured.primaryImageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 24vw"
-                  className="object-contain object-center"
-                />
-              </div>
-              {/* Name above the bottle when stacked; beside it from sm */}
-              <div className="order-first sm:order-none space-y-3">
-                <p className="text-label text-accent">
-                  {featured.category}
+            <div className="space-y-3 sm:col-span-2 sm:row-start-1 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:self-center">
+              <p className="text-label text-accent">
+                {featured.category}
+              </p>
+              <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
+                {featured.name}
+              </h3>
+              {featured.caskType ? (
+                <p className="text-xs leading-relaxed text-muted">
+                  {featured.caskType}
                 </p>
-                <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
-                  {featured.name}
-                </h3>
-                {featured.caskType ? (
-                  <p className="text-xs leading-relaxed text-muted">
-                    {featured.caskType}
-                  </p>
-                ) : null}
-              </div>
+              ) : null}
+            </div>
+
+            <div className="relative aspect-[3/4] w-full max-w-xs overflow-hidden border border-line/20 bg-paper sm:col-start-1 sm:row-start-2 sm:max-w-none">
+              <Image
+                src={featured.bottleImage}
+                alt={featured.primaryImageAlt}
+                fill
+                sizes="(max-width: 640px) 320px, (max-width: 1024px) 240px, 24vw"
+                className="object-contain object-center"
+              />
             </div>
           </SectionTransition>
 
